@@ -1,268 +1,206 @@
 # Rebalancing & Attribution
 
-Portfolio-Rebalancing mit Zielallokation und Gewinn-/Verlustattribution. Premium-Features.
+## Deutsch
 
-Portfolio rebalancing with target allocation and P&L attribution analysis. Premium features.
+### Rebalancing -- Ihr Portfolio ins Gleichgewicht bringen
 
----
+**Was ist Rebalancing?** Stellen Sie sich vor, Sie haben entschieden: 50% Ihres Geldes soll in Technologie und 50% in Finanzen investiert sein. Nach einem guten Monat fuer Tech-Aktien ist Ihr Portfolio aber ploetzlich 70% Technologie und nur noch 30% Finanzen. Rebalancing bedeutet: Sie verkaufen etwas Technologie und kaufen dafuer Finanzen nach, bis wieder 50/50 herrscht.
 
-## 🇩🇪 Rebalancing
+**Warum ist das wichtig?** Ohne Rebalancing kann Ihr Portfolio "aus dem Ruder laufen". Wenn ein Sektor stark waechst, dominiert er irgendwann Ihr gesamtes Portfolio. Faellt dieser Sektor dann, verlieren Sie ueberproportional viel Geld. Rebalancing schuetzt Sie vor diesem Klumpenrisiko.
 
-### Übersicht
+### Die 3 Allokations-Modi
 
-Das Rebalancing-Feature hilft Ihnen, Ihr Portfolio systematisch an Ihre Zielallokation anzupassen. Sie können nach verschiedenen Kriterien gruppieren und Trade-Vorschläge erhalten, um Abweichungen zu korrigieren.
+Sie koennen Ihr Portfolio nach drei verschiedenen Kriterien gruppieren und rebalancen:
 
-### Allokations-Modi
+| Modus | Was wird gruppiert? | Beispiel |
+|-------|--------------------:|----------|
+| **Sektor** | Nach Branchen-Zugehoerigkeit (S&P-Klassifikation). | Technologie: 35%, Finanzen: 20%, Gesundheit: 15%, ... |
+| **Region** | Nach Laendern/Regionen basierend auf dem Firmensitz. | Nordamerika: 60%, Europa: 25%, Asien: 15% |
+| **Asset-Typ** | Nach Art der Anlage. | Aktien: 70%, ETFs: 25%, Krypto: 5% |
 
-| Modus | Beschreibung |
-|-------|--------------|
-| **Sektor** | Gruppierung nach S&P-Sektorklassifikation (z.B. Technologie, Finanzen, Gesundheit) |
-| **Region** | Gruppierung nach Land/Region basierend auf custom regionForCountry-Mapping |
-| **Asset-Typ** | Gruppierung nach Anlageklasse (Aktie, ETF, Krypto) |
+### Vergleichstabelle -- Ist vs. Soll
 
-### Vergleichstabelle
+Die Tabelle ist das Herzstueck des Rebalancing. Sie zeigt fuer jede Gruppe den Vergleich zwischen Ist-Zustand und Ziel:
 
-Die Vergleichstabelle zeigt die Ist-Allokation im Vergleich zur Soll-Allokation:
+| Spalte | Was bedeutet das? | Beispiel |
+|--------|-------------------|----------|
+| **Name** | Die Gruppe (z.B. Sektorname) | Technologie |
+| **Ist %** | Wie viel Prozent Ihres Portfolios diese Gruppe aktuell ausmacht | 42% (Ihre Tech-Aktien machen 42% des Portfolios aus) |
+| **Soll %** | Ihr gewuenschter Zielwert fuer diese Gruppe | 30% (Sie moechten maximal 30% in Technologie) |
+| **Abweichung** | Die Differenz zwischen Ist und Soll. Positiv = uebergewichtet, Negativ = untergewichtet. Ab +/-0,5% wird die Abweichung farblich hervorgehoben. | +12% (Sie haben 12% zu viel in Technologie!) |
+| **Aktueller Wert** | Der Gesamtwert aller Assets in dieser Gruppe in EUR | 21.000 EUR |
+| **Zielwert** | Der berechnete Zielwert basierend auf Ihrem Soll-Prozentsatz | 15.000 EUR (50.000 x 30%) |
+| **Anzahl Assets** | Wie viele einzelne Wertpapiere in dieser Gruppe sind | 5 Stueck |
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Name** | Name der Gruppe (Sektor/Region/Asset-Typ) | - | Text |
-| **Ist %** | Aktuelle Allokation | (Gruppenwert / Gesamtportfoliowert) × 100 | % |
-| **Soll %** | Benutzerdefinierte Zielallokation | Gespeichert in UserDefaults pro Modus | % |
-| **Abweichung** | Differenz zwischen Ist und Soll | Ist % - Soll % | % (mit Vorzeichen) |
-| **Aktueller Wert** | Summe aller Asset-Werte in der Gruppe | Σ (Asset-Wert) | EUR |
-| **Zielwert** | Berechneter Zielwert basierend auf Portfolio | Gesamtportfoliowert × (Soll % / 100) | EUR |
-| **Anzahl Assets** | Anzahl der Assets in dieser Gruppe | Count | Stück |
+### Ziel-Allokation festlegen
 
-**Abweichungs-Warnschwelle:** ±0.5% (farblich markiert bei Überschreitung)
+Im Editor koennen Sie fuer jede Gruppe einen Ziel-Prozentsatz festlegen:
 
-### Ziel-Allokation Editor
+- **Prozent-Felder:** Bearbeitbare Eingabefelder fuer jeden Sektor/Region/Typ
+- **Gleichverteilung:** Ein Button verteilt automatisch gleichmaessig (100% / Anzahl Gruppen). Bei 5 Sektoren erhaelt jeder 20%.
+- **Summen-Validierung:** Die Summe muss genau 100% ergeben. Ist das nicht der Fall, zeigt die App eine Fehlermeldung.
+- **Speicherung:** Ihre Zielwerte werden dauerhaft gespeichert.
 
-Im Editor können Sie Ihre Zielallokation anpassen:
+**Beispiel:** Sie haben 5 Sektoren und moechten: Technologie 25%, Finanzen 20%, Gesundheit 20%, Energie 15%, Sonstige 20% = 100%.
 
-- **Prozent-Felder:** Bearbeitbare Prozentsätze pro Gruppe
-- **Gleichverteilung:** Button zum automatischen Verteilen (100% / Anzahl Gruppen)
-- **Summen-Validierung:** Fehleranzeige, wenn Summe ≠ 100%
-- **Speicherung:** Targets werden in UserDefaults persistiert mit Key: `REBALANCING_TARGETS_{mode.rawValue}`
+### Trade-Vorschlaege -- Was sollten Sie kaufen/verkaufen?
 
-### Trade-Vorschläge
+Basierend auf den Abweichungen generiert die App konkrete Handelsvorschlaege:
 
-Das System generiert konkrete Handelsvorschläge basierend auf Abweichungen:
+| Feld | Was bedeutet das? | Beispiel |
+|------|-------------------|----------|
+| **Aktion** | Kaufen oder Verkaufen | "Kaufen" |
+| **Symbol** | Welches Asset | MSFT (Microsoft) |
+| **Anteile** | Wie viele Stueck | 3 Anteile |
+| **Preis** | Aktueller Preis | 380 EUR |
+| **Gesamtbetrag** | Kosten des Trades | 1.140 EUR |
+| **Grund** | Warum dieser Trade vorgeschlagen wird | "Gesundheit untergewichtet" |
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Aktion** | Handelsrichtung | "Kaufen" oder "Verkaufen" | Text |
-| **Symbol** | Asset-Ticker | - | Text |
-| **Name** | Asset-Name | - | Text |
-| **Anteile** | Anzahl zu handelnder Anteile | Kauf: floor(Defizit / Preis)<br>Verkauf: min(ceil(Überschuss / Preis), Bestand) | Dezimal |
-| **Preis pro Anteil** | Aktueller Marktpreis | - | EUR |
-| **Gesamtbetrag** | Gesamtkosten des Trades | Anteile × Preis pro Anteil | EUR |
-| **Grund** | Begründung für den Trade | "[Gruppe] untergewichtet" oder "[Gruppe] übergewichtet" | Text |
+Die App waehlt: Bei **untergewichteten** Gruppen das guenstigste Asset zum Kaufen. Bei **uebergewichteten** Gruppen das groesste Asset zum Verkaufen.
 
-**Konfigurierbare Mindest-Handelsgröße:** 25€, 50€, 100€, 250€, 500€
+**Mindest-Handelsgroesse:** Sie koennen eine Mindest-Handelsgroesse einstellen (25, 50, 100, 250 oder 500 EUR), damit keine Kleinstorders generiert werden.
 
-### Trade-Ausführung
-
-Vorgeschlagene Trades können direkt ausgeführt werden über:
-```swift
-FirebaseDataService.shared.addTransaction(_:name:isin:)
-```
+Vorgeschlagene Trades koennen direkt als Transaktion ausgefuehrt werden.
 
 ---
 
-## 🇬🇧 Rebalancing
+### Attribution -- Wer hat wie viel zum Gewinn beigetragen?
 
-### Overview
+**Was ist Attribution?** Die Attribution-Analyse zeigt Ihnen detailliert, welche Teile Ihres Portfolios am meisten zu Ihrem Gesamtgewinn (oder -verlust) beigetragen haben. Es ist wie eine "Leistungsbeurteilung" fuer Ihre Investments.
 
-The Rebalancing feature helps you systematically adjust your portfolio to match your target allocation. You can group by various criteria and receive trade suggestions to correct deviations.
+### Die 3 Gruppen-Modi
 
-### Allocation Modes
+| Modus | Was wird analysiert? | Beispiel |
+|-------|---------------------|----------|
+| **Asset** | Gewinn/Verlust pro einzelnem Wertpapier | Apple: +500 EUR, NVIDIA: +1.200 EUR, Alibaba: -300 EUR |
+| **Sektor** | Gewinn/Verlust zusammengefasst nach Branche | Technologie: +1.700 EUR, Finanzen: -200 EUR |
+| **Region** | Gewinn/Verlust zusammengefasst nach Region | Nordamerika: +2.000 EUR, Europa: +300 EUR, Asien: -500 EUR |
 
-| Mode | Description |
-|------|-------------|
-| **Sector** | Grouping by S&P sector classification (e.g., Technology, Financials, Healthcare) |
-| **Region** | Grouping by country/region based on custom regionForCountry mapping |
-| **Asset Type** | Grouping by asset class (Stock, ETF, Crypto) |
+### Die 5 Zeitraeume
 
-### Comparison Table
-
-The comparison table shows current allocation versus target allocation:
-
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Name** | Group name (sector/region/asset type) | - | Text |
-| **Current %** | Current allocation | (groupValue / totalPortfolioValue) × 100 | % |
-| **Target %** | User-defined target allocation | Stored in UserDefaults per mode | % |
-| **Deviation** | Difference between current and target | Current % - Target % | % (signed) |
-| **Current Value** | Sum of all asset values in the group | Σ (asset value) | EUR |
-| **Target Value** | Calculated target value based on portfolio | totalPortfolioValue × (Target % / 100) | EUR |
-| **Asset Count** | Number of assets in this group | Count | Count |
-
-**Deviation Warning Threshold:** ±0.5% (color-coded when exceeded)
-
-### Target Allocation Editor
-
-In the editor you can adjust your target allocation:
-
-- **Percent Fields:** Editable percentage per group
-- **Equal Distribution:** Button to automatically distribute evenly (100% / number of groups)
-- **Sum Validation:** Error display if sum ≠ 100%
-- **Persistence:** Targets are stored in UserDefaults with key: `REBALANCING_TARGETS_{mode.rawValue}`
-
-### Trade Suggestions
-
-The system generates concrete trade suggestions based on deviations:
-
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Action** | Trade direction | "Buy" or "Sell" | Text |
-| **Symbol** | Asset ticker | - | Text |
-| **Name** | Asset name | - | Text |
-| **Shares** | Number of shares to trade | Buy: floor(deficit / price)<br>Sell: min(ceil(surplus / price), holdings) | Decimal |
-| **Price per Share** | Current market price | - | EUR |
-| **Total Amount** | Total cost of the trade | shares × pricePerShare | EUR |
-| **Reason** | Justification for the trade | "[Group] underweight" or "[Group] overweight" | Text |
-
-**Configurable Minimum Trade Size:** 25€, 50€, 100€, 250€, 500€
-
-### Trade Execution
-
-Suggested trades can be executed directly via:
-```swift
-FirebaseDataService.shared.addTransaction(_:name:isin:)
-```
-
----
-
-## 🇩🇪 Attribution
-
-### Übersicht
-
-Die Attribution-Analyse zeigt detailliert, welche Assets, Sektoren oder Regionen am meisten zu Ihrer Gesamtperformance beigetragen haben.
-
-### Gruppen-Modi
-
-| Modus | Beschreibung |
-|-------|--------------|
-| **Asset** | Gewinn/Verlust pro einzelnem Asset |
-| **Sektor** | Gewinn/Verlust summiert nach Sektor |
-| **Region** | Gewinn/Verlust summiert nach Region |
-
-### Zeiträume
-
-| Zeitraum | Beschreibung |
-|----------|--------------|
-| **1M** | Letzter Monat |
-| **3M** | Letzte 3 Monate |
-| **6M** | Letzte 6 Monate |
-| **1J** | Letztes Jahr |
-| **Max** | All-Time (gesamter Zeitraum) |
+| Zeitraum | Was wird verglichen? |
+|----------|---------------------|
+| **1M** | Performance des letzten Monats |
+| **3M** | Performance der letzten 3 Monate |
+| **6M** | Performance der letzten 6 Monate |
+| **1J** | Performance des letzten Jahres |
+| **Max** | Gesamte Performance seit Beginn (All-Time) |
 
 ### Zusammenfassung
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **G/V Gesamt** | Gesamter Gewinn oder Verlust | Σ (Asset G/V) | EUR (mit Vorzeichen) |
-| **G/V Gesamt %** | Prozentuale Gesamtrendite | (G/V Gesamt / Gesamtinvestition) × 100 | % (mit Vorzeichen) |
-| **Gewinner** | Anzahl profitabler Positionen | Count(G/V > 0) | Stück |
-| **Verlierer** | Anzahl verlustbringender Positionen | Count(G/V < 0) | Stück |
+| Kennzahl | Was bedeutet das? | Beispiel |
+|----------|-------------------|----------|
+| **G/V Gesamt** | Ihr gesamter Gewinn oder Verlust im gewaehlten Zeitraum | +1.800 EUR |
+| **G/V Gesamt %** | Die prozentuale Rendite | +3,6% |
+| **Gewinner** | Anzahl der profitablen Positionen | 8 Positionen im Plus |
+| **Verlierer** | Anzahl der verlustbringenden Positionen | 3 Positionen im Minus |
 
-### Detail-Tabelle
+### Detail-Tabelle mit Benchmark-Vergleich
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Name** | Asset-Symbol, Sektorname oder Regionsname | - | Text |
-| **G/V** | Gewinn oder Verlust | **All-Time:** Asset.profitLossEUR<br>**Period:** (aktuellerPreis - historischerPreis) × Anteile | EUR (mit Vorzeichen) |
-| **G/V %** | Prozentuale Rendite | (G/V / Investment) × 100 | % (mit Vorzeichen) |
-| **vs. Benchmark** | Über-/Unterperformance | G/V % - Benchmark-Rendite % | % mit Pfeil |
-| **Beitrag** | Beitrag zum Gesamt-G/V | (Entry G/V / G/V Gesamt) × 100 | % |
-| **Gewichtung** | Portfolio-Gewichtung | (aktueller Wert / Gesamtportfoliowert) × 100 | % |
+Fuer jede Position sehen Sie:
 
-### Benchmarks
+| Spalte | Was bedeutet das? | Beispiel |
+|--------|-------------------|----------|
+| **Name** | Asset, Sektor oder Region | AAPL oder "Technologie" |
+| **G/V** | Gewinn/Verlust in EUR | +500 EUR |
+| **G/V %** | Prozentuale Rendite | +8,5% |
+| **vs. Benchmark** | Vergleich mit einem Referenz-Index. Hat Ihre Position besser oder schlechter abgeschnitten als der Markt? | +3,2% (3,2% besser als der S&P 500) |
+| **Beitrag** | Wie viel Prozent des Gesamtgewinns hat diese Position beigesteuert? | 27,8% (diese Position hat 27,8% Ihres Gesamtgewinns erzeugt) |
+| **Gewichtung** | Wie gross ist diese Position im Portfolio? | 15% des Portfolios |
 
-Verfügbare Benchmarks für Vergleich:
-- **S&P 500** (^GSPC)
-- **NASDAQ 100** (^NDX)
-- **DAX** (^GDAXI)
-- **FTSE 100** (^FTSE)
-- **Nikkei 225** (^N225)
-- **Weitere internationale Indizes**
-
-**Benchmark-Rendite Berechnung:**
-```
-((letzter Preis / erster Preis im Zeitraum) - 1) × 100
-```
-
-### Datenquellen
-
-- **All-Time Performance:** Direkt aus `Asset.profitLossEUR`
-- **Periodische Performance:** `ChartDataService.shared.getChartData()` für historische Preise am Periodenanfang
+**Verfuegbare Benchmarks:** S&P 500, NASDAQ 100, DAX, FTSE 100, Nikkei 225 und weitere internationale Indizes. Der Benchmark-Return wird berechnet als: ((letzter Preis / erster Preis im Zeitraum) - 1) x 100.
 
 ---
 
-## 🇬🇧 Attribution
+## English
 
-### Overview
+### Rebalancing -- Bringing Your Portfolio Back to Balance
 
-The Attribution analysis shows in detail which assets, sectors, or regions contributed most to your overall performance.
+**What is Rebalancing?** Imagine you decided: 50% of your money should be in technology and 50% in financials. After a good month for tech stocks, your portfolio is suddenly 70% technology and only 30% financials. Rebalancing means: you sell some technology and buy financials, until you are back to 50/50.
 
-### Group Modes
+**Why is this important?** Without rebalancing, your portfolio can "get out of hand". When one sector grows strongly, it eventually dominates your entire portfolio. If that sector then falls, you lose a disproportionate amount. Rebalancing protects you from this cluster risk.
 
-| Mode | Description |
-|------|-------------|
-| **Asset** | Profit/loss per individual asset |
-| **Sector** | Profit/loss summed by sector |
-| **Region** | Profit/loss summed by region |
+### The 3 Allocation Modes
 
-### Time Ranges
+You can group and rebalance your portfolio by three different criteria:
 
-| Range | Description |
-|-------|-------------|
-| **1M** | Last month |
-| **3M** | Last 3 months |
-| **6M** | Last 6 months |
-| **1J** | Last year |
-| **Max** | All-time (entire period) |
+| Mode | What is grouped? | Example |
+|------|-----------------|---------|
+| **Sector** | By industry (S&P classification) | Technology: 35%, Financials: 20%, Healthcare: 15%, ... |
+| **Region** | By country/region based on company headquarters | North America: 60%, Europe: 25%, Asia: 15% |
+| **Asset Type** | By investment type | Stocks: 70%, ETFs: 25%, Crypto: 5% |
 
-### Summary
+### Comparison Table -- Current vs. Target
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Total P&L** | Total profit or loss | Σ (asset P&L) | EUR (signed) |
-| **Total P&L %** | Total percentage return | (Total P&L / Total Investment) × 100 | % (signed) |
-| **Winners** | Number of profitable positions | Count(P&L > 0) | Count |
-| **Losers** | Number of losing positions | Count(P&L < 0) | Count |
+The table is the heart of rebalancing. It shows for each group the comparison between current state and target:
 
-### Detail Table
+| Column | What does it mean? | Example |
+|--------|-------------------|---------|
+| **Name** | The group (e.g. sector name) | Technology |
+| **Current %** | What percentage of your portfolio this group currently represents | 42% (your tech stocks make up 42% of the portfolio) |
+| **Target %** | Your desired target for this group | 30% (you want max 30% in technology) |
+| **Deviation** | Difference between current and target. Positive = overweight, Negative = underweight. Color-highlighted from +/-0.5%. | +12% (you have 12% too much in technology!) |
+| **Current Value** | Total value of all assets in this group | 21,000 EUR |
+| **Target Value** | Calculated target value based on your target percentage | 15,000 EUR (50,000 x 30%) |
+| **Asset Count** | How many individual securities are in this group | 5 pieces |
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Name** | Asset symbol, sector name, or region name | - | Text |
-| **P&L** | Profit or loss | **All-time:** Asset.profitLossEUR<br>**Period:** (currentPrice - historicalPrice) × shares | EUR (signed) |
-| **P&L %** | Percentage return | (P&L / Investment) × 100 | % (signed) |
-| **vs. Benchmark** | Out-/underperformance | P&L % - Benchmark Return % | % with arrow |
-| **Contribution** | Contribution to total P&L | (Entry P&L / Total P&L) × 100 | % |
-| **Weight** | Portfolio weight | (current value / totalPortfolioValue) × 100 | % |
+### Setting Target Allocation
 
-### Benchmarks
+In the editor you can set a target percentage for each group:
 
-Available benchmarks for comparison:
-- **S&P 500** (^GSPC)
-- **NASDAQ 100** (^NDX)
-- **DAX** (^GDAXI)
-- **FTSE 100** (^FTSE)
-- **Nikkei 225** (^N225)
-- **Additional international indices**
+- **Percent fields:** Editable input fields for each sector/region/type
+- **Equal distribution:** A button automatically distributes evenly (100% / number of groups). With 5 sectors, each gets 20%.
+- **Sum validation:** The sum must equal exactly 100%. If not, the app shows an error message.
+- **Persistence:** Your targets are permanently saved.
 
-**Benchmark Return Calculation:**
-```
-((last price / first price in period) - 1) × 100
-```
+### Trade Suggestions -- What Should You Buy/Sell?
 
-### Data Sources
+Based on deviations, the app generates concrete trade suggestions:
 
-- **All-Time Performance:** Directly from `Asset.profitLossEUR`
-- **Periodic Performance:** `ChartDataService.shared.getChartData()` for historical prices at period start
+| Field | What does it mean? | Example |
+|-------|-------------------|---------|
+| **Action** | Buy or Sell | "Buy" |
+| **Symbol** | Which asset | MSFT (Microsoft) |
+| **Shares** | How many | 3 shares |
+| **Price** | Current price | 380 EUR |
+| **Total Amount** | Cost of the trade | 1,140 EUR |
+| **Reason** | Why this trade is suggested | "Healthcare underweight" |
+
+The app selects: For **underweight** groups, the cheapest asset to buy. For **overweight** groups, the largest asset to sell.
+
+**Minimum trade size:** You can set a minimum trade size (25, 50, 100, 250, or 500 EUR) so no tiny orders are generated.
+
+Suggested trades can be directly executed as transactions.
+
+---
+
+### Attribution -- Who Contributed How Much to Your Profit?
+
+**What is Attribution?** Attribution analysis shows you in detail which parts of your portfolio contributed most to your total profit (or loss). It is like a "performance review" for your investments.
+
+### The 3 Group Modes
+
+| Mode | What is analyzed? | Example |
+|------|------------------|---------|
+| **Asset** | P&L per individual security | Apple: +500 EUR, NVIDIA: +1,200 EUR, Alibaba: -300 EUR |
+| **Sector** | P&L summarized by industry | Technology: +1,700 EUR, Financials: -200 EUR |
+| **Region** | P&L summarized by region | North America: +2,000 EUR, Europe: +300 EUR, Asia: -500 EUR |
+
+### The 5 Time Ranges
+
+| Range | What is compared? |
+|-------|------------------|
+| **1M** | Performance of the last month |
+| **3M** | Performance of the last 3 months |
+| **6M** | Performance of the last 6 months |
+| **1Y** | Performance of the last year |
+| **Max** | Total performance since beginning (all-time) |
+
+### Summary and Detail Table with Benchmark Comparison
+
+For each position you see: Name, P&L in EUR and %, comparison vs. benchmark (e.g. S&P 500), contribution to total P&L, and portfolio weight.
+
+**Available Benchmarks:** S&P 500, NASDAQ 100, DAX, FTSE 100, Nikkei 225, and more international indices. Benchmark return is calculated as: ((last price / first price in period) - 1) x 100.
 
 ---
 

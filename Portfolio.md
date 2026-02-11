@@ -1,141 +1,177 @@
 # Portfolio
 
-## 🇩🇪 Deutsch
+## Deutsch
 
-Die Portfolio-Ansicht bietet eine detaillierte Übersicht über alle Assets mit umfangreicher Tabelle, Charts, technischen Indikatoren und Detail-Panels.
+Die Portfolio-Ansicht ist das Herzstueck von AktienTracker. Hier sehen Sie alle Ihre Wertpapiere in einer uebersichtlichen Tabelle, koennen detaillierte Charts mit technischen Indikatoren analysieren und erhalten AI-basierte Bewertungen fuer jedes Asset.
 
-### Asset-Tabelle
+### Asset-Tabelle -- Alle Ihre Positionen auf einen Blick
 
-Die Haupttabelle zeigt alle Portfolio-Positionen mit allen wichtigen Kennzahlen:
+Die Haupttabelle zeigt alle Wertpapiere in Ihrem Portfolio mit 13 Spalten plus einem Detail-Icon. Die Tabelle ist professionell gestaltet: Kopfzeilen sind zentriert, Zahlen rechtsbuendig, Text (wie der Sektor) zentriert. Wenn Sie eine Zeile anklicken, wird sie mit einer abgerundeten Markierung hervorgehoben.
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **ASSET** | Symbol + Unternehmensname mit Logo | Ticker-Symbol, Firmenname, Logo-Icon | Text |
-| **Kauf-Badge** | Anzahl Kauf-Transaktionen für dieses Asset | Zählung aller Transaktionen vom Typ "Kauf" | Anzahl |
-| **MENGE** | Anzahl gehaltener Anteile | Summe aus allen Transaktionen (Käufe - Verkäufe) | Dezimal |
-| **INVEST** | Gesamtinvestierter Betrag | averagePriceInEUR × shares | EUR |
-| **Ø PREIS** | Durchschnittlicher Kaufpreis pro Anteil | Gewichteter Durchschnitt aus allen Kauf-Transaktionen, konvertiert zu EUR | EUR |
-| **KURS** | Aktueller Marktpreis | Quelle: YahooService Echtzeit-/Verzögerte Daten | EUR |
-| **WERT** | Aktueller Positionswert | currentPriceInEUR × shares | EUR |
-| **G/V €** | Absoluter Gewinn/Verlust | WERT - INVEST (totalValueInEUR - totalInvestmentInEUR) | EUR (vorzeichen, grün/rot) |
-| **G/V %** | Prozentualer Gewinn/Verlust | (profitLossEUR / totalInvestmentInEUR) × 100 | % (vorzeichen, farbig) |
-| **Live / 15 Min. Badge** | Indikator für Datenaktualität | "Live" für Echtzeitzugriff, "15 Min." für verzögerte Kurse | Badge |
+**Die 13 Spalten im Detail:**
 
-### Chart-Bereich
+| Spalte | Breite | Was zeigt sie? | Erklaerung fuer Einsteiger | Beispiel |
+|--------|--------|----------------|----------------------------|----------|
+| **ASSET** | 250px | Icon, Name (oben) und Symbol (unten) | Das Unternehmenslogo, der volle Name und der Boersenticker. Der Name wird ueber dem Symbol angezeigt. | Apple Inc. (oben), AAPL (unten), mit Apple-Logo |
+| **INVEST** | - | Ihr investierter Betrag | Wie viel Geld Sie fuer diese Position ausgegeben haben. Berechnung: Durchschnittspreis x Anzahl Anteile. | 1.700,00 EUR (Sie haben 10 Aktien zu durchschnittlich 170 EUR gekauft) |
+| **MENGE** | - | Anzahl Ihrer Anteile | Wie viele Aktien, ETF-Anteile oder Krypto-Einheiten Sie besitzen. Kaeufe erhoehen, Verkaeufe verringern diese Zahl. | 10,00 (Sie besitzen 10 Aktien) |
+| **BUYIN** | - | Durchschnittlicher Kaufpreis | Der Preis, den Sie im Durchschnitt pro Anteil bezahlt haben. Wenn Sie zu verschiedenen Zeitpunkten gekauft haben, wird der gewichtete Durchschnitt berechnet. | 170,00 EUR (gewichteter Durchschnitt aller Kaeufe) |
+| **KURS** | - | Aktueller Marktpreis | Der aktuelle Preis des Wertpapiers an der Boerse. Wird von Yahoo Finance bereitgestellt (Echtzeit oder 15 Min. verzoegert). | 185,00 EUR (aktueller Apple-Kurs) |
+| **WERT** | - | Aktueller Positionswert | Was Ihre Position gerade wert ist. Berechnung: Aktueller Kurs x Anzahl Anteile. | 1.850,00 EUR (10 x 185) |
+| **TAG EUR** | - | Heutige Aenderung in EUR | Wie viel Geld Sie mit dieser Position heute gewonnen oder verloren haben. | +15,00 EUR (der Kurs ist heute um 1,50 EUR pro Aktie gestiegen, x 10 Aktien) |
+| **TAG %** | - | Heutige Aenderung in Prozent | Die prozentuale Kursaenderung heute. | +0,82% |
+| **G/V EUR** | - | Gesamter Gewinn/Verlust in EUR | Die Differenz zwischen aktuellem Wert und Investition. Positiv = Gewinn, Negativ = Verlust. Gruen bei Gewinn, Rot bei Verlust. | +150,00 EUR (1.850 - 1.700) |
+| **G/V %** | - | Gesamter Gewinn/Verlust in Prozent | Ihre prozentuale Rendite auf diese Position. | +8,82% (150 / 1.700 x 100) |
+| **ANTEIL** | - | Portfolio-Allokation | Wie viel Prozent Ihres gesamten Portfoliowerts diese Position ausmacht. Hilft zu erkennen, ob eine Position zu dominant ist. | 35,2% (diese Position macht 35,2% Ihres Portfolios aus) |
+| **SEKTOR** | - | Branchenzugehoerigkeit | Der Wirtschaftssektor, zu dem das Unternehmen gehoert. | Technologie |
+| **DIV** | - | Kumulierte Dividenden | Die Gesamtsumme aller Dividenden, die Sie von diesem Asset erhalten haben. | 42,50 EUR (Summe aller bisherigen Dividendenzahlungen) |
+| **Detail-Icon** | - | Chevron-Pfeil | Klicken Sie auf den Pfeil, um das Transaktions-Sheet fuer dieses Asset zu oeffnen. Dort sehen Sie alle Transaktionen und koennen sie bearbeiten. | Pfeil-Icon am rechten Rand |
 
-Der Chart-Bereich bietet umfangreiche technische Analyse-Tools:
+**Sortierung und Suche:**
+- **Suche:** Tippen Sie in das Suchfeld, um die Tabelle nach Symbol oder Name zu filtern. Wenn Sie z.B. "App" eingeben, wird nur Apple angezeigt.
+- **Sortierung:** Klicken Sie auf eine Spalten-Ueberschrift, um nach dieser Spalte aufsteigend oder absteigend zu sortieren. Ein zweiter Klick kehrt die Reihenfolge um.
+- **Kontextmenue:** Rechtsklick auf eine Zeile oeffnet ein Menue fuer schnelle Aktionen (Bearbeiten, Loeschen, Details).
+- **Mehrfachauswahl:** Sie koennen mehrere Zeilen gleichzeitig auswaehlen fuer Batch-Operationen.
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Candlestick-Chart** | Open/High/Low/Close Preisverlauf | Quelle: ChartDataService | Visuell |
-| **SMA** | Simple Moving Average (Gleitender Durchschnitt) | Durchschnittlicher Schlusskurs über N Perioden<br>Perioden: 20, 50, 200 Tage | Preis |
-| **EMA** | Exponential Moving Average | Gewichteter gleitender Durchschnitt mit mehr Gewicht auf neuere Preise | Preis |
-| **RSI** | Relative Strength Index | Momentum-Oszillator (0-100)<br>>70 = überkauft, <30 = überverkauft | Index |
-| **MACD** | Moving Average Convergence Divergence | Trendfolge-Momentum-Indikator<br>Differenz zwischen schneller und langsamer EMA | Wert |
-| **Bollinger Bänder** | Volatilitätsbänder | ±2 Standardabweichungen vom 20-Tage-SMA | Preis |
-| **Volumen** | Handelsvolumen | Volumenbalken unterhalb des Preis-Charts | Anzahl |
+### Chart-Bereich -- Technische Analyse
 
-### Detail-Panel
+Wenn Sie ein Asset in der Tabelle auswaehlen, erscheint ein detaillierter Chart. Der Chart-Typ-Picker befindet sich unterhalb des Charts, direkt neben den Indikator-Buttons.
 
-Das Detail-Panel zeigt zusätzliche Informationen zum ausgewählten Asset:
+**Was ist ein Candlestick-Chart?** Ein Candlestick-Chart (Kerzen-Chart) zeigt fuer jeden Zeitraum vier Preispunkte: den Eroeffnungskurs (Open), den Hoechstkurs (High), den Tiefstkurs (Low) und den Schlusskurs (Close). Gruene Kerzen bedeuten: Der Kurs ist gestiegen. Rote Kerzen bedeuten: Der Kurs ist gefallen.
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **52-Wochen-Bereich** | Niedrigster und höchster Preis der letzten 52 Wochen | Zeigt aktuelle Position als Fortschrittsbalken<br>fiftyTwoWeekPosition = (currentPrice - low) / (high - low) | EUR-Bereich + % Position |
-| **Asset Score** | KI-basierte zusammengesetzte Bewertung | Composite Rating 0-100 aus mehreren Faktoren<br>Siehe Asset Score & Ratings Seite für vollständige Aufschlüsselung | Score (0-100) |
-| **Empfehlung** | Ableitung aus Asset Score | ≥75: Kaufen<br>60-74: Kauf bei Rücksetzer<br>50-59: Halten<br>45-49: Beobachten<br><45: Verkaufen | Empfehlung |
-| **Datenvollständigkeit** | Prozentsatz verfügbarer Datenpunkte für Score-Berechnung | ≥50% gilt als zuverlässig | % |
+**Technische Indikatoren (Plus/Premium):**
 
-### Detail-Sheet (Modal)
+Unterhalb des Charts koennen Sie verschiedene Indikatoren ein- und ausschalten:
 
-Das Detail-Sheet bietet eine detaillierte Transaktionsübersicht:
+| Indikator | Was ist das? | Wie liest man ihn? | Beispiel |
+|-----------|-------------|-------------------|----------|
+| **SMA** (Simple Moving Average) | Der einfache gleitende Durchschnitt. Die App berechnet den Durchschnitt der Schlusskurse ueber die letzten N Tage (20, 50 oder 200). | Liegt der Kurs ueber dem SMA, ist der Trend aufwaerts. Liegt er darunter, ist der Trend abwaerts. Der SMA 200 gilt als wichtigste Trendlinie. | Apple-Kurs: 185 EUR, SMA 50: 178 EUR. Der Kurs ist ueber dem 50-Tage-Durchschnitt -- positives Signal. |
+| **EMA** (Exponential Moving Average) | Wie SMA, aber neuere Kurse werden staerker gewichtet. Reagiert schneller auf Kursaenderungen. | Wie SMA, aber empfindlicher. Wenn der EMA den SMA von unten nach oben kreuzt, ist das ein Kaufsignal ("Golden Cross"). | EMA 50 kreuzt SMA 50 von unten nach oben -- moegliches Kaufsignal. |
+| **RSI** (Relative Strength Index) | Ein Momentum-Indikator von 0 bis 100. Zeigt an, ob ein Asset "ueberkauft" oder "ueberverkauft" ist. | RSI > 70: Das Asset ist moeglicherweise ueberkauft (zu teuer) und koennte fallen. RSI < 30: Das Asset ist moeglicherweise ueberverkauft (zu billig) und koennte steigen. 30-70 ist neutral. | RSI = 25: Die Aktie ist stark gefallen und koennte sich erholen. |
+| **MACD** (Moving Average Convergence Divergence) | Zeigt die Beziehung zwischen zwei gleitenden Durchschnitten. Hilfreich fuer Trendwechsel. | Wenn die MACD-Linie die Signal-Linie von unten kreuzt, ist das ein Kaufsignal. Von oben kreuzen ist ein Verkaufssignal. | MACD kreuzt Signal-Linie aufwaerts -- der Trend koennte sich umkehren. |
+| **Bollinger** (Bollinger-Baender) | Zwei Baender um den 20-Tage-SMA herum, die 2 Standardabweichungen entfernt sind. Zeigen die Volatilitaet. | Enge Baender: Geringe Volatilitaet, oft vor grossen Bewegungen. Weite Baender: Hohe Volatilitaet. Kurs nahe am oberen Band: Moeglicherweise ueberkauft. Kurs nahe am unteren Band: Moeglicherweise ueberverkauft. | Die Baender verengen sich -- eine grosse Preisbewegung koennte bevorstehen. |
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Anteile** | Gesamtzahl gehaltener Anteile | Summe aus allen Transaktionen | Dezimal |
-| **Invest** | Gesamtinvestition | Summe aus (Kaufpreis × Anteile) für alle Käufe | EUR |
-| **Wert** | Aktueller Gesamtwert | currentPriceInEUR × shares | EUR |
-| **G/V** | Gewinn/Verlust mit Farbcodierung | Wert - Invest<br>Grün bei Gewinn, Rot bei Verlust | EUR (vorzeichen) |
-| **Kategorie** | Asset-Typ Auswahl | Picker für Aktie/ETF/Krypto | Kategorie |
-| **52-Wochen-Bereich** | Wie im Detail-Panel | Mit zusätzlichem Label "Aktuell: X%" | EUR + % |
-| **Transaktionsliste** | Alle Transaktionen für dieses Asset | Liste mit:<br>- Typ-Icon (Kauf/Verkauf)<br>- Datum<br>- Menge × Preis<br>- Gebühren<br>- Gesamtsumme | Liste |
+**Volumen:** Unterhalb des Preis-Charts sehen Sie Volumenbalken. Das Volumen zeigt, wie viele Aktien an einem Tag gehandelt wurden. Hohes Volumen bei Kursaenderungen bestaetigt den Trend.
 
-### Zusätzliche Funktionen
+### Detail-Panel -- Zusaetzliche Informationen
 
-| Funktion | Beschreibung | Einheit |
-|----------|--------------|---------|
-| **Such-/Filterleiste** | Filtert Asset-Tabelle nach Symbol oder Name | Text-Eingabe |
-| **Sortierung** | Sortierung nach jeder Spalte (auf-/absteigend) | Toggle |
-| **Auswahl-Modus** | Mehrfach-Auswahl für Batch-Operationen | Checkbox |
-| **Kontextmenü** | Rechtsklick-Menü für schnelle Aktionen (Bearbeiten, Löschen, Details) | Menü |
+Rechts neben dem Chart erscheint ein Detail-Panel fuer das ausgewaehlte Asset:
+
+**52-Wochen-Bereich:**
+Der 52-Wochen-Bereich zeigt den niedrigsten und hoechsten Kurs der letzten 12 Monate als Fortschrittsbalken. Sie sehen sofort, wo der aktuelle Kurs im Vergleich zu seinem Jahreshoch und -tief liegt.
+
+*Beispiel:* Apple hatte ein 52-Wochen-Tief von 150 EUR und ein -Hoch von 200 EUR. Der aktuelle Kurs ist 185 EUR. Position: (185 - 150) / (200 - 150) = 70%. Das bedeutet: Der Kurs liegt bei 70% seines Jahres-Bereichs -- naeher am Hoch als am Tief.
+
+**Asset Score (Plus/Premium):**
+Eine AI-basierte Gesamtbewertung von 0 bis 100 Punkten, die fundamentale Daten, Bewertung, Technik, Risiko und Marktstimmung kombiniert. Mehr dazu auf der Seite [Asset Score & Ratings](Asset-Score-Ratings).
+
+| Score | Empfehlung | Was bedeutet das? |
+|-------|------------|-------------------|
+| 75-100 | Kaufen | Starke positive Signale in fast allen Bereichen |
+| 60-74 | Kauf bei Ruecksetzer | Gute Qualitaet, aber warten Sie auf einen guenstigeren Einstiegspreis |
+| 50-59 | Halten | Neutral -- weder kaufen noch verkaufen |
+| 45-49 | Beobachten | Schwaeche-Signale -- engmaschig ueberwachen |
+| 0-44 | Verkaufen | Mehrere negative Signale -- Verkauf erwaegen |
+
+**Datenvollstaendigkeit:** Zeigt an, wie viele Datenpunkte fuer die Score-Berechnung verfuegbar waren. Ab 50% gilt der Score als zuverlaessig.
+
+### Detail-Sheet -- Transaktionen bearbeiten
+
+Klicken Sie auf das Detail-Icon (Chevron) in der Tabelle, um das Detail-Sheet zu oeffnen. Es zeigt:
+
+- **Kopfbereich:** Anteile, Investition, aktueller Wert und G/V mit Farbcodierung
+- **Kategorie-Picker:** Aendern Sie den Asset-Typ (Aktie, ETF, Krypto)
+- **52-Wochen-Bereich:** Wie im Detail-Panel, mit genauer Prozentangabe
+- **Transaktionsliste:** Alle Transaktionen fuer dieses Asset als scrollbare Liste
+  - Jede Transaktion zeigt: Typ-Icon, Datum, Menge x Preis, Gebuehren, Gesamtsumme
+  - Klicken Sie auf eine Transaktion, um sie in das Bearbeitungsformular zu laden
+  - Jede Transaktion hat einen Loeschen-Button mit Bestaetigungsdialog
 
 ---
 
-## 🇬🇧 English
+## English
 
-The Portfolio view provides a detailed overview of all assets with comprehensive table, charts, technical indicators, and detail panels.
+The Portfolio view is the heart of AktienTracker. Here you can see all your securities in a clear table, analyze detailed charts with technical indicators, and receive AI-based ratings for each asset.
 
-### Asset Table
+### Asset Table -- All Your Positions at a Glance
 
-The main table displays all portfolio positions with all important metrics:
+The main table shows all securities in your portfolio with 13 columns plus a detail icon. The table is professionally designed: headers are centered, numbers are right-aligned, text (like sector) is centered. When you click a row, it is highlighted with a rounded selection indicator.
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **ASSET** | Symbol + company name with logo | Ticker symbol, company name, logo icon | Text |
-| **Buy Badge** | Number of buy transactions for this asset | Count of all transactions with type "Buy" | Count |
-| **SHARES** | Number of shares held | Sum of all transactions (buys - sells) | Decimal |
-| **INVEST** | Total invested amount | averagePriceInEUR × shares | EUR |
-| **AVG PRICE** | Average purchase price per share | Weighted average from all buy transactions, converted to EUR | EUR |
-| **PRICE** | Current market price | Source: YahooService real-time/delayed data | EUR |
-| **VALUE** | Current position value | currentPriceInEUR × shares | EUR |
-| **P&L €** | Absolute profit/loss | VALUE - INVEST (totalValueInEUR - totalInvestmentInEUR) | EUR (signed, green/red) |
-| **P&L %** | Percentage profit/loss | (profitLossEUR / totalInvestmentInEUR) × 100 | % (signed, colored) |
-| **Live / 15 Min. Badge** | Data freshness indicator | "Live" for real-time access, "15 Min." for delayed quotes | Badge |
+**The 13 columns in detail:**
 
-### Chart Area
+| Column | Width | What does it show? | Explanation for beginners | Example |
+|--------|-------|-------------------|--------------------------|---------|
+| **ASSET** | 250px | Icon, name (top) and symbol (bottom) | The company logo, full name, and stock ticker. The name is displayed above the symbol. | Apple Inc. (top), AAPL (bottom), with Apple logo |
+| **INVEST** | - | Your invested amount | How much money you spent on this position. Calculation: average price x number of shares. | 1,700.00 EUR (you bought 10 shares at an average of 170 EUR) |
+| **MENGE** (Quantity) | - | Number of your shares | How many stocks, ETF units, or crypto units you own. Purchases increase, sales decrease this number. | 10.00 (you own 10 shares) |
+| **BUYIN** | - | Average purchase price | The price you paid per share on average. If you bought at different times, the weighted average is calculated. This term comes from poker/trading -- it is literally the price at which you "bought in". | 170.00 EUR (weighted average of all purchases) |
+| **KURS** (Price) | - | Current market price | The current price of the security on the stock exchange. Provided by Yahoo Finance (real-time or 15 min. delayed). | 185.00 EUR (current Apple price) |
+| **WERT** (Value) | - | Current position value | What your position is currently worth. Calculation: current price x number of shares. | 1,850.00 EUR (10 x 185) |
+| **TAG EUR** (Day EUR) | - | Today's change in EUR | How much money you gained or lost with this position today. | +15.00 EUR (the price rose 1.50 EUR per share today, x 10 shares) |
+| **TAG %** (Day %) | - | Today's change in percent | The percentage price change today. | +0.82% |
+| **G/V EUR** (P&L EUR) | - | Total profit/loss in EUR | The difference between current value and investment. Positive = profit, negative = loss. Green for profit, red for loss. | +150.00 EUR (1,850 - 1,700) |
+| **G/V %** (P&L %) | - | Total profit/loss in percent | Your percentage return on this position. | +8.82% (150 / 1,700 x 100) |
+| **ANTEIL** (Share) | - | Portfolio allocation | What percentage of your total portfolio value this position represents. Helps identify if a position is too dominant. | 35.2% (this position makes up 35.2% of your portfolio) |
+| **SEKTOR** (Sector) | - | Industry classification | The economic sector the company belongs to. | Technology |
+| **DIV** (Dividends) | - | Accumulated dividends | The total sum of all dividends you have received from this asset. | 42.50 EUR (sum of all dividend payments received so far) |
+| **Detail Icon** | - | Chevron arrow | Click the arrow to open the transaction sheet for this asset. There you can see all transactions and edit them. | Arrow icon on the right edge |
 
-The chart area offers comprehensive technical analysis tools:
+**Sorting and Search:**
+- **Search:** Type in the search field to filter the table by symbol or name. For example, if you type "App", only Apple is shown.
+- **Sorting:** Click a column header to sort ascending or descending by that column. A second click reverses the order.
+- **Context menu:** Right-click a row to open a menu for quick actions (Edit, Delete, Details).
+- **Multi-select:** You can select multiple rows simultaneously for batch operations.
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Candlestick Chart** | Open/High/Low/Close price history | Source: ChartDataService | Visual |
-| **SMA** | Simple Moving Average | Average closing price over N periods<br>Periods: 20, 50, 200 days | Price |
-| **EMA** | Exponential Moving Average | Weighted moving average giving more weight to recent prices | Price |
-| **RSI** | Relative Strength Index | Momentum oscillator (0-100)<br>>70 = overbought, <30 = oversold | Index |
-| **MACD** | Moving Average Convergence Divergence | Trend-following momentum indicator<br>Difference between fast and slow EMA | Value |
-| **Bollinger Bands** | Volatility bands | ±2 standard deviations from 20-day SMA | Price |
-| **Volume** | Trading volume | Volume bars below price chart | Count |
+### Chart Area -- Technical Analysis
 
-### Detail Panel
+When you select an asset in the table, a detailed chart appears. The chart type picker is located below the chart, right next to the indicator buttons.
 
-The detail panel shows additional information about the selected asset:
+**What is a candlestick chart?** A candlestick chart shows four price points for each time period: the opening price (Open), the highest price (High), the lowest price (Low), and the closing price (Close). Green candles mean: the price rose. Red candles mean: the price fell.
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **52-Week Range** | Lowest and highest price in last 52 weeks | Shows current position as progress bar<br>fiftyTwoWeekPosition = (currentPrice - low) / (high - low) | EUR range + % position |
-| **Asset Score** | AI-based composite rating | Composite rating 0-100 from multiple factors<br>See Asset Score & Ratings page for full breakdown | Score (0-100) |
-| **Recommendation** | Derived from Asset Score | ≥75: Buy<br>60-74: Buy on Dip<br>50-59: Hold<br>45-49: Watch<br><45: Sell | Recommendation |
-| **Data Completeness** | Percentage of available data points for score calculation | ≥50% considered reliable | % |
+**Technical Indicators (Plus/Premium):**
 
-### Detail Sheet (Modal)
+Below the chart you can toggle various indicators on and off:
 
-The detail sheet provides a detailed transaction overview:
+| Indicator | What is it? | How to read it? | Example |
+|-----------|------------|----------------|---------|
+| **SMA** (Simple Moving Average) | The simple moving average. The app calculates the average of closing prices over the last N days (20, 50, or 200). | If the price is above the SMA, the trend is up. If below, the trend is down. The SMA 200 is considered the most important trend line. | Apple price: 185 EUR, SMA 50: 178 EUR. The price is above the 50-day average -- positive signal. |
+| **EMA** (Exponential Moving Average) | Like SMA, but recent prices are weighted more heavily. Reacts faster to price changes. | Like SMA, but more sensitive. When the EMA crosses the SMA from below, it is a buy signal ("Golden Cross"). | EMA 50 crosses SMA 50 from below -- possible buy signal. |
+| **RSI** (Relative Strength Index) | A momentum indicator from 0 to 100. Shows whether an asset is "overbought" or "oversold". | RSI > 70: The asset may be overbought (too expensive) and could fall. RSI < 30: The asset may be oversold (too cheap) and could rise. 30-70 is neutral. | RSI = 25: The stock has fallen heavily and could recover. |
+| **MACD** (Moving Average Convergence Divergence) | Shows the relationship between two moving averages. Helpful for trend reversals. | When the MACD line crosses the signal line from below, it is a buy signal. Crossing from above is a sell signal. | MACD crosses signal line upward -- the trend could be reversing. |
+| **Bollinger** (Bollinger Bands) | Two bands around the 20-day SMA, placed 2 standard deviations away. Show volatility. | Narrow bands: Low volatility, often before big moves. Wide bands: High volatility. Price near upper band: Possibly overbought. Price near lower band: Possibly oversold. | The bands are narrowing -- a big price move could be coming. |
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Shares** | Total shares held | Sum of all transactions | Decimal |
-| **Invest** | Total investment | Sum of (purchase price × shares) for all buys | EUR |
-| **Value** | Current total value | currentPriceInEUR × shares | EUR |
-| **P&L** | Profit/loss with color coding | Value - Invest<br>Green for profit, red for loss | EUR (signed) |
-| **Category** | Asset type picker | Picker for Stock/ETF/Crypto | Category |
-| **52-Week Range** | Same as detail panel | With additional label "Current: X%" | EUR + % |
-| **Transaction List** | All transactions for this asset | List with:<br>- Type icon (Buy/Sell)<br>- Date<br>- Amount × Price<br>- Fees<br>- Total | List |
+**Volume:** Below the price chart you see volume bars. Volume shows how many shares were traded on a day. High volume during price changes confirms the trend.
 
-### Additional Features
+### Detail Panel -- Additional Information
 
-| Feature | Description | Unit |
-|---------|-------------|------|
-| **Search/Filter Bar** | Filters asset table by symbol or name | Text input |
-| **Sorting** | Sort by any column (ascending/descending) | Toggle |
-| **Selection Mode** | Multiple selection for batch operations | Checkbox |
-| **Context Menu** | Right-click menu for quick actions (Edit, Delete, Details) | Menu |
+To the right of the chart, a detail panel appears for the selected asset:
+
+**52-Week Range:**
+The 52-week range shows the lowest and highest price over the last 12 months as a progress bar. You can immediately see where the current price sits compared to its annual high and low.
+
+*Example:* Apple had a 52-week low of 150 EUR and a high of 200 EUR. The current price is 185 EUR. Position: (185 - 150) / (200 - 150) = 70%. This means: the price is at 70% of its annual range -- closer to the high than the low.
+
+**Asset Score (Plus/Premium):**
+An AI-based overall rating from 0 to 100 points that combines fundamental data, valuation, technicals, risk, and market sentiment. More details on the [Asset Score & Ratings](Asset-Score-Ratings) page.
+
+| Score | Recommendation | What does it mean? |
+|-------|---------------|-------------------|
+| 75-100 | Buy | Strong positive signals in almost all areas |
+| 60-74 | Buy on Dip | Good quality, but wait for a better entry price |
+| 50-59 | Hold | Neutral -- neither buy nor sell |
+| 45-49 | Watch | Weakness signals -- monitor closely |
+| 0-44 | Sell | Multiple negative signals -- consider selling |
+
+**Data Completeness:** Shows how many data points were available for the score calculation. From 50% onward, the score is considered reliable.
+
+### Detail Sheet -- Edit Transactions
+
+Click the detail icon (chevron) in the table to open the detail sheet. It shows:
+
+- **Header area:** Shares, investment, current value, and P&L with color coding
+- **Category picker:** Change the asset type (Stock, ETF, Crypto)
+- **52-week range:** Like the detail panel, with exact percentage
+- **Transaction list:** All transactions for this asset as a scrollable list
+  - Each transaction shows: type icon, date, quantity x price, fees, total
+  - Click a transaction to load it into the edit form
+  - Each transaction has a delete button with confirmation dialog

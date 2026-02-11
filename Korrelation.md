@@ -1,317 +1,163 @@
 # Korrelation / Correlation
 
-Portfolio-Korrelationsanalyse, Sektor-Korrelation und historische Rolling-Korrelation. Premium-Features.
+## Deutsch
 
-Portfolio correlation analysis, sector correlation, and historical rolling correlation. Premium features.
+### Was ist Korrelation?
 
----
+Korrelation misst, wie stark sich zwei Wertpapiere gemeinsam bewegen. Wenn Apple und Microsoft fast immer gleichzeitig steigen und fallen, sind sie stark korreliert. Wenn Gold steigt, waehrend Aktien fallen, sind Gold und Aktien negativ korreliert.
 
-## 🇩🇪 Portfolio-Korrelation
+**Warum ist das wichtig?** Wenn alle Ihre Aktien miteinander korreliert sind, bewegt sich Ihr gesamtes Portfolio in die gleiche Richtung. An einem schlechten Tag fallen dann ALLE Ihre Positionen gleichzeitig. Mit unkorrelierten Assets gleichen sich Verluste und Gewinne teilweise aus -- das ist der Kern der Diversifikation.
 
-### Übersicht
+**Einfache Analogie:** Stellen Sie sich vor, Sie besitzen zwei Eisdielen. Eine am Strand (gut bei Sonne) und eine in den Bergen (gut bei Regen). Beide zusammen sorgen dafuer, dass Sie bei JEDEM Wetter Umsatz machen. Das ist negative Korrelation -- und genau das wollen Sie in Ihrem Portfolio.
 
-Die Portfolio-Korrelationsanalyse zeigt, wie stark Ihre Assets miteinander korreliert sind. Eine niedrige durchschnittliche Korrelation bedeutet bessere Diversifikation und geringeres Klumpenrisiko.
+### Die Korrelations-Skala
 
-### Zusammenfassung
+Der Korrelationskoeffizient (r) liegt zwischen -1 und +1:
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Ø-Korrelation** | Durchschnitt aller paarweisen Pearson-Korrelationen | Mittelwert aller Korrelationskoeffizienten | Dezimal (-1 bis +1) |
-| **Höchstes Paar** | Asset-Paar mit der stärksten positiven Korrelation | Anzeige: "SYMBOL1 ↔ SYMBOL2" | Dezimal |
-| **Diversifikations-Score** | Wie gut das Portfolio diversifiziert ist | (1 - Ø-Korrelation) × 100, begrenzt auf 0-100 | X/100 |
+| Wert | Bedeutung | Was heisst das fuer Ihr Portfolio? | Beispiel |
+|------|-----------|-----------------------------------|----------|
+| **+1,0** | Perfekt positiv korreliert | Die Assets bewegen sich IMMER in die gleiche Richtung. Keinen Diversifikationsnutzen. | Zwei ETFs auf den gleichen Index |
+| **+0,7 bis +1,0** | Stark positiv korreliert | Die Assets bewegen sich fast immer zusammen. WARNUNG: Klumpenrisiko! | Apple und Microsoft (beide Tech-Giganten) |
+| **+0,4 bis +0,7** | Moderat positiv korreliert | Die Assets bewegen sich oft zusammen, aber nicht immer. | Tech-Aktie und Industrie-Aktie |
+| **-0,3 bis +0,3** | Schwach/keine Korrelation | Die Assets bewegen sich unabhaengig voneinander. IDEAL fuer Diversifikation! | US-Aktie und Goldminenaktie |
+| **-0,7 bis -0,3** | Moderat negativ korreliert | Wenn eines steigt, faellt das andere oft. Guter Hedging-Effekt. | Aktien und Anleihen |
+| **-1,0** | Perfekt negativ korreliert | Die Assets bewegen sich IMMER entgegengesetzt. Perfekter Hedge, aber selten in der Realitaet. | Theorie, kommt praktisch nicht vor |
 
-**Mindestanforderung:** 20 gemeinsame Datenpunkte für eine gültige Korrelationsberechnung
+### Portfolio-Korrelation
 
-### Korrelationsmatrix
+Die App berechnet die Pearson-Korrelation zwischen allen Ihren Assets auf Basis der **taeglichen Renditen** (nicht der Rohpreise -- siehe Berechnungsformeln fuer Details). Mindestens 20 gemeinsame Datenpunkte sind erforderlich.
 
-Die Matrix zeigt alle paarweisen Korrelationen zwischen Assets:
+**Zusammenfassung:**
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Zellenwert** | Pearson-Korrelationskoeffizient | r = Σ[(x-μx)(y-μy)] / √[Σ(x-μx)² × Σ(y-μy)²]<br>Berechnet auf täglichen Returns (nicht Rohpreisen) | Dezimal (±0.XXX) |
-| **Geteilte Tage** | Anzahl der Tage mit Daten für beide Assets | Count(gemeinsame Datenpunkte) | Stück |
-| **Richtung** | Bewegungsrichtung der Assets | **Gleichlaufend** (positiv): Assets bewegen sich zusammen<br>**Gegenläufig** (negativ): Assets bewegen sich entgegengesetzt | Text |
-| **Stärke** | Stärke der Korrelation | **Gering** (<0.4): Gute Diversifikation<br>**Mittel** (0.4-0.7): Moderate Korrelation<br>**Hoch** (>0.7): Klumpenrisiko | Text |
+| Kennzahl | Was bedeutet das? | Beispiel |
+|----------|-------------------|----------|
+| **Durchschnittliche Korrelation** | Der Mittelwert aller paarweisen Korrelationen. Je niedriger, desto besser diversifiziert. | 0,42 (moderater Zusammenhang) |
+| **Hoechstes Paar** | Die zwei Assets, die am staerksten zusammen bewegen. | AAPL und MSFT: 0,85 (sehr hoch -- Klumpenrisiko!) |
+| **Diversifikations-Score** | (1 - Durchschnittliche Korrelation) x 100. Je hoeher, desto besser. | 58/100 (akzeptable Diversifikation) |
 
-### Pearson-Korrelation: Detaillierte Formel
+**Warnsystem:** Die App warnt automatisch bei Asset-Paaren mit Korrelation ueber 0,7 und empfiehlt zu pruefen, ob beide Positionen noetig sind.
 
-Die Korrelation wird auf **täglichen Returns** berechnet, nicht auf Rohpreisen:
+**Steuerung:** Zeitraum (1M, 3M, 6M, 1J) und maximale Anzahl Assets (10, 15, 20 nach Wert) einstellbar.
 
-```
-Return_i = (Preis_i - Preis_(i-1)) / Preis_(i-1)
+**Praxisbeispiel:** Maria hat 8 Assets im Portfolio. Die Korrelationsmatrix zeigt: Apple/Microsoft haben r = 0,85, Apple/NVIDIA r = 0,78, Microsoft/NVIDIA r = 0,80. Das bedeutet: Ihre drei groessten Positionen bewegen sich fast synchron. Wenn Tech-Aktien fallen, fallen ALLE drei gleichzeitig. Der Diversifikations-Score ist nur 35/100. Die App empfiehlt: "Pruefen Sie, ob Sie alle drei Tech-Positionen benoetigen. Erwaegen Sie, einen Teil in einen anderen Sektor umzuschichten (z.B. Gesundheit, Energie oder Gold)."
 
-r = Σ[(Return_x - μ_x)(Return_y - μ_y)] / √[Σ(Return_x - μ_x)² × Σ(Return_y - μ_y)²]
+### Sektor-Korrelation -- 11x11 Matrix
 
-wobei:
-- Return_x, Return_y = tägliche Returns der Assets X und Y
-- μ_x, μ_y = Durchschnittliche Returns
-- r = Korrelationskoeffizient (-1 bis +1)
-```
+Zeigt die Korrelation zwischen den 11 S&P-Sektoren anhand repraesentativer ETFs:
 
-### Hohe Korrelationen (Warnungen)
+| Sektor | ETF-Ticker |
+|--------|-----------|
+| Technologie | XLK |
+| Finanzen | XLF |
+| Gesundheit | XLV |
+| Zyklischer Konsum | XLY |
+| Basiskonsumgueter | XLP |
+| Energie | XLE |
+| Industrie | XLI |
+| Grundstoffe | XLB |
+| Immobilien | XLRE |
+| Versorger | XLU |
+| Kommunikation | XLC |
 
-Das System zeigt automatisch alle Asset-Paare mit Korrelation > 0.7:
+**Typische Muster:**
+- **Defensive Sektoren** (Versorger, Basiskonsumgueter) sind oft schwach oder negativ korreliert mit zyklischen Sektoren -- ideal als Stabilisator im Portfolio
+- **Zyklische Sektoren** (Technologie, Konsum, Finanzen) sind meist stark positiv korreliert -- im Aufschwung steigen alle, im Abschwung fallen alle
+- **Energie** hat oft einzigartige Muster aufgrund von Rohstoffpreisen -- kann als Diversifizierer wirken
 
-- **Warnung:** Klumpenrisiko durch hohe Korrelation
-- **Anzeige:** SYMBOL1 ↔ SYMBOL2 + Korrelationswert + geteilte Tage
-- **Empfehlung:** Überprüfen Sie, ob beide Positionen notwendig sind
+**Wie liest man die Matrix?** Die 11x11-Heatmap zeigt fuer jedes Sektorpaar die Korrelation als Farbe: Dunkelgruen = stark positiv korreliert, Weiss = keine Korrelation, Dunkelrot = stark negativ korreliert. Die Diagonale (Sektor mit sich selbst) ist immer +1,0.
 
-### Steuerung
+### Historische Korrelation -- Rolling Window
 
-| Option | Werte | Beschreibung |
-|--------|-------|--------------|
-| **Zeitraum** | 1M, 3M, 6M, 1J | Zeitraum für historische Daten |
-| **Max Assets** | 10, 15, 20 | Anzahl der Top-Assets nach Wert |
+Korrelationen sind nicht statisch -- sie aendern sich ueber die Zeit. In einer Krise koennen ploetzlich Assets korreliert sein, die normalerweise unabhaengig sind (das sogenannte "Korrelations-Clustering in Krisen"). Die historische Korrelation zeigt, wie sich die Beziehung zwischen zwei Assets ueber die Zeit entwickelt hat.
 
----
+**Fenstergroessen:** 20, 30 oder 60 Handelstage mit einer Schrittweite von Fenster/5.
 
-## 🇬🇧 Portfolio Correlation
+**Beispiel:** 30-Tage-Fenster mit 6-Tage-Schritten: Berechnung 1 nutzt Tag 1-30, Berechnung 2 nutzt Tag 7-36, Berechnung 3 nutzt Tag 13-42, usw. So entsteht eine Zeitreihe der Korrelation.
 
-### Overview
+| Kennzahl | Was bedeutet das? | Beispiel |
+|----------|-------------------|----------|
+| **Durchschnitt** | Mittlere Korrelation ueber alle Fenster | 0,55 |
+| **Min / Max** | Niedrigster und hoechster beobachteter Wert | Min: 0,12 / Max: 0,89 |
+| **Stabilitaet** | Wie konstant die Korrelation bleibt (basierend auf Standardabweichung) | "Stabil" (Standardabweichung < 0,1), "Moderat" (0,1-0,2), "Instabil" (> 0,2) |
 
-The portfolio correlation analysis shows how strongly your assets are correlated with each other. A low average correlation means better diversification and lower cluster risk.
-
-### Summary
-
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Avg. Correlation** | Average of all pairwise Pearson correlations | Mean of all correlation coefficients | Decimal (-1 to +1) |
-| **Highest Pair** | Asset pair with the strongest positive correlation | Display: "SYMBOL1 ↔ SYMBOL2" | Decimal |
-| **Diversification Score** | How well the portfolio is diversified | (1 - Avg. Correlation) × 100, clamped to 0-100 | X/100 |
-
-**Minimum Requirement:** 20 shared data points for a valid correlation calculation
-
-### Correlation Matrix
-
-The matrix shows all pairwise correlations between assets:
-
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Cell Value** | Pearson correlation coefficient | r = Σ[(x-μx)(y-μy)] / √[Σ(x-μx)² × Σ(y-μy)²]<br>Calculated on daily returns (not raw prices) | Decimal (±0.XXX) |
-| **Shared Days** | Number of dates with data for both assets | Count(shared data points) | Count |
-| **Direction** | Movement direction of assets | **Positive**: Assets move together<br>**Negative**: Assets move opposite | Text |
-| **Strength** | Strength of correlation | **Low** (<0.4): Good diversification<br>**Medium** (0.4-0.7): Moderate correlation<br>**High** (>0.7): Cluster risk | Text |
-
-### Pearson Correlation: Detailed Formula
-
-Correlation is calculated on **daily returns**, not raw prices:
-
-```
-Return_i = (Price_i - Price_(i-1)) / Price_(i-1)
-
-r = Σ[(Return_x - μ_x)(Return_y - μ_y)] / √[Σ(Return_x - μ_x)² × Σ(Return_y - μ_y)²]
-
-where:
-- Return_x, Return_y = daily returns of assets X and Y
-- μ_x, μ_y = average returns
-- r = correlation coefficient (-1 to +1)
-```
-
-### High Correlations (Warnings)
-
-The system automatically shows all asset pairs with correlation > 0.7:
-
-- **Warning:** Cluster risk due to high correlation
-- **Display:** SYMBOL1 ↔ SYMBOL2 + correlation value + shared days
-- **Recommendation:** Review whether both positions are necessary
-
-### Controls
-
-| Option | Values | Description |
-|--------|--------|-------------|
-| **Time Range** | 1M, 3M, 6M, 1J | Period for historical data |
-| **Max Assets** | 10, 15, 20 | Number of top assets by value |
+**Interpretation:**
+- **Stabile hohe Korrelation (>0,7):** Dauerhaftes Redundanzrisiko -- die Assets bewegen sich zverlaessig zusammen. Erwaegen Sie, eine Position zu reduzieren.
+- **Instabile Korrelation:** Die Beziehung ist unzuverlaessig -- manchmal bewegen sich die Assets zusammen, manchmal nicht. Weniger planbar.
+- **Stabile niedrige Korrelation (<0,4):** Gute, zuverlaessige Diversifikation -- die Assets bewegen sich dauerhaft unabhaengig. Ideal!
 
 ---
 
-## 🇩🇪 Sektor-Korrelation
+## English
 
-### Übersicht
+### What Is Correlation?
 
-Analysiert die Korrelation zwischen verschiedenen Marktsektoren anhand von 11 repräsentativen ETFs. Hilft beim Verständnis von sektorübergreifenden Abhängigkeiten.
+Correlation measures how strongly two securities move together. If Apple and Microsoft almost always rise and fall at the same time, they are strongly correlated. If gold rises while stocks fall, gold and stocks are negatively correlated.
 
-### 11 Sektor-ETFs
+**Why is this important?** If all your stocks are correlated with each other, your entire portfolio moves in the same direction. On a bad day, ALL your positions fall simultaneously. With uncorrelated assets, losses and gains partially offset each other -- this is the core of diversification.
 
-| Sektor | ETF | Ticker |
-|--------|-----|--------|
-| **Technologie** | Technology Select Sector SPDR | XLK |
-| **Finanzen** | Financial Select Sector SPDR | XLF |
-| **Gesundheit** | Health Care Select Sector SPDR | XLV |
-| **Zyklischer Konsum** | Consumer Discretionary Select Sector SPDR | XLY |
-| **Basiskonsumgüter** | Consumer Staples Select Sector SPDR | XLP |
-| **Energie** | Energy Select Sector SPDR | XLE |
-| **Industrie** | Industrial Select Sector SPDR | XLI |
-| **Grundstoffe** | Materials Select Sector SPDR | XLB |
-| **Immobilien** | Real Estate Select Sector SPDR | XLRE |
-| **Versorger** | Utilities Select Sector SPDR | XLU |
-| **Kommunikation** | Communication Services Select Sector SPDR | XLC |
+**Simple analogy:** Imagine you own two ice cream shops. One at the beach (good in sunshine) and one in the mountains (good in rain). Together they ensure you have revenue in ANY weather. That is negative correlation -- and exactly what you want in your portfolio.
 
-### 11×11 Korrelationsmatrix
+### The Correlation Scale
 
-Die Matrix zeigt die Pearson-Korrelationen zwischen allen Sektorpaaren basierend auf täglichen ETF-Returns.
+The correlation coefficient (r) ranges from -1 to +1:
 
-### Zusammenfassung
+| Value | Meaning | What does it mean for your portfolio? | Example |
+|-------|---------|--------------------------------------|---------|
+| **+1.0** | Perfectly positively correlated | Assets ALWAYS move in the same direction. No diversification benefit. | Two ETFs on the same index |
+| **+0.7 to +1.0** | Strongly positively correlated | Assets almost always move together. WARNING: Cluster risk! | Apple and Microsoft (both tech giants) |
+| **+0.4 to +0.7** | Moderately positively correlated | Assets often move together, but not always. | Tech stock and industrial stock |
+| **-0.3 to +0.3** | Weak/no correlation | Assets move independently. IDEAL for diversification! | US stock and gold mining stock |
+| **-0.7 to -0.3** | Moderately negatively correlated | When one rises, the other often falls. Good hedging effect. | Stocks and bonds |
+| **-1.0** | Perfectly negatively correlated | Assets ALWAYS move oppositely. Perfect hedge, but rare in reality. | Theory, practically never occurs |
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Ø Sektor-Korrelation** | Durchschnitt aller Sektor-Paar-Korrelationen | Mittelwert der Matrix (ohne Diagonale) | Dezimal |
-| **Höchstes Paar** | Am stärksten korreliertes Sektorpaar | Max(Korrelationsmatrix) | Dezimal |
-| **Niedrigstes Paar** | Am schwächsten korreliertes Sektorpaar (beste Diversifikation) | Min(Korrelationsmatrix) | Dezimal |
+### Portfolio Correlation
 
-### Interpretation
+The app calculates the Pearson correlation between all your assets based on **daily returns** (not raw prices -- see Calculation Formulas for details). At least 20 shared data points are required.
 
-- **Defensive Sektoren** (Versorger, Basiskonsumgüter): Oft negativ oder schwach korreliert mit zyklischen Sektoren
-- **Zyklische Sektoren** (Technologie, Zyklischer Konsum): Meist stark positiv korreliert untereinander
-- **Energie:** Oft einzigartige Korrelationsmuster aufgrund von Rohstoffpreisen
+**Summary:**
 
----
+| Metric | What does it mean? | Example |
+|--------|-------------------|---------|
+| **Average Correlation** | The mean of all pairwise correlations. Lower = better diversified. | 0.42 (moderate relationship) |
+| **Highest Pair** | The two assets that move together most strongly. | AAPL and MSFT: 0.85 (very high -- cluster risk!) |
+| **Diversification Score** | (1 - Average Correlation) x 100. Higher = better. | 58/100 (acceptable diversification) |
 
-## 🇬🇧 Sector Correlation
+**Warning system:** The app automatically warns about asset pairs with correlation above 0.7 and recommends reviewing whether both positions are necessary.
 
-### Overview
+**Controls:** Time period (1M, 3M, 6M, 1Y) and maximum number of assets (10, 15, 20 by value) are adjustable.
 
-Analyzes the correlation between different market sectors using 11 representative ETFs. Helps understand cross-sector dependencies.
+**Practical example:** Maria has 8 assets. The correlation matrix shows: Apple/Microsoft r = 0.85, Apple/NVIDIA r = 0.78, Microsoft/NVIDIA r = 0.80. Her three largest positions move almost in sync. If tech stocks fall, ALL three fall simultaneously. Diversification Score: only 35/100. The app recommends considering shifting some allocation to a different sector (e.g., healthcare, energy, or gold).
 
-### 11 Sector ETFs
+### Sector Correlation -- 11x11 Matrix
 
-| Sector | ETF | Ticker |
-|--------|-----|--------|
-| **Technology** | Technology Select Sector SPDR | XLK |
-| **Financials** | Financial Select Sector SPDR | XLF |
-| **Healthcare** | Health Care Select Sector SPDR | XLV |
-| **Consumer Discretionary** | Consumer Discretionary Select Sector SPDR | XLY |
-| **Consumer Staples** | Consumer Staples Select Sector SPDR | XLP |
-| **Energy** | Energy Select Sector SPDR | XLE |
-| **Industrials** | Industrial Select Sector SPDR | XLI |
-| **Materials** | Materials Select Sector SPDR | XLB |
-| **Real Estate** | Real Estate Select Sector SPDR | XLRE |
-| **Utilities** | Utilities Select Sector SPDR | XLU |
-| **Communication** | Communication Services Select Sector SPDR | XLC |
+Shows the correlation between the 11 S&P sectors using representative ETFs (XLK, XLF, XLV, XLY, XLP, XLE, XLI, XLB, XLRE, XLU, XLC).
 
-### 11×11 Correlation Matrix
+**How to read the matrix:** The 11x11 heatmap shows each sector pair's correlation as a color: dark green = strongly positively correlated, white = no correlation, dark red = strongly negatively correlated. The diagonal (sector with itself) is always +1.0.
 
-The matrix shows Pearson correlations between all sector pairs based on daily ETF returns.
+**Typical patterns:**
+- **Defensive sectors** (Utilities, Consumer Staples) are often weakly or negatively correlated with cyclical sectors -- ideal as a portfolio stabilizer
+- **Cyclical sectors** (Technology, Consumer Discretionary, Financials) are usually strongly positively correlated -- in upswings they all rise, in downturns they all fall
+- **Energy** often has unique patterns due to commodity prices -- can act as a diversifier
 
-### Summary
+### Historical Correlation -- Rolling Window
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Avg. Sector Correlation** | Average of all sector-pair correlations | Mean of matrix (excluding diagonal) | Decimal |
-| **Highest Pair** | Most correlated sector pair | Max(correlation matrix) | Decimal |
-| **Lowest Pair** | Least correlated sector pair (best diversification) | Min(correlation matrix) | Decimal |
+Correlations are not static -- they change over time. In a crisis, assets that are normally independent can suddenly become correlated (so-called "correlation clustering in crises"). Historical correlation shows how the relationship between two assets has evolved over time.
 
-### Interpretation
+**Window sizes:** 20, 30, or 60 trading days with step size = window/5.
 
-- **Defensive Sectors** (Utilities, Consumer Staples): Often negatively or weakly correlated with cyclical sectors
-- **Cyclical Sectors** (Technology, Consumer Discretionary): Usually strongly positively correlated with each other
-- **Energy:** Often unique correlation patterns due to commodity prices
+**Example:** 30-day window with 6-day steps: Calculation 1 uses days 1-30, Calculation 2 uses days 7-36, Calculation 3 uses days 13-42, etc. This creates a time series of correlation.
+
+| Metric | What does it mean? | Example |
+|--------|-------------------|---------|
+| **Average** | Mean correlation across all windows | 0.55 |
+| **Min / Max** | Lowest and highest observed values | Min: 0.12 / Max: 0.89 |
+| **Stability** | How constant the correlation remains (based on standard deviation) | "Stable" (std dev < 0.1), "Moderate" (0.1-0.2), "Unstable" (> 0.2) |
+
+**Interpretation:**
+- **Stable high correlation (>0.7):** Persistent redundancy risk -- the assets reliably move together. Consider reducing one position.
+- **Unstable correlation:** The relationship is unreliable -- sometimes assets move together, sometimes not. Less predictable.
+- **Stable low correlation (<0.4):** Good, reliable diversification -- the assets persistently move independently. Ideal!
 
 ---
 
-## 🇩🇪 Historische Korrelation
-
-### Übersicht
-
-Zeigt, wie sich die Korrelation zwischen Asset-Paaren über die Zeit verändert hat. Verwendet eine Rolling-Window-Analyse zur Identifikation von Stabilitäts- und Instabilitätsphasen.
-
-### Rolling-Window-Analyse
-
-| Parameter | Werte | Beschreibung |
-|-----------|-------|--------------|
-| **Fenster** | 20, 30, 60 Handelstage | Anzahl der Tage pro Korrelationsberechnung |
-| **Schrittweite** | Fenster / 5 | Anzahl der Tage zwischen Berechnungen (z.B. 20-Tage-Fenster → 4-Tage-Schritte) |
-
-**Beispiel:** Bei einem 30-Tage-Fenster mit 6-Tage-Schritten:
-- Berechnung 1: Tag 1-30
-- Berechnung 2: Tag 7-36
-- Berechnung 3: Tag 13-42
-- usw.
-
-### Statistiken pro Asset-Paar
-
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Durchschnitt** | Durchschnittliche Korrelation über alle Fenster | Mittelwert aller Rolling-Korrelationen | Dezimal (±0.XXX) |
-| **Min** | Niedrigste beobachtete Korrelation | Minimum aller Fenster | Dezimal |
-| **Max** | Höchste beobachtete Korrelation | Maximum aller Fenster | Dezimal |
-| **Spanne** | Variationsbreite | Max - Min | Dezimal |
-| **Stabilität** | Wie stabil die Korrelation über Zeit ist | Basierend auf Standardabweichung σ:<br>**σ < 0.1:** Stabil<br>**0.1 ≤ σ < 0.2:** Moderat<br>**σ ≥ 0.2:** Instabil | Text |
-
-### Chart-Darstellung
-
-- **X-Achse:** Datum (monatliche Markierungen)
-- **Y-Achse:** Korrelationskoeffizient (-1 bis +1)
-- **Linie:** Rolling-Korrelation über Zeit
-- **Gestrichelte Linie:** Durchschnittliche Korrelation
-- **Farbcodierung:** Grün (negativ/gering), Gelb (mittel), Rot (hoch)
-
-### Interpretation
-
-**Stabile hohe Korrelation (>0.7):**
-- Redundanzrisiko
-- Überprüfen Sie Portfolio-Diversifikation
-
-**Instabile Korrelation:**
-- Beziehung zwischen Assets verändert sich
-- Erhöhte Unsicherheit
-
-**Stabile niedrige Korrelation (<0.4):**
-- Gute Diversifikation
-- Stabile Hedge-Beziehung
-
----
-
-## 🇬🇧 Historical Correlation
-
-### Overview
-
-Shows how correlation between asset pairs has changed over time. Uses rolling-window analysis to identify stability and instability phases.
-
-### Rolling-Window Analysis
-
-| Parameter | Values | Description |
-|-----------|--------|-------------|
-| **Window** | 20, 30, 60 trading days | Number of days per correlation calculation |
-| **Step Size** | Window / 5 | Number of days between calculations (e.g., 20-day window → 4-day steps) |
-
-**Example:** With a 30-day window and 6-day steps:
-- Calculation 1: Day 1-30
-- Calculation 2: Day 7-36
-- Calculation 3: Day 13-42
-- etc.
-
-### Statistics per Asset Pair
-
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Average** | Average correlation across all windows | Mean of all rolling correlations | Decimal (±0.XXX) |
-| **Min** | Lowest observed correlation | Minimum across all windows | Decimal |
-| **Max** | Highest observed correlation | Maximum across all windows | Decimal |
-| **Range** | Variation range | Max - Min | Decimal |
-| **Stability** | How stable the correlation is over time | Based on standard deviation σ:<br>**σ < 0.1:** Stable<br>**0.1 ≤ σ < 0.2:** Moderate<br>**σ ≥ 0.2:** Unstable | Text |
-
-### Chart Display
-
-- **X-Axis:** Date (monthly markers)
-- **Y-Axis:** Correlation coefficient (-1 to +1)
-- **Line:** Rolling correlation over time
-- **Dashed Line:** Average correlation
-- **Color Coding:** Green (negative/low), Yellow (medium), Red (high)
-
-### Interpretation
-
-**Stable High Correlation (>0.7):**
-- Redundancy risk
-- Review portfolio diversification
-
-**Unstable Correlation:**
-- Relationship between assets is changing
-- Increased uncertainty
-
-**Stable Low Correlation (<0.4):**
-- Good diversification
-- Stable hedge relationship
-
----
-
-*Diese Features sind Teil des Premium-Abonnements. / These features are part of the Premium subscription.*
+*Dieses Feature ist Teil des Premium-Abonnements. / This feature is part of the Premium subscription.*

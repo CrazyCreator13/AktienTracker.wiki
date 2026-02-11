@@ -1,535 +1,271 @@
 # Risiko-Analyse / Risk Analysis
 
-Umfassende Risikoanalyse mit Monte-Carlo-Simulation, Risikobudgetierung, Backtesting und Sektorrotation. Premium-Funktionen.
+## Deutsch
 
-Comprehensive risk analysis including Monte Carlo simulation, risk budgeting, backtesting, and sector rotation. Premium features.
+Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie besteht aus fuenf Modulen: Monte-Carlo-Simulation, Risikobudget, Backtest, Sektor-Backtest und Sektor-Rotation. Alle sind **Premium-Features**.
 
----
-
-## 🇩🇪 Deutsch
-
-### MONTE-CARLO-SIMULATION
-
-Die Monte-Carlo-Simulation erstellt 1.000 mögliche Zukunftsszenarien für Ihr Portfolio basierend auf historischer Volatilität und Korrelationen. Dies hilft, das Risiko extremer Verluste besser zu verstehen.
-
-#### Kernkennzahlen
-
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Median Drawdown** | Mittlerer maximaler Verlust über alle 1.000 simulierten Pfade | Median der maximalen Drawdowns aller Pfade | % (negativ) |
-| **Median-Rendite** | Mittlere Endrendite des Portfolios | Median der finalen Portfolio-Renditen | % |
-| **95. Perzentil** | Verlustgrenze, die in 95% der Szenarien nicht überschritten wird | 95. Perzentil der maximalen Drawdowns | % |
-| **99. Perzentil** | Extremes Tail-Risiko, nur in 1% der Fälle schlechter | 99. Perzentil der maximalen Drawdowns | % |
-| **Value at Risk (VaR)** | Maximaler erwarteter Verlust in 95% der Szenarien | Entspricht 95. Perzentil | % |
-
-#### Simulationsparameter
-
-- **Pfade**: 1.000 simulierte Szenarien (20 werden im Chart angezeigt)
-- **Methode**: Box-Muller-Transformation für normalverteilte Zufallsrenditen
-- **Portfolio-Gewichte**: Wertgewichtete Renditen der Top 15 Portfolio-Assets
-- **Zeithorizonte**: 1 Monat, 3 Monate, 6 Monate, 1 Jahr
-
-#### Histogramm
-
-Das Histogramm zeigt die Verteilung der maximalen Drawdowns über alle 1.000 Pfade. Risikozonen sind farblich markiert:
-- **Grün**: Geringe Verluste (<10%)
-- **Gelb**: Moderate Verluste (10-20%)
-- **Orange**: Hohe Verluste (20-30%)
-- **Rot**: Extreme Verluste (>30%)
-
-#### Risiko-Bewertung
-
-| Szenario | Bewertung |
-|----------|-----------|
-| 95%-Szenario zeigt >30% Verlust | **Hohes Risiko** - Diversifikation überprüfen |
-| 95%-Szenario zeigt 15-30% Verlust | **Mittleres Risiko** - Normalbereich für Aktienportfolios |
-| 95%-Szenario zeigt <15% Verlust | **Niedriges Risiko** - Gut diversifiziert oder defensiv |
+**Warum brauchen Sie Risiko-Analyse?** Viele Anleger schauen nur auf die Rendite: "Mein Portfolio hat 12% gemacht -- toll!" Aber das ist nur die halbe Wahrheit. Die andere Haelfte ist das Risiko: Wie wahrscheinlich ist es, dass Ihr Portfolio 20% oder mehr verliert? Koennte ein Crash Ihren Ruhestand gefaehrden? Die Risiko-Analyse beantwortet genau diese Fragen -- mit wissenschaftlichen Methoden, die auch professionelle Fondsmanager verwenden.
 
 ---
 
-### RISIKOBUDGET
+### Monte-Carlo-Simulation -- 1.000 moegliche Zukunftsszenarien
 
-Risikobudgetierung analysiert, wie viel jedes Asset zum Gesamtrisiko des Portfolios beiträgt, und optimiert die Gewichtungen basierend auf verschiedenen Methoden.
+**Was ist eine Monte-Carlo-Simulation?** Stellen Sie sich vor, Sie wuerden 1.000 Paralleluniversen simulieren, in denen Ihr Portfolio unterschiedliche Wege nimmt. In manchen Universen laeuft alles gut, in anderen gibt es Crashs, und in den meisten passiert etwas dazwischen. Die Monte-Carlo-Simulation zeigt Ihnen, wie wahrscheinlich verschiedene Ergebnisse sind.
 
-#### Methoden
+**Wie funktioniert das technisch?** Die App nimmt die historische Volatilitaet Ihrer groessten Assets (Top 15 nach Wert) und generiert 1.000 zufaellige Rendite-Pfade mit der Box-Muller-Methode (siehe Berechnungsformeln). Jeder Pfad simuliert einen moeglichen Kursverlauf. 20 dieser Pfade werden als Linien im Chart angezeigt, damit Sie die Bandbreite visuell sehen koennen.
 
-| Methode | Beschreibung | Einsatz |
-|---------|--------------|---------|
-| **Risk Parity** | Gleicher Risikobeitrag von jedem Asset | Maximale Risiko-Diversifikation |
-| **Inverse Volatilität** | Gewichtung umgekehrt proportional zur Volatilität | Weniger volatile Assets erhalten höheres Gewicht |
-| **Max Diversifikation** | Maximiert das Diversifikationsverhältnis | Optimiert für niedrigste Portfolio-Korrelation |
+**Kernkennzahlen:**
 
-#### Portfolio-Metriken
+| Kennzahl | Was bedeutet das? | Beispiel |
+|----------|-------------------|----------|
+| **Median Drawdown** | Der "typische" maximale Verlust, den Sie erwarten koennten. Die Haelfte aller 1.000 Szenarien war besser, die Haelfte schlechter. | -8,5% bedeutet: In einem typischen Szenario wuerde Ihr Portfolio maximal 8,5% vom Hoechststand fallen |
+| **Median-Rendite** | Die mittlere Endrendite ueber alle 1.000 Szenarien. | +4,2% bedeutet: In einem typischen Szenario waechst Ihr Portfolio um 4,2% |
+| **95. Perzentil** | Der Verlust, der in 95% der Szenarien NICHT ueberschritten wird. Nur in 5% der Faelle geht es schlechter. | -18% bedeutet: In 95 von 100 Szenarien verlieren Sie nicht mehr als 18% |
+| **99. Perzentil** | Das extreme Tail-Risiko. Nur in 1% der Faelle schlimmer. | -28% bedeutet: Fast nie schlimmer, aber im absoluten Worst Case -28% |
+| **Value at Risk (VaR)** | Entspricht dem 95. Perzentil. DER Standard fuer Risikomessung bei Banken weltweit. | VaR 95% = -18% |
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Portfolio-Volatilität** | Annualisierte Standardabweichung des Portfolios | Gewichtete Summe der Asset-Volatilitäten inkl. Korrelationen | % |
-| **Konzentration (HHI)** | Herfindahl-Hirschman-Index | Summe der quadrierten Gewichte: Σ(wᵢ²) | Dezimal (1/N bis 1.0) |
-| **Assets** | Anzahl der analysierten Assets | Zählung | Anzahl |
+**Zeithorizonte:** Sie koennen 4 verschiedene Zeitraeume simulieren: 1 Monat, 3 Monate, 6 Monate oder 1 Jahr. Laengere Zeithorizonte zeigen naturgemaeß groessere Schwankungsbreiten.
 
-**HHI-Interpretation**:
-- **1/N**: Perfekte Diversifikation (alle Assets gleich gewichtet)
-- **0.1-0.2**: Gut diversifiziert
-- **0.2-0.4**: Moderate Konzentration
-- **>0.4**: Hohe Konzentration, Klumpenrisiko
+**Histogramm:** Unterhalb des Charts zeigt ein Balkendiagramm die Verteilung der Drawdowns. Die Balken sind farbcodiert:
+- Gruen: Drawdown unter 10% (geringes Risiko)
+- Gelb: Drawdown 10-20% (moderates Risiko)
+- Orange: Drawdown 20-30% (hohes Risiko)
+- Rot: Drawdown ueber 30% (sehr hohes Risiko)
 
-#### Asset-Tabelle
+**Risiko-Bewertung (automatisch):**
+- 95%-Szenario > 30% Verlust = **Hohes Risiko** -- Ihr Portfolio ist stark gefaehrdet
+- 95%-Szenario 15-30% Verlust = **Mittleres Risiko** -- akzeptabel, aber pruefenswert
+- 95%-Szenario < 15% Verlust = **Niedriges Risiko** -- Ihr Portfolio ist gut aufgestellt
 
-| Spalte | Beschreibung | Einheit |
-|--------|--------------|---------|
-| **Name** | Asset-Symbol | - |
-| **Volatilität** | Individuelle annualisierte Volatilität | % |
-| **Aktuell** | Aktuelle Portfolio-Gewichtung | % |
-| **Risiko** | Risikobeitrag (Marginal Risk Contribution × Gewicht) | % |
-| **Optimal** | Empfohlene Gewichtung nach gewählter Methode | % |
-| **Delta** | Differenz zwischen aktuell und optimal (farbcodiert) | % (mit Vorzeichen) |
-
-**Farbcodierung Delta**:
-- **Grün** (positiv): Asset sollte höher gewichtet werden
-- **Rot** (negativ): Asset sollte niedriger gewichtet werden
-
-#### Chart
-
-Gruppiertes Balkendiagramm der Top 10 Assets:
-- Blauer Balken: Aktuelle Gewichtung
-- Grüner Balken: Optimale Gewichtung
+**Praxisbeispiel:** Maria hat ein Portfolio von 50.000 EUR. Die Monte-Carlo-Simulation zeigt: VaR 95% = -18% ueber 6 Monate. Das bedeutet: In 95 von 100 moeglichen Zukunftsszenarien wird Maria in den naechsten 6 Monaten nicht mehr als 9.000 EUR verlieren. Nur in 5 von 100 Faellen koennte es schlimmer kommen. Damit kann Maria einschaetzen, ob sie mit diesem Risiko leben kann.
 
 ---
 
-### BACKTEST
+### Risikobudget -- Wer traegt wie viel Risiko bei?
 
-Der Backtest vergleicht Ihre tatsächlichen Transaktionen mit einer volatilitätsbasierten Positionsgrößen-Strategie. So sehen Sie, ob eine systematische Größenbestimmung bessere Ergebnisse erzielt hätte.
+**Was ist Risikobudgetierung?** In einem Portfolio tragen verschiedene Assets unterschiedlich viel zum Gesamtrisiko bei. Eine volatile Krypto-Position mit nur 5% Gewichtung kann mehr Risiko beitragen als eine stabile Anleihen-Position mit 20% Gewichtung. Risikobudgetierung hilft Ihnen, dieses Ungleichgewicht zu erkennen und zu korrigieren.
 
-#### Zusammenfassende Kennzahlen
+**Einfache Analogie:** Stellen Sie sich ein Team vor: Ein Mitarbeiter, der staendig Fehler macht (hohe Volatilitaet), verursacht mehr Probleme als drei zuverlaessige Mitarbeiter zusammen, auch wenn er nur einer von zehn ist. Risikobudgetierung zeigt Ihnen, welcher "Mitarbeiter" in Ihrem Portfolio die meisten Probleme verursacht.
 
-| Kennzahl | Beschreibung | Einheit |
-|----------|--------------|---------|
-| **Tatsächlich** | Tatsächlicher Gewinn/Verlust aus realen Transaktionen | EUR |
-| **Strategie** | Gewinn/Verlust bei Verwendung volatilitätsbasierter Positionsgrößen | EUR |
-| **Differenz** | Strategie - Tatsächlich (positiv = Strategie besser) | EUR |
-| **Gewinnquote** | Prozentsatz profitabler Trades (tatsächlich) | % |
-| **Strategie-Quote** | Prozentsatz profitabler Trades (Strategie) | % |
-| **Trades** | Anzahl analysierter Transaktionen | Anzahl |
+**Die 3 Optimierungs-Methoden:**
 
-#### Equity Curve
+| Methode | Einfach erklaert | Fuer wen? |
+|---------|-----------------|-----------|
+| **Risk Parity** | Jedes Asset soll gleich viel zum Risiko beitragen. Volatile Assets bekommen weniger Gewicht, stabile mehr. | Anleger, die maximale Risiko-Diversifikation wollen |
+| **Inverse Volatilitaet** | Gewichtung umgekehrt proportional zur Schwankung. Je ruhiger ein Asset, desto groesser seine Gewichtung. | Anleger, die ein moeglichst ruhiges Portfolio wollen |
+| **Max Diversifikation** | Maximiert das Verhaeltnis zwischen Einzelvolatilitaeten und Portfoliovolatilitaet -- nutzt den Diversifikationseffekt optimal aus. | Anleger, die die bestmoegliche Streuung suchen |
 
-Doppellinien-Chart:
-- **Blaue Linie**: Tatsächlicher Portfolio-Wert über Zeit
-- **Grüne Linie**: Portfolio-Wert bei Strategie-Anwendung
+**Portfolio-Metriken:**
+- **Portfolio-Volatilitaet:** Wie stark Ihr Gesamtportfolio schwankt (annualisiert). Unter 15% ist ruhig, ueber 30% ist sehr volatil.
+- **Konzentration (HHI):** Herfindahl-Hirschman-Index -- misst, wie konzentriert Ihr Portfolio ist. 1/N = perfekt diversifiziert (N = Anzahl Assets), > 0,4 = hohes Klumpenrisiko. Details: Siehe Berechnungsformeln.
+- **Asset-Tabelle:** Zeigt fuer jedes Asset in einer uebersichtlichen Tabelle: Volatilitaet, aktuelle Gewichtung, tatsaechlicher Risikobeitrag in %, optimale Gewichtung laut Methode, und Delta (Differenz mit Farbcodierung: gruen = wenig anpassen, rot = stark anpassen)
 
-Zeigt visuell, wo die Strategie out- oder underperformt hätte.
-
-#### Trade-Vergleich-Tabelle
-
-| Spalte | Beschreibung | Einheit |
-|--------|--------------|---------|
-| **Datum** | Transaktionsdatum | Datum |
-| **Asset** | Asset-Symbol | - |
-| **Ist-Stückzahl** | Tatsächlich gehandelte Aktien | Dezimal |
-| **Soll-Stückzahl** | Strategie-empfohlene Aktien | Dezimal |
-| **Differenz** | Ist - Soll (hervorgehoben bei signifikanter Abweichung) | Dezimal |
-
-#### Risikoprofile
-
-Die volatilitätsbasierte Positionsgrößen-Strategie nutzt eines von drei Risikoprofilen:
-
-| Profil | Risiko-Budget | Max. Konzentration | Kelly-Faktor |
-|--------|---------------|-------------------|--------------|
-| **Konservativ** | 1% des Portfolios pro Trade | 5% | 0.25 |
-| **Moderat** | 2% des Portfolios pro Trade | 10% | 0.50 |
-| **Aggressiv** | 3% des Portfolios pro Trade | 15% | 0.75 |
-
-**Berechnung Positionsgröße**:
-```
-Shares = min(
-  Kelly-basiert,
-  (riskBudget / volatilität) × portfolioValue / price,
-  maxConcentration × portfolioValue / price
-)
-```
+**Praxisbeispiel:** Marias Portfolio (50.000 EUR): Apple 40%, Microsoft 30%, Bitcoin 10%, Gold-ETF 20%. Die Risk-Parity-Analyse zeigt: Bitcoin (10% Gewicht) traegt 45% des Gesamtrisikos bei! Die optimale Gewichtung waere nur 4% Bitcoin. Das Delta ist -6% (rot markiert).
 
 ---
 
-### SEKTOR-BACKTEST
+### Backtest -- Haette eine Strategie besser funktioniert?
 
-Der Sektor-Backtest simuliert eine Sektorrotations-Strategie über die letzten 12 Monate und vergleicht sie mit einer gleichgewichteten Benchmark.
+**Was ist ein Backtest?** Der Backtest nimmt Ihre tatsaechlichen Transaktionen und stellt die Frage: "Was waere passiert, wenn Sie statt 'nach Bauchgefuehl' eine systematische Positionsgroessen-Strategie verwendet haetten?" Er spielt Ihre echten Trades nochmal durch, aber mit volatilitaetsbasierter Positionsgroesse, und vergleicht das Ergebnis.
 
-#### Strategie-Details
+**Zusammenfassung:**
 
-- **Checkpoints**: Monatliche Neugewichtung basierend auf Marktphase
-- **Daten**: 1-Jahres-Historie mit rollierenden SMAs
-- **Phasenerkennung**: 50-Tage-SMA + 200-Tage-SMA auf S&P 500
-- **ETF-Universum**: 11 Sektor-ETFs (XLK, XLF, XLV, XLY, XLP, XLE, XLI, XLB, XLRE, XLU, XLC)
-- **Rotations-Logik**: Gewichtung nach Marktphase und Relativer Stärke
-- **Benchmark**: Gleichgewichtete Allokation (9.09% pro Sektor)
+| Kennzahl | Was bedeutet das? | Beispiel |
+|----------|-------------------|----------|
+| **Tatsaechlich** | Ihr realer Gewinn/Verlust aus Ihren tatsaechlichen Transaktionen | +2.340 EUR |
+| **Strategie** | Was die systematische Strategie gebracht haette | +3.100 EUR |
+| **Differenz** | Strategie minus Tatsaechlich. Positiv = die Strategie waere besser gewesen. | +760 EUR -- die Strategie haette Ihnen 760 EUR mehr eingebracht |
+| **Gewinnquote** | Prozent Ihrer realen Trades, die profitabel waren | 58% -- etwas mehr als die Haelfte Ihrer Trades waren Gewinner |
+| **Strategie-Quote** | Prozent der Trades, die mit der Strategie profitabel gewesen waeren | 65% -- die Strategie haette oefter "richtig" gelegen |
 
-#### Equity Curve
+**Equity Curve:** Ein Doppellinien-Chart zeigt visuell den Verlauf ueber die Zeit: Blaue Linie = Ihr tatsaechlicher Portfoliowert, Gruene Linie = was die Strategie gebracht haette. Wo die gruene Linie ueber der blauen liegt, haette die Strategie besser abgeschnitten.
 
-Doppellinien-Chart:
-- **Grüne Linie**: Rotations-Strategie
-- **Graue Linie**: Gleichgewichtete Benchmark
-
-#### Performance-Metriken
-
-| Kennzahl | Beschreibung | Einheit |
-|----------|--------------|---------|
-| **Gesamt-Rendite (Rotation)** | Kumulative Rendite der Rotations-Strategie | % |
-| **Gesamt-Rendite (Benchmark)** | Kumulative Rendite der Benchmark | % |
-| **Alpha** | Rotation - Benchmark (Mehrrendite) | % |
-| **Maximaler Drawdown (Rotation)** | Größter Peak-to-Trough-Verlust | % |
-| **Maximaler Drawdown (Benchmark)** | Größter Peak-to-Trough-Verlust | % |
+**Warum ist das nuetzlich?** Der Backtest zeigt Ihnen objektiv, ob Ihre bisherige Vorgehensweise gut war oder ob Sie mit einer systematischen Strategie besser gefahren waeren. Das hilft, emotionale Entscheidungen ("Ich kaufe jetzt ganz viel, weil ich ein gutes Gefuehl habe!") durch datenbasierte Entscheidungen zu ersetzen.
 
 ---
 
-### SEKTOR-ROTATION
+### Sektor-Backtest -- Sektorrotation simulieren
 
-Sektor-Rotation hilft, die aktuelle Marktphase zu erkennen und das Portfolio entsprechend zu positionieren.
+**Was ist der Sektor-Backtest?** Er simuliert eine Sektorrotationsstrategie ueber die letzten 12 Monate. Die Idee: Jeden Monat wird automatisch geprueft, in welcher Marktphase wir uns befinden (Bullen-, Baeren- oder Seiwaertsmarkt), und die 11 Sektor-ETFs werden entsprechend umgewichtet.
 
-#### Marktphasen-Erkennung
+**Funktionsweise:**
+- **Zeitraum:** 12 Monate zurueck, monatliche Neugewichtung (12 Checkpoints)
+- **Sektoren:** Die 11 S&P-Sektor-ETFs (XLK, XLF, XLV, XLY, XLP, XLE, XLI, XLB, XLRE, XLU, XLC)
+- **Benchmark:** Gleichgewichtet (jeder Sektor 9,09% = 100% / 11 Sektoren)
+- **Strategie:** Gewichtung basierend auf der erkannten Marktphase (mehr in zyklische Sektoren im Bullenmarkt, mehr in defensive Sektoren im Baerenmarkt)
 
-Basierend auf S&P 500 (^GSPC) mit 1-Jahres-Daten:
-
-| Phase | Erkennung | Empfehlung |
-|-------|-----------|------------|
-| **Bullenmarkt** | Kurs > 50-SMA > 200-SMA | Zyklische Sektoren bevorzugen (Technologie, Finanzen, Industrie) |
-| **Bärenmarkt** | Kurs < 50-SMA < 200-SMA | Defensive Sektoren bevorzugen (Gesundheit, Versorger, Basiskonsumgüter) |
-| **Seitwärtsmarkt** | Gemischte Signale | Qualitätssektoren bevorzugen (Gesundheit, Technologie) |
-
-#### Markt-Indikatoren
-
-| Kennzahl | Beschreibung | Einheit |
-|----------|--------------|---------|
-| **50-SMA** | 50-Tage gleitender Durchschnitt des S&P 500 | Punkte |
-| **200-SMA** | 200-Tage gleitender Durchschnitt | Punkte |
-| **Trend** | Aufwärts, Abwärts oder Seitwärts | - |
-| **Momentum (3M)** | 3-Monats-Rendite des S&P 500 | % |
-| **Aktueller Kurs** | S&P 500 Schlusskurs | Punkte |
-
-#### Relative Stärke (11 Sektoren)
-
-| Sektor (ETF) | Beschreibung |
-|--------------|--------------|
-| XLK | Technologie |
-| XLF | Finanzen |
-| XLV | Gesundheit |
-| XLY | Zyklischer Konsum |
-| XLP | Basiskonsumgüter |
-| XLE | Energie |
-| XLI | Industrie |
-| XLB | Grundstoffe |
-| XLRE | Immobilien |
-| XLU | Versorger |
-| XLC | Kommunikation |
-
-**RS Score Berechnung**:
-```
-RS = (1 + sectorReturn) / (1 + indexReturn)
-```
-
-**Interpretation**:
-- **RS > 1.05**: Starke Outperformance (grün)
-- **RS 0.95-1.05**: Neutrale Performance (gelb)
-- **RS < 0.95**: Underperformance (rot)
-
-#### Allokationsvergleich
-
-| Spalte | Beschreibung | Quelle | Einheit |
-|--------|--------------|--------|---------|
-| **Sektor** | Sektorname (Deutsch) | - | - |
-| **Ist** | Aktuelle Portfolio-Allokation | PortfolioCalculator.sectorDistribution | % |
-| **Optimal** | Empfohlene Allokation für aktuelle Marktphase | Hardcodiert pro Phase | % |
-| **Abweichung** | Optimal - Ist (farbcodiert) | Berechnet | % (mit Vorzeichen) |
-
-#### VIX-Indikator (Angst-Index)
-
-| VIX-Level | Interpretation | Empfehlung |
-|-----------|----------------|------------|
-| **< 20** | Markt ruhig, niedrige Angst | Zyklische Positionierung möglich |
-| **20-30** | Erhöhte Unsicherheit | Vorsicht bei zyklischen Sektoren |
-| **> 30** | Panik-Niveau! | Defensive Positionierung empfohlen |
-
-#### Phasen-spezifische Allokationen
-
-**Bullenmarkt**:
-- Technologie: 25%
-- Finanzen: 20%
-- Industrie: 15%
-- Zyklischer Konsum: 15%
-- Andere: 25%
-
-**Bärenmarkt**:
-- Gesundheit: 25%
-- Versorger: 20%
-- Basiskonsumgüter: 20%
-- Andere: 35%
-
-**Seitwärtsmarkt**:
-- Gesundheit: 20%
-- Technologie: 20%
-- Finanzen: 15%
-- Andere: 45%
+**Ergebnis:** Zeigt, ob die Rotationsstrategie den gleichgewichteten Ansatz geschlagen haette, inklusive Rendite-Chart und Performance-Tabelle pro Sektor.
 
 ---
 
-## 🇬🇧 English
+### Sektor-Rotation -- Marktphasen erkennen
 
-### MONTE CARLO SIMULATION
+**Was ist Sektor-Rotation?** In verschiedenen Marktphasen performen verschiedene Sektoren unterschiedlich. Im Bullenmarkt laufen Technologie und Finanzen gut, im Baerenmarkt sind defensive Sektoren wie Gesundheit und Versorger gefragt. Die Sektor-Rotation hilft Ihnen, die aktuelle Phase zu erkennen und Ihr Portfolio entsprechend anzupassen.
 
-The Monte Carlo simulation creates 1,000 possible future scenarios for your portfolio based on historical volatility and correlations. This helps better understand the risk of extreme losses.
+**Marktphasen-Erkennung (basierend auf S&P 500):**
 
-#### Key Metrics
+Die App analysiert den S&P 500 Index mit zwei gleitenden Durchschnitten (50-Tage und 200-Tage):
 
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Median Drawdown** | Average maximum loss across all 1,000 simulated paths | Median of maximum drawdowns of all paths | % (negative) |
-| **Median Return** | Average final portfolio return | Median of final portfolio returns | % |
-| **95th Percentile** | Loss threshold not exceeded in 95% of scenarios | 95th percentile of maximum drawdowns | % |
-| **99th Percentile** | Extreme tail risk, only 1% of cases worse | 99th percentile of maximum drawdowns | % |
-| **Value at Risk (VaR)** | Maximum expected loss in 95% of scenarios | Equals 95th percentile | % |
+| Phase | Erkennung | Welche Sektoren bevorzugen? |
+|-------|-----------|----------------------------|
+| **Bullenmarkt** | Kurs > 50-SMA > 200-SMA (alles steigt, die kurzfristige Linie ist ueber der langfristigen) | Technologie (25%), Finanzen (20%), Industrie (15%), Zyklischer Konsum (15%) |
+| **Baerenmarkt** | Kurs < 50-SMA < 200-SMA (alles faellt, die kurzfristige Linie ist unter der langfristigen) | Gesundheit (25%), Versorger (20%), Basiskonsumgueter (20%) |
+| **Seiwaertsmarkt** | Gemischte Signale (die Durchschnitte widersprechen sich) | Gesundheit (20%), Technologie (20%), Finanzen (15%) -- eine Mischung aus defensiv und zyklisch |
 
-#### Simulation Parameters
+**Relative Staerke der 11 Sektoren:**
 
-- **Paths**: 1,000 simulated scenarios (20 displayed on chart)
-- **Method**: Box-Muller transform for normally distributed random returns
-- **Portfolio Weights**: Value-weighted returns of top 15 portfolio assets
-- **Time Horizons**: 1 month, 3 months, 6 months, 1 year
+Fuer jeden Sektor wird berechnet, ob er besser oder schlechter als der Gesamtmarkt laeuft:
 
-#### Histogram
+RS = (1 + Sektor-Rendite) / (1 + Index-Rendite)
 
-The histogram shows the distribution of maximum drawdowns across all 1,000 paths. Risk zones are color-coded:
-- **Green**: Low losses (<10%)
-- **Yellow**: Moderate losses (10-20%)
-- **Orange**: High losses (20-30%)
-- **Red**: Extreme losses (>30%)
+- RS > 1,05 = **Stark** (gruen) -- der Sektor schlaegt den Markt deutlich
+- RS 0,95 bis 1,05 = **Neutral** (gelb) -- der Sektor bewegt sich mit dem Markt
+- RS < 0,95 = **Schwach** (rot) -- der Sektor hinkt dem Markt hinterher
 
-#### Risk Assessment
+Die Sektoren werden nach Staerke sortiert angezeigt.
 
-| Scenario | Assessment |
-|----------|------------|
-| 95% scenario shows >30% loss | **High Risk** - Review diversification |
-| 95% scenario shows 15-30% loss | **Medium Risk** - Normal range for equity portfolios |
-| 95% scenario shows <15% loss | **Low Risk** - Well diversified or defensive |
+**VIX-Angst-Index:**
+
+Der VIX (Volatility Index) misst die erwartete Marktschwankung der naechsten 30 Tage:
+
+- **VIX < 20:** Ruhiger Markt -- Anleger sind entspannt, normales Handeln moeglich
+- **VIX 20-30:** Erhoehte Unsicherheit -- Vorsicht geboten, defensive Beimischung erwaegen
+- **VIX > 30:** Panik -- extreme Angst am Markt, stark defensive Positionierung empfohlen
+
+**Allokationsvergleich:** Eine Tabelle zeigt Ihre aktuelle Sektor-Verteilung direkt neben der optimalen Verteilung fuer die aktuelle Marktphase. Abweichungen sind farbcodiert: gruen = gut positioniert, rot = stark abweichend.
 
 ---
 
-### RISK BUDGET
+## English
 
-Risk budgeting analyzes how much each asset contributes to the portfolio's total risk and optimizes weights based on different methods.
+The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It consists of five modules: Monte Carlo Simulation, Risk Budget, Backtest, Sector Backtest, and Sector Rotation. All are **Premium features**.
 
-#### Methods
-
-| Method | Description | Use Case |
-|--------|-------------|----------|
-| **Risk Parity** | Equal risk contribution from each asset | Maximum risk diversification |
-| **Inverse Volatility** | Weight inversely proportional to volatility | Less volatile assets get higher weight |
-| **Max Diversification** | Maximizes diversification ratio | Optimizes for lowest portfolio correlation |
-
-#### Portfolio Metrics
-
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Portfolio Volatility** | Annualized portfolio standard deviation | Weighted sum of asset volatilities incl. correlations | % |
-| **Concentration (HHI)** | Herfindahl-Hirschman Index | Sum of squared weights: Σ(wᵢ²) | Decimal (1/N to 1.0) |
-| **Assets** | Number of analyzed assets | Count | Number |
-
-**HHI Interpretation**:
-- **1/N**: Perfect diversification (all assets equally weighted)
-- **0.1-0.2**: Well diversified
-- **0.2-0.4**: Moderate concentration
-- **>0.4**: High concentration, cluster risk
-
-#### Asset Table
-
-| Column | Description | Unit |
-|--------|-------------|------|
-| **Name** | Asset symbol | - |
-| **Volatility** | Individual annualized volatility | % |
-| **Current** | Current portfolio weight | % |
-| **Risk** | Risk contribution (Marginal Risk Contribution × weight) | % |
-| **Optimal** | Recommended weight by selected method | % |
-| **Delta** | Difference between current and optimal (color-coded) | % (signed) |
-
-**Delta Color Coding**:
-- **Green** (positive): Asset should be weighted higher
-- **Red** (negative): Asset should be weighted lower
-
-#### Chart
-
-Grouped bar chart of top 10 assets:
-- Blue bar: Current weight
-- Green bar: Optimal weight
+**Why do you need Risk Analysis?** Many investors only look at returns: "My portfolio made 12% -- great!" But that is only half the story. The other half is risk: How likely is it that your portfolio loses 20% or more? Could a crash endanger your retirement? The Risk Analysis answers exactly these questions -- using scientific methods that professional fund managers also use.
 
 ---
 
-### BACKTEST
+### Monte Carlo Simulation -- 1,000 Possible Future Scenarios
 
-The backtest compares your actual transactions with a volatility-based position sizing strategy. See whether systematic sizing would have achieved better results.
+**What is a Monte Carlo Simulation?** Imagine you could simulate 1,000 parallel universes in which your portfolio takes different paths. In some universes everything goes well, in others there are crashes, and in most something in between happens. The Monte Carlo Simulation shows you how probable different outcomes are.
 
-#### Summary Metrics
+**How does it work technically?** The app takes the historical volatility of your largest assets (top 15 by value) and generates 1,000 random return paths using the Box-Muller method (see Calculation Formulas page). Each path simulates one possible price trajectory. 20 of these paths are displayed as lines in the chart so you can visually see the range of outcomes.
 
-| Metric | Description | Unit |
-|--------|-------------|------|
-| **Actual** | Actual profit/loss from real transactions | EUR |
-| **Strategy** | Profit/loss using volatility-based position sizing | EUR |
-| **Difference** | Strategy - Actual (positive = strategy better) | EUR |
-| **Win Rate** | Percentage of profitable trades (actual) | % |
-| **Strategy Win Rate** | Percentage of profitable trades (strategy) | % |
-| **Trades** | Number of analyzed transactions | Count |
+**Key Metrics:**
 
-#### Equity Curve
+| Metric | What does it mean? | Example |
+|--------|-------------------|---------|
+| **Median Drawdown** | The "typical" maximum loss you could expect. Half of all 1,000 scenarios were better, half worse. | -8.5% means: in a typical scenario, your portfolio would fall at most 8.5% from its peak |
+| **Median Return** | The middle end-return across all 1,000 scenarios. | +4.2% means: in a typical scenario, your portfolio grows by 4.2% |
+| **95th Percentile** | The loss that is NOT exceeded in 95% of scenarios. Only in 5% of cases is it worse. | -18% means: in 95 out of 100 scenarios, you lose no more than 18% |
+| **99th Percentile** | The extreme tail risk. Only worse in 1% of cases. | -28% means: almost never worse, but in the absolute worst case -28% |
+| **Value at Risk (VaR)** | Equals the 95th percentile. THE standard for risk measurement at banks worldwide. | VaR 95% = -18% |
 
-Dual-line chart:
-- **Blue line**: Actual portfolio value over time
-- **Green line**: Portfolio value with strategy application
+**Time Horizons:** You can simulate 4 different time periods: 1 month, 3 months, 6 months, or 1 year. Longer time horizons naturally show wider fluctuation ranges.
 
-Shows visually where the strategy would have out- or underperformed.
+**Histogram:** Below the chart, a bar diagram shows the distribution of drawdowns. The bars are color-coded: Green (under 10%), Yellow (10-20%), Orange (20-30%), Red (over 30%).
 
-#### Trade Comparison Table
+**Risk Assessment (automatic):**
+- 95% scenario > 30% loss = **High Risk** -- your portfolio is significantly exposed
+- 95% scenario 15-30% loss = **Medium Risk** -- acceptable but worth reviewing
+- 95% scenario < 15% loss = **Low Risk** -- your portfolio is well positioned
 
-| Column | Description | Unit |
-|--------|-------------|------|
-| **Date** | Transaction date | Date |
-| **Asset** | Asset symbol | - |
-| **Actual Shares** | Actually traded shares | Decimal |
-| **Recommended Shares** | Strategy-recommended shares | Decimal |
-| **Difference** | Actual - Recommended (highlighted when significant) | Decimal |
-
-#### Risk Profiles
-
-The volatility-based position sizing strategy uses one of three risk profiles:
-
-| Profile | Risk Budget | Max Concentration | Kelly Factor |
-|---------|-------------|-------------------|--------------|
-| **Conservative** | 1% of portfolio per trade | 5% | 0.25 |
-| **Moderate** | 2% of portfolio per trade | 10% | 0.50 |
-| **Aggressive** | 3% of portfolio per trade | 15% | 0.75 |
-
-**Position Size Calculation**:
-```
-Shares = min(
-  Kelly-based,
-  (riskBudget / volatility) × portfolioValue / price,
-  maxConcentration × portfolioValue / price
-)
-```
+**Practical Example:** Maria has a 50,000 EUR portfolio. The Monte Carlo Simulation shows: VaR 95% = -18% over 6 months. This means: in 95 out of 100 possible future scenarios, Maria will not lose more than 9,000 EUR over the next 6 months. Only in 5 out of 100 cases could it be worse. This helps Maria assess whether she can live with this level of risk.
 
 ---
 
-### SECTOR BACKTEST
+### Risk Budget -- Who Contributes How Much Risk?
 
-The sector backtest simulates a sector rotation strategy over the past 12 months and compares it with an equal-weighted benchmark.
+**What is Risk Budgeting?** In a portfolio, different assets contribute different amounts of total risk. A volatile crypto position with only 5% weight can contribute more risk than a stable bond position with 20% weight. Risk budgeting helps you identify and correct this imbalance.
 
-#### Strategy Details
+**Simple analogy:** Imagine a team: one employee who constantly makes mistakes (high volatility) causes more problems than three reliable employees combined, even if he is only one of ten. Risk budgeting shows you which "employee" in your portfolio causes the most problems.
 
-- **Checkpoints**: Monthly rebalancing based on market phase
-- **Data**: 1-year history with rolling SMAs
-- **Phase Detection**: 50-day SMA + 200-day SMA on S&P 500
-- **ETF Universe**: 11 sector ETFs (XLK, XLF, XLV, XLY, XLP, XLE, XLI, XLB, XLRE, XLU, XLC)
-- **Rotation Logic**: Weighting by market phase and relative strength
-- **Benchmark**: Equal-weighted allocation (9.09% per sector)
+**The 3 Optimization Methods:**
 
-#### Equity Curve
+| Method | Simply explained | For whom? |
+|--------|-----------------|-----------|
+| **Risk Parity** | Each asset should contribute equally to total risk. Volatile assets get less weight, stable ones more. | Investors seeking maximum risk diversification |
+| **Inverse Volatility** | Weighting inversely proportional to fluctuation. The calmer an asset, the larger its weight. | Investors wanting the calmest possible portfolio |
+| **Max Diversification** | Maximizes the ratio between individual volatilities and portfolio volatility -- optimally exploits the diversification effect. | Investors looking for the best possible spread |
 
-Dual-line chart:
-- **Green line**: Rotation strategy
-- **Gray line**: Equal-weighted benchmark
+**Portfolio Metrics:**
+- **Portfolio Volatility:** How much your overall portfolio fluctuates (annualized). Under 15% is calm, over 30% is very volatile.
+- **Concentration (HHI):** Herfindahl-Hirschman Index -- measures how concentrated your portfolio is. 1/N = perfectly diversified (N = number of assets), > 0.4 = high cluster risk.
+- **Asset Table:** Shows for each asset: volatility, current weight, actual risk contribution in %, optimal weight per method, and delta (difference with color coding: green = little adjustment needed, red = significant adjustment needed)
 
-#### Performance Metrics
-
-| Metric | Description | Unit |
-|--------|-------------|------|
-| **Total Return (Rotation)** | Cumulative return of rotation strategy | % |
-| **Total Return (Benchmark)** | Cumulative return of benchmark | % |
-| **Alpha** | Rotation - Benchmark (excess return) | % |
-| **Maximum Drawdown (Rotation)** | Largest peak-to-trough loss | % |
-| **Maximum Drawdown (Benchmark)** | Largest peak-to-trough loss | % |
+**Practical Example:** Maria's portfolio (50,000 EUR): Apple 40%, Microsoft 30%, Bitcoin 10%, Gold ETF 20%. The Risk Parity analysis shows: Bitcoin (10% weight) contributes 45% of total risk! The optimal weight would be only 4% Bitcoin. The delta is -6% (marked in red).
 
 ---
 
-### SECTOR ROTATION
+### Backtest -- Would a Strategy Have Worked Better?
 
-Sector rotation helps identify the current market phase and position the portfolio accordingly.
+**What is a Backtest?** The backtest takes your actual transactions and asks: "What would have happened if, instead of trading 'by gut feeling,' you had used a systematic position sizing strategy?" It replays your real trades, but with volatility-based position sizing, and compares the results.
 
-#### Market Phase Detection
+**Summary:**
 
-Based on S&P 500 (^GSPC) with 1-year data:
+| Metric | What does it mean? | Example |
+|--------|-------------------|---------|
+| **Actual** | Your real profit/loss from your actual transactions | +2,340 EUR |
+| **Strategy** | What the systematic strategy would have produced | +3,100 EUR |
+| **Difference** | Strategy minus Actual. Positive = strategy would have been better. | +760 EUR -- the strategy would have earned you 760 EUR more |
+| **Win Rate** | Percent of your real trades that were profitable | 58% -- slightly more than half of your trades were winners |
+| **Strategy Rate** | Percent of trades that would have been profitable with the strategy | 65% -- the strategy would have been "right" more often |
 
-| Phase | Detection | Recommendation |
-|-------|-----------|----------------|
-| **Bull Market** | Price > 50-SMA > 200-SMA | Favor cyclical sectors (Technology, Financials, Industrials) |
-| **Bear Market** | Price < 50-SMA < 200-SMA | Favor defensive sectors (Healthcare, Utilities, Consumer Staples) |
-| **Sideways Market** | Mixed signals | Favor quality sectors (Healthcare, Technology) |
+**Equity Curve:** A dual-line chart visually shows the progression over time: Blue line = your actual portfolio value, Green line = what the strategy would have produced. Where the green line is above the blue, the strategy would have outperformed.
 
-#### Market Indicators
+**Why is this useful?** The backtest objectively shows whether your approach has been good or whether you would have been better off with a systematic strategy. This helps replace emotional decisions with data-driven ones.
 
-| Metric | Description | Unit |
-|--------|-------------|------|
-| **50-SMA** | 50-day simple moving average of S&P 500 | Points |
-| **200-SMA** | 200-day simple moving average | Points |
-| **Trend** | Up, Down, or Sideways | - |
-| **Momentum (3M)** | 3-month return of S&P 500 | % |
-| **Current Price** | S&P 500 closing price | Points |
+---
 
-#### Relative Strength (11 Sectors)
+### Sector Backtest -- Simulating Sector Rotation
 
-| Sector (ETF) | Description |
-|--------------|-------------|
-| XLK | Technology |
-| XLF | Financials |
-| XLV | Healthcare |
-| XLY | Consumer Cyclical |
-| XLP | Consumer Staples |
-| XLE | Energy |
-| XLI | Industrials |
-| XLB | Materials |
-| XLRE | Real Estate |
-| XLU | Utilities |
-| XLC | Communication |
+**What is the Sector Backtest?** It simulates a sector rotation strategy over the last 12 months. The idea: every month, it automatically checks which market phase we are in (bull, bear, or sideways) and reweights the 11 sector ETFs accordingly.
 
-**RS Score Calculation**:
-```
-RS = (1 + sectorReturn) / (1 + indexReturn)
-```
+**How it works:**
+- **Period:** 12 months back, monthly rebalancing (12 checkpoints)
+- **Sectors:** The 11 S&P sector ETFs (XLK, XLF, XLV, XLY, XLP, XLE, XLI, XLB, XLRE, XLU, XLC)
+- **Benchmark:** Equal-weighted (each sector 9.09% = 100% / 11 sectors)
+- **Strategy:** Weighting based on detected market phase (more in cyclical sectors during bull markets, more in defensive sectors during bear markets)
 
-**Interpretation**:
-- **RS > 1.05**: Strong outperformance (green)
-- **RS 0.95-1.05**: Neutral performance (yellow)
-- **RS < 0.95**: Underperformance (red)
+**Result:** Shows whether the rotation strategy would have beaten the equal-weight approach, including a return chart and per-sector performance table.
 
-#### Allocation Comparison
+---
 
-| Column | Description | Source | Unit |
-|--------|-------------|--------|------|
-| **Sector** | Sector name | - | - |
-| **Current** | Current portfolio allocation | PortfolioCalculator.sectorDistribution | % |
-| **Optimal** | Recommended allocation for current market phase | Hardcoded per phase | % |
-| **Deviation** | Optimal - Current (color-coded) | Calculated | % (signed) |
+### Sector Rotation -- Recognizing Market Phases
 
-#### VIX Indicator (Fear Index)
+**What is Sector Rotation?** In different market phases, different sectors perform differently. In a bull market, technology and financials do well; in a bear market, defensive sectors like healthcare and utilities are in demand. Sector Rotation helps you recognize the current phase and adjust your portfolio accordingly.
 
-| VIX Level | Interpretation | Recommendation |
-|-----------|----------------|----------------|
-| **< 20** | Market calm, low fear | Cyclical positioning possible |
-| **20-30** | Elevated uncertainty | Caution with cyclical sectors |
-| **> 30** | Panic level! | Defensive positioning recommended |
+**Market Phase Detection (based on S&P 500):**
 
-#### Phase-Specific Allocations
+The app analyzes the S&P 500 index using two moving averages (50-day and 200-day):
 
-**Bull Market**:
-- Technology: 25%
-- Financials: 20%
-- Industrials: 15%
-- Consumer Cyclical: 15%
-- Other: 25%
+| Phase | Detection | Which sectors to favor? |
+|-------|-----------|------------------------|
+| **Bull Market** | Price > 50-SMA > 200-SMA (everything rising, short-term line above long-term) | Technology (25%), Financials (20%), Industrials (15%), Consumer Discretionary (15%) |
+| **Bear Market** | Price < 50-SMA < 200-SMA (everything falling, short-term line below long-term) | Healthcare (25%), Utilities (20%), Consumer Staples (20%) |
+| **Sideways Market** | Mixed signals (the averages contradict each other) | Healthcare (20%), Technology (20%), Financials (15%) -- a mix of defensive and cyclical |
 
-**Bear Market**:
-- Healthcare: 25%
-- Utilities: 20%
-- Consumer Staples: 20%
-- Other: 35%
+**Relative Strength of 11 Sectors:**
 
-**Sideways Market**:
-- Healthcare: 20%
-- Technology: 20%
-- Financials: 15%
-- Other: 45%
+For each sector, it calculates whether it performs better or worse than the overall market:
+
+RS = (1 + Sector Return) / (1 + Index Return)
+
+- RS > 1.05 = **Strong** (green) -- sector clearly beats the market
+- RS 0.95 to 1.05 = **Neutral** (yellow) -- sector moves with the market
+- RS < 0.95 = **Weak** (red) -- sector lags behind the market
+
+Sectors are displayed sorted by strength.
+
+**VIX Fear Index:**
+
+The VIX (Volatility Index) measures expected market fluctuation for the next 30 days:
+
+- **VIX < 20:** Calm market -- investors are relaxed, normal trading possible
+- **VIX 20-30:** Elevated uncertainty -- caution advised, consider defensive additions
+- **VIX > 30:** Panic -- extreme fear in the market, strongly defensive positioning recommended
+
+**Allocation Comparison:** A table shows your current sector distribution directly alongside the optimal distribution for the current market phase. Deviations are color-coded: green = well positioned, red = significantly deviating.
+
+---
+
+*Dieses Feature ist Teil des Premium-Abonnements. / This feature is part of the Premium subscription.*

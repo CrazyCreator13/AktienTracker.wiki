@@ -1,577 +1,276 @@
 # Asset Score & Ratings
 
-KI-basiertes Asset-Bewertungssystem, Analysten-Ratings und Preis-Alarm-Management. Premium-Funktionen.
+## Deutsch
 
-AI-based asset scoring system, analyst ratings, and price alert management. Premium features.
+### Was ist der Asset Score?
 
----
+Der Asset Score ist eine Gesamtbewertung von 0 bis 100 Punkten fuer jedes Wertpapier in Ihrem Portfolio. Stellen Sie sich den Score wie eine Schulnote vor: 100 ist Bestnote, 0 ist Durchgefallen. Der Score kombiniert fuenf verschiedene Bewertungskategorien zu einer einzigen Zahl, die Ihnen sagt, ob ein Asset gut oder schlecht dasteht.
 
-## 🇩🇪 Deutsch
+**Warum ist das nuetzlich?** Anstatt sich durch dutzende Kennzahlen zu wuehlen, sehen Sie auf einen Blick: "Apple hat 78 Punkte -- das ist gut!" oder "Alibaba hat 35 Punkte -- Vorsicht!" Der Score fasst alles zusammen, was wichtig ist: Ist das Unternehmen gesund? Ist die Aktie fair bewertet? Geht der Trend nach oben? Ist das Risiko akzeptabel? Was sagen die Profis?
 
-### ASSET SCORE (0-100)
+### Empfehlungen nach Score-Bereich
 
-Der Asset Score ist eine ganzheitliche Bewertung von 0 bis 100 Punkten, die fundamentale Daten, Bewertungskennzahlen, technische Indikatoren, Risikometriken und Marktstimmung kombiniert.
+| Score | Empfehlung | Farbe | Was bedeutet das? |
+|-------|------------|-------|-------------------|
+| **75-100** | Kaufen | Dunkelgruen | Das Asset zeigt starke Signale in fast allen Bereichen: gute Fundamentaldaten, faire Bewertung, positiver Trend, geringes Risiko, positive Analystenmeinungen. Ein rundum ueberzeugendes Investment. |
+| **60-74** | Kauf bei Ruecksetzer | Hellgruen | Gute Qualitaet, aber vielleicht gerade etwas teuer. Warten Sie auf einen guenstigeren Einstiegspreis (einen "Dip"). Wenn der Kurs 5-10% zurueckkommt, koennte das ein guter Zeitpunkt sein. |
+| **50-59** | Halten | Gelb | Neutral -- weder besonders gut noch schlecht. Wenn Sie die Aktie schon besitzen, behalten Sie sie. Aber kaufen Sie nicht nach und investieren Sie neues Geld lieber in besser bewertete Assets. |
+| **45-49** | Beobachten | Orange | Es gibt Schwaeche-Signale. Behalten Sie die Aktie eng im Auge und seien Sie bereit zu verkaufen, wenn es schlechter wird. Setzen Sie ggf. einen Stop-Loss. |
+| **0-44** | Verkaufen | Rot | Mehrere negative Signale. Ueberpruefen Sie ernsthaft, ob Sie die Position noch halten sollten. In vielen Faellen ist es besser, Verluste zu begrenzen. |
 
-#### Gesamt-Score
-
-| Score-Bereich | Empfehlung | Farbcodierung | Bedeutung |
-|---------------|------------|---------------|-----------|
-| **≥ 75** | Kaufen | Dunkelgrün | Starke fundamentale und technische Signale |
-| **60-74** | Kauf bei Rücksetzer | Hellgrün | Gute Qualität, auf besseren Einstieg warten |
-| **50-59** | Halten | Gelb | Neutral, keine klare Richtung |
-| **45-49** | Beobachten | Orange | Schwächesignale, engmaschig überwachen |
-| **< 45** | Verkaufen | Rot | Multiple negative Signale |
-
-#### Datenvollständigkeit
-
-| Kennzahl | Beschreibung | Einheit |
-|----------|--------------|---------|
-| **Datenvollständigkeit** | Prozentsatz verfügbarer Datenpunkte | % |
-
-**Interpretation**:
-- **≥ 50%**: Verlässliche Bewertung möglich
-- **30-50%**: Begrenzte Datenqualität, Vorsicht
-- **< 30%**: Unzureichende Daten, Score nicht aussagekräftig
+**Datenvollstaendigkeit:** Nicht fuer jedes Asset sind alle Daten verfuegbar (z.B. haben ETFs keine Forward P/E oder Analysten-Ratings). Die App zeigt an, wie vollstaendig die Datenbasis ist:
+- Ab 50% Vollstaendigkeit gilt der Score als zuverlaessig
+- Unter 30% ist der Score wenig aussagekraeftig -- zu wenige Datenpunkte fuer eine fundierte Bewertung
 
 ---
 
-### KATEGORIE 1: FUNDAMENTAL (40% Gewichtung)
+### Die 5 Bewertungs-Kategorien
 
-Diese Kategorie bewertet die geschäftliche Gesundheit und finanzielle Stabilität des Unternehmens.
+#### Kategorie 1: Fundamental (40% Gewichtung) -- Ist das Unternehmen gesund?
 
-| Kennzahl | Beschreibung | Bewertung | Einheit |
-|----------|--------------|-----------|---------|
-| **Umsatzwachstum** | Jährliche Wachstumsrate des Umsatzes | > 15%: Exzellent (10 Pkt)<br>5-15%: Gut (5 Pkt)<br>< 5%: Schwach (0 Pkt) | % |
-| **Profitabilität (Gewinnmarge)** | Nettomarge (Net Profit Margin) | > 20%: Exzellent (10 Pkt)<br>10-20%: Gut (5 Pkt)<br>< 10%: Schwach (0 Pkt) | % |
-| **Stabilität (Eigenkapitalquote)** | Eigenkapital / Bilanzsumme | > 40%: Sehr stabil (10 Pkt)<br>25-40%: Solide (5 Pkt)<br>< 25%: Riskant (0 Pkt) | % |
-| **Cashflow** | Operativer Cashflow | Positiv & wachsend: 10 Pkt<br>Positiv & stabil: 5 Pkt<br>Negativ: 0 Pkt | EUR |
+Die wichtigste Kategorie mit der groessten Gewichtung. Sie prueft, ob das Unternehmen hinter der Aktie finanziell solide ist. Denn langfristig folgt der Aktienkurs immer den Fundamentaldaten.
 
-**Gewichtung innerhalb Fundamental**:
-- Umsatzwachstum: 25%
-- Profitabilität: 30%
-- Stabilität: 25%
-- Cashflow: 20%
+| Kennzahl | Was wird geprueft? | Gut (10 Punkte) | Mittel (5 Punkte) | Schlecht (0 Punkte) | Beispiel |
+|----------|-------------------|:----------------:|:------------------:|:-------------------:|----------|
+| **Umsatzwachstum** | Waechst das Unternehmen? Ein wachsendes Unternehmen verdient jedes Jahr mehr. | >15% | 5-15% | <5% | Apple waechst um 8% = 5 Punkte |
+| **Profitabilitaet** | Verdient das Unternehmen wirklich Geld? Die Nettomarge zeigt, wie viel vom Umsatz als Gewinn uebrig bleibt. | >20% | 10-20% | <10% | Apple hat 25% Marge = 10 Punkte (von 100 EUR Umsatz bleiben 25 EUR Gewinn) |
+| **Stabilitaet** | Ist das Unternehmen finanziell stabil? Die Eigenkapitalquote zeigt, wie viel des Unternehmens mit eigenem Geld (statt Schulden) finanziert ist. | >40% | 25-40% | <25% | Apple hat 35% = 5 Punkte |
+| **Cashflow** | Fliesst tatsaechlich Geld ins Unternehmen? Gewinn auf dem Papier ist gut, aber echter Geldzufluss ist besser. | Positiv & wachsend | Positiv & stabil | Negativ | Apple hat wachsenden Cashflow = 10 Punkte |
 
-**Sektor-Adjustierung**: Manche Kennzahlen werden sektorspezifisch angepasst (z.B. Technologie-Startups haben oft höhere Wachstumsraten, aber niedrigere Margen).
+**Maximal 40 Punkte** (4 Kennzahlen x 10 Punkte x 40% Gewichtung = 16 gewichtete Punkte). In der Praxis wird der Rohwert (0-40) auf den gewichteten Anteil am Gesamtscore umgerechnet.
 
----
+#### Kategorie 2: Bewertung (20% Gewichtung) -- Ist die Aktie fair bepreist?
 
-### KATEGORIE 2: BEWERTUNG (20% Gewichtung)
+Prueft, ob Sie fuer die Aktie einen angemessenen Preis zahlen. Eine grossartige Firma kann trotzdem ein schlechtes Investment sein, wenn der Preis zu hoch ist.
 
-Diese Kategorie bewertet, ob der aktuelle Aktienkurs fair, günstig oder überteuert ist.
+| Kennzahl | Was wird geprueft? | Bedeutung fuer Einsteiger |
+|----------|-------------------|--------------------------|
+| **KGV (Forward P/E)** | Preis geteilt durch erwarteten Gewinn naechstes Jahr. Je niedriger, desto guenstiger. | Unter 15: guenstig (Schnaeppchen moeglich). 15-30: fair (normaler Bereich). Ueber 30: teuer (hohe Erwartungen eingepreist). |
+| **PEG Ratio** | KGV geteilt durch Wachstumsrate. Beruecksichtigt, ob ein hohes KGV durch schnelles Wachstum gerechtfertigt ist. | Unter 1: unterbewertet (Wachstum ist hoeher als der Preis vermuten laesst). 1-2: fair. Ueber 2: ueberbewertet. |
+| **Sektor-Vergleich** | Ist die Aktie teurer oder billiger als ihre Konkurrenten im gleichen Sektor? | Unter dem Sektor-Durchschnitt: gut (relativ guenstig). Darueber: teuer (relativ teuer im Vergleich zu Wettbewerbern). |
 
-| Kennzahl | Beschreibung | Bewertung | Einheit |
-|----------|--------------|-----------|---------|
-| **KGV (Forward P/E)** | Kurs-Gewinn-Verhältnis (zukünftige Gewinne) | < 15: Günstig (10 Pkt)<br>15-30: Fair (5 Pkt)<br>> 30: Teuer (0 Pkt) | Ratio |
-| **PEG Ratio** | KGV / Gewinnwachstumsrate | < 1: Unterbewertet (10 Pkt)<br>1-2: Fair (5 Pkt)<br>> 2: Überbewertet (0 Pkt) | Ratio |
-| **Sektor-Vergleich** | KGV vs. Sektordurchschnitt | Unter Sektordurchschnitt: 10 Pkt<br>Im Durchschnitt: 5 Pkt<br>Über Durchschnitt: 0 Pkt | Relativ |
+**Einfaches Beispiel:** Apple hat ein KGV von 28 (fair) und ein PEG von 1,5 (fair). Der Tech-Sektor hat ein durchschnittliches KGV von 32, also ist Apple relativ guenstig im Vergleich. Bewertungs-Score: gut.
 
-**Gewichtung innerhalb Bewertung**:
-- Forward P/E: 40%
-- PEG Ratio: 40%
-- Sektor-Vergleich: 20%
+#### Kategorie 3: Technik (20% Gewichtung) -- Was sagt der Chart?
 
-**Berechnung PEG Ratio**:
-```
-PEG = Forward P/E / Expected EPS Growth Rate
-```
+Analysiert den Kursverlauf und technische Signale. Waehrend die Fundamentaldaten das "Was" zeigen (Unternehmensqualitaet), zeigt die Technik das "Wann" (ist jetzt ein guter Zeitpunkt?).
 
-**Interpretation**:
-- **PEG < 1**: Aktie ist unterbewertet relativ zum Wachstum
-- **PEG = 1**: Faire Bewertung
-- **PEG > 2**: Überteuert oder Wachstumserwartungen zu niedrig
+| Kennzahl | Was wird geprueft? | Einfach erklaert |
+|----------|-------------------|-----------------|
+| **MA50 / MA200** | Liegt der Kurs ueber oder unter dem 50-Tage- und 200-Tage-Durchschnitt? | Ueber beiden = Aufwaertstrend (bullisch). Unter beiden = Abwaertstrend (baerisch). Dazwischen = unklar. |
+| **RSI** | Ist die Aktie ueberkauft oder ueberverkauft? Der Relative Strength Index misst die Staerke der letzten Kursbewegungen. | RSI >70: ueberkauft -- der Kurs ist moeglicherweise zu schnell gestiegen und ein Ruecksetzer droht. RSI <30: ueberverkauft -- die Aktie koennte zu billig sein (Kaufgelegenheit?). |
+| **Golden/Death Cross** | Kreuzen sich die 50-Tage- und 200-Tage-Durchschnitte? | Golden Cross (MA50 kreuzt MA200 von unten nach oben): Ein sehr positives Signal, das oft den Beginn eines laengeren Aufwaertstrends anzeigt (+5 Bonuspunkte). Death Cross (MA50 kreuzt MA200 von oben nach unten): Ein sehr negatives Signal (-5 Punkte). |
 
----
+#### Kategorie 4: Risiko (10% Gewichtung) -- Wie riskant ist die Aktie?
 
-### KATEGORIE 3: TECHNIK (20% Gewichtung)
+| Kennzahl | Was wird geprueft? | Einfach erklaert |
+|----------|-------------------|-----------------|
+| **Volatilitaet (ATR)** | Wie stark schwankt der Kurs taeglich? ATR = Average True Range, die durchschnittliche taegliche Schwankungsbreite. | Unter 2%: ruhig (langweilig, aber sicher). 2-5%: normal fuer die meisten Aktien. Ueber 5%: sehr volatil (aufregend, aber riskant). |
+| **Beta** | Schwankt die Aktie mehr oder weniger als der Gesamtmarkt? | Beta <1: ruhiger als der Markt (defensiv). Beta 1,0: bewegt sich genau wie der Markt. Beta >1,5: deutlich volatiler als der Markt (aggressiv). |
 
-Diese Kategorie analysiert Kurstrends und technische Indikatoren.
+**Beta-Beispiel fuer Einsteiger:** Beta 0,8 bedeutet: Wenn der S&P 500 um 10% faellt, faellt diese Aktie nur um ca. 8%. Beta 1,5 bedeutet: Wenn der Markt um 10% faellt, faellt die Aktie um ca. 15%. In Crashs verlieren Sie mit einer Beta-1,5-Aktie also 50% mehr als der Markt.
 
-| Kennzahl | Beschreibung | Bewertung | Einheit |
-|----------|--------------|-----------|---------|
-| **MA50 (50-Tage-Durchschnitt)** | Kurs relativ zum 50-Tage gleitenden Durchschnitt | Kurs > MA50: 5 Pkt<br>Kurs < MA50: 0 Pkt | % Abweichung |
-| **MA200 (200-Tage-Durchschnitt)** | Kurs relativ zum 200-Tage gleitenden Durchschnitt | Kurs > MA200: 5 Pkt<br>Kurs < MA200: 0 Pkt | % Abweichung |
-| **RSI (Relative Strength Index)** | Momentum-Indikator | < 30: Überverkauft, Kaufsignal (10 Pkt)<br>30-70: Neutral (5 Pkt)<br>> 70: Überkauft, Verkaufssignal (0 Pkt) | Index (0-100) |
-| **Support/Resistance** | Nähe zu wichtigen Unterstützungs-/Widerstandszonen | Nahe Support: 10 Pkt<br>Neutral: 5 Pkt<br>Nahe Resistance: 0 Pkt | - |
+#### Kategorie 5: Stimmung (10% Gewichtung) -- Was denken die Profis?
 
-**Gewichtung innerhalb Technik**:
-- MA50: 25%
-- MA200: 25%
-- RSI: 30%
-- Support/Resistance: 20%
-
-**RSI-Berechnung**:
-```
-RSI = 100 - (100 / (1 + RS))
-RS = Average Gain / Average Loss (über 14 Perioden)
-```
-
-**Golden Cross / Death Cross**:
-- **Golden Cross**: MA50 kreuzt MA200 nach oben → Bullish Signal (Bonus +5 Pkt)
-- **Death Cross**: MA50 kreuzt MA200 nach unten → Bearish Signal (Abzug -5 Pkt)
+| Kennzahl | Was wird geprueft? |
+|----------|--------------------|
+| **Analysten-Rating** | Der Durchschnitt aller professionellen Analysten-Empfehlungen auf einer Skala von 1 (Strong Buy) bis 5 (Strong Sell). Je naeher an 1, desto positiver die Expertenmeinung. |
+| **Marktstimmung** | Allgemeine Marktstimmung basierend auf dem VIX (Angst-Index) und weiteren Sentiment-Indikatoren. Zeigt, ob der Gesamtmarkt gerade optimistisch oder pessimistisch ist. |
 
 ---
 
-### KATEGORIE 4: RISIKO (10% Gewichtung)
+### Analysten-Ratings
 
-Diese Kategorie bewertet die Volatilität und das Marktrisiko des Assets.
+**Was sind Analysten?** Analysten sind professionelle Finanzexperten bei Banken und Forschungsfirmen (wie Goldman Sachs, Morgan Stanley, Deutsche Bank, UBS), die Unternehmen detailliert analysieren. Sie lesen Quartalsberichte, sprechen mit dem Management, vergleichen mit der Konkurrenz und sprechen dann eine Empfehlung aus.
 
-| Kennzahl | Beschreibung | Bewertung | Einheit |
-|----------|--------------|-----------|---------|
-| **Volatilität (ATR)** | Average True Range (14 Tage) | < 2%: Ruhig (10 Pkt)<br>2-5%: Normal (5 Pkt)<br>> 5%: Volatil (0 Pkt) | % |
-| **Beta** | Volatilität relativ zum Gesamtmarkt | < 1: Defensiv (10 Pkt)<br>1-1.5: Markt-konform (5 Pkt)<br>> 1.5: Aggressiv (0 Pkt) | Faktor |
+**Rating-Skala:**
 
-**Gewichtung innerhalb Risiko**:
-- Volatilität (ATR): 60%
-- Beta: 40%
+| Rating | Wert | Erwartung | Was der Analyst damit sagt |
+|--------|:----:|-----------|---------------------------|
+| **Strong Buy** | 1,0 | Kurs soll >20% steigen | "Ich bin ueberzeugt: Diese Aktie ist massiv unterbewertet und wird deutlich steigen." |
+| **Buy** | 2,0 | Kurs soll 10-20% steigen | "Gute Kaufgelegenheit. Ich erwarte solide Kursgewinne." |
+| **Hold** | 3,0 | Kurs bleibt etwa gleich (-5% bis +10%) | "Abwarten. Nicht kaufen, aber auch nicht verkaufen." |
+| **Sell** | 4,0 | Kurs koennte 10-20% fallen | "Ich sehe Probleme. Besser jetzt verkaufen." |
+| **Strong Sell** | 5,0 | Kurs koennte >20% fallen | "Dringend verkaufen! Grosse Verluste drohen." |
 
-**Beta-Interpretation**:
-- **Beta < 1**: Asset schwankt weniger als der Markt (defensiv)
-- **Beta = 1**: Asset bewegt sich synchron mit dem Markt
-- **Beta > 1**: Asset ist volatiler als der Markt (aggressiv)
+**Konsensus-Rating:** Der Durchschnitt aller Analysten. Beispiel: Wenn 20 Analysten Apple bewerten und der Durchschnitt 1,8 ist, liegt das zwischen Strong Buy und Buy -- ein sehr positives Signal.
 
-**Beispiel**:
-- Beta 0.8: Wenn Markt um 10% fällt, fällt Asset um ~8%
-- Beta 1.5: Wenn Markt um 10% fällt, fällt Asset um ~15%
+**Was zeigt die App?**
+- Empfehlung (z.B. "Strong Buy")
+- Anzahl der Analysten, die bewertet haben
+- Durchschnittliches Kursziel in EUR
+- Aufwaertspotenzial in % (Differenz zwischen Kursziel und aktuellem Kurs)
+- Ob sich das Rating kuerzlich geaendert hat (Upgrade/Downgrade)
 
----
+**Balkenvisualisierung:** Ein horizontales Balkendiagramm zeigt die Verteilung der Meinungen: Wie viele Analysten sagen Strong Buy, wie viele Buy, Hold, Sell, Strong Sell. So sehen Sie auf einen Blick, ob die Meinungen einheitlich oder gespalten sind.
 
-### KATEGORIE 5: STIMMUNG (10% Gewichtung)
-
-Diese Kategorie erfasst die Meinung von Analysten und die allgemeine Marktstimmung.
-
-| Kennzahl | Beschreibung | Bewertung | Einheit |
-|----------|--------------|-----------|---------|
-| **Analysten-Rating** | Konsensus-Rating von Analysten | 1.0-1.5: Strong Buy (10 Pkt)<br>1.5-2.5: Buy (7 Pkt)<br>2.5-3.5: Hold (5 Pkt)<br>3.5-4.5: Sell (2 Pkt)<br>4.5-5.0: Strong Sell (0 Pkt) | Skala 1-5 |
-| **Marktstimmung** | Allgemeine Marktstimmung (VIX, Sentiment-Indikatoren) | Sehr positiv: 5 Pkt<br>Neutral: 2.5 Pkt<br>Sehr negativ: 0 Pkt | - |
-
-**Gewichtung innerhalb Stimmung**:
-- Analysten-Rating: 70%
-- Marktstimmung: 30%
+**Filter-Optionen:**
+- **Alle Assets:** Zeigt Ratings fuer alle Assets in Ihrem Portfolio und Watchlist
+- **Nur Portfolio:** Nur Assets, die Sie tatsaechlich besitzen
+- **Nur Watchlist:** Nur Assets auf Ihrer Beobachtungsliste
+- **Kuerzlich geaendert:** Nur Assets, deren Rating sich kuerzlich geaendert hat (besonders interessant!)
 
 ---
 
-## ANALYSTEN-RATINGS
+### Preis-Alarme -- Nie eine Gelegenheit verpassen
 
-Zusammenfassung der Empfehlungen professioneller Analysten von führenden Banken und Research-Firmen.
+Preis-Alarme benachrichtigen Sie automatisch, wenn bestimmte Bedingungen erfuellt sind. Sie muessen nicht den ganzen Tag auf die Kurse schauen -- die App ueberwacht fuer Sie und meldet sich, wenn es soweit ist.
 
-### Rating-Skala
+**Zweifache Zustellung:** Jeder Alarm wird doppelt zugestellt:
+1. Als **macOS-System-Benachrichtigung** (erscheint oben rechts auf Ihrem Bildschirm, auch wenn die App im Hintergrund laeuft)
+2. Als **In-App-Toast** (eine animierte Benachrichtigung innerhalb der App)
 
-| Rating | Wert | Bedeutung | Erwartung |
-|--------|------|-----------|-----------|
-| **Strong Buy** | 1.0 | Starke Kaufempfehlung | Signifikantes Aufwärtspotenzial (>20%) |
-| **Buy** | 2.0 | Kaufempfehlung | Moderates Aufwärtspotenzial (10-20%) |
-| **Hold** | 3.0 | Halten | Begrenztes Potenzial (-5% bis +10%) |
-| **Sell** | 4.0 | Verkaufsempfehlung | Abwärtspotenzial (-10% bis -20%) |
-| **Strong Sell** | 5.0 | Starke Verkaufsempfehlung | Signifikantes Abwärtspotenzial (< -20%) |
+**Die 6 Alarm-Typen:**
 
-**Konsensus-Rating**: Durchschnitt aller Analysten-Ratings (z.B. 1.8 = zwischen Strong Buy und Buy)
+| Typ | Was passiert? | Eingabe | Beispiel |
+|-----|-------------|---------|----------|
+| **Kurs ueber X** | Alarm wenn der Kurs ueber Ihren Zielwert steigt | EUR-Betrag | "Benachrichtige mich wenn Apple ueber 200 EUR steigt" -- z.B. weil Sie bei diesem Kurs verkaufen moechten |
+| **Kurs unter X** | Alarm wenn der Kurs unter Ihren Zielwert faellt | EUR-Betrag | "Benachrichtige mich wenn Apple unter 160 EUR faellt" -- z.B. weil das eine Kaufgelegenheit waere |
+| **Portfolio-Verlust >X%** | Alarm wenn Ihr Gesamtportfolio zu stark faellt | Prozent | "Warnung wenn mein Portfolio mehr als 10% im Minus ist" -- Schutz vor grossen Verlusten |
+| **Portfolio-Gewinn >X%** | Alarm wenn Ihr Portfolio ein Gewinnziel erreicht | Prozent | "Benachrichtigung wenn mein Portfolio 20% im Plus ist" -- Zeit, Gewinne mitzunehmen? |
+| **Earnings-Erinnerung** | Erinnerung vor dem Quartalsbericht eines Unternehmens | Tage vorher | "Erinnere mich 3 Tage vor den Apple-Earnings" -- damit Sie vorbereitet sind |
+| **Dividenden-Erinnerung** | Erinnerung vor dem Dividenden-Ex-Tag | Tage vorher | "Erinnere mich 1 Tag vor dem Ex-Dividenden-Datum von Allianz" -- letzte Chance zum Kauf mit Dividendenanspruch |
 
-### Asset-Details
+**Was ist der Ex-Tag?** Der Ex-Dividenden-Tag ist der Tag, ab dem eine Aktie "ohne" (ex) Dividendenanspruch gehandelt wird. Wenn Sie die Aktie VOR dem Ex-Tag besitzen, erhalten Sie die Dividende. Wenn Sie sie am Ex-Tag oder danach kaufen, erhalten Sie die naechste Dividende NICHT.
 
-| Kennzahl | Beschreibung | Berechnung | Einheit |
-|----------|--------------|------------|---------|
-| **Empfehlung** | Konsensus von Strong Buy bis Strong Sell | Durchschnitt aller Analysten-Ratings | Skala 1.0-5.0 |
-| **Anzahl Analysten** | Wie viele Analysten dieses Asset abdecken | Zählung | Anzahl |
-| **Durchschnittliches Kursziel** | Mittleres Kursziel aller Analysten | Arithmetisches Mittel aller Kursziele | EUR |
-| **Potenzial** | Aufwärtspotenzial zum aktuellen Kurs | ((targetPrice - currentPrice) / currentPrice) × 100 | % (mit Vorzeichen) |
-| **Rating-Änderung** | Ob Empfehlung kürzlich geändert wurde | Vergleich mit vorherigem Konsensus | ↑ / ↓ / - |
+**4 Alarm-Status:**
+- **Aktiv:** Der Alarm ueberwacht aktiv die Bedingung
+- **Pausiert:** Temporaer deaktiviert (Sie koennen ihn jederzeit wieder aktivieren)
+- **Ausgeloest:** Die Bedingung wurde erfuellt und Sie wurden benachrichtigt
+- **Abgelaufen:** Ein zeitbasierter Alarm (z.B. Earnings-Erinnerung) ist abgelaufen
 
-### Balkenvisualisierung
-
-Zeigt die Verteilung der Analysten-Meinungen:
-
-| Kategorie | Farbe | Beschreibung |
-|-----------|-------|--------------|
-| **Strong Buy** | Dunkelgrün | Anzahl Analysten mit starker Kaufempfehlung |
-| **Buy** | Hellgrün | Anzahl Analysten mit Kaufempfehlung |
-| **Hold** | Grau | Anzahl Analysten mit Halte-Empfehlung |
-| **Sell** | Hellorange | Anzahl Analysten mit Verkaufsempfehlung |
-| **Strong Sell** | Rot | Anzahl Analysten mit starker Verkaufsempfehlung |
-
-**Beispiel**:
-```
-Strong Buy: ████████████ 12
-Buy:        ████████ 8
-Hold:       ████ 4
-Sell:       ██ 2
-Strong Sell: █ 1
-```
-
-### Filter-Optionen
-
-| Filter | Beschreibung |
-|--------|--------------|
-| **Alle** | Zeigt alle verfügbaren Assets mit Analysten-Coverage |
-| **Portfolio** | Nur Assets, die sich im Portfolio befinden |
-| **Watchlist** | Nur Assets auf der Watchlist |
-| **Geändert** | Nur Assets, deren Rating sich kürzlich geändert hat |
-
-### Sortierung
-
-| Sortierung | Beschreibung |
-|------------|--------------|
-| **Empfehlung** | Nach Konsensus-Rating (aufsteigend: Strong Buy zuerst) |
-| **Potenzial** | Nach Aufwärtspotenzial (absteigend: höchstes Potenzial zuerst) |
-| **Name** | Alphabetisch nach Asset-Symbol |
-| **Analysten** | Nach Anzahl der Analysten (absteigend: meiste Coverage zuerst) |
+**Zusaetzliche Optionen:**
+- **Wiederholender Alarm:** Reaktiviert sich automatisch nach Ausloesung (nuetzlich z.B. fuer: "Benachrichtige mich JEDES Mal wenn Apple unter 160 EUR faellt")
+- **Optionale Notiz:** Fuegen Sie eine persoenliche Notiz hinzu, damit Sie sich spaeter erinnern, WARUM Sie diesen Alarm gesetzt haben (z.B. "Kaufen wenn unter 160, weil dann P/E unter 20")
 
 ---
 
-## PREIS-ALARME
+## English
 
-Automatische Benachrichtigungen bei Erreichen definierter Bedingungen. Dual-Delivery: System-Benachrichtigung + In-App-Toast.
+### What Is the Asset Score?
 
-### 6 Alarm-Typen
+The Asset Score is an overall rating from 0 to 100 points for each security in your portfolio. Think of the score like a school grade: 100 is best, 0 is failing. The score combines five different assessment categories into a single number that tells you whether an asset is doing well or poorly.
 
-| Typ | Beschreibung | Eingabe | Auslöser |
-|-----|--------------|---------|----------|
-| **Kurs über X** | Benachrichtigung, wenn Kurs über Zielwert steigt | EUR | currentPrice > targetValue |
-| **Kurs unter X** | Benachrichtigung, wenn Kurs unter Zielwert fällt | EUR | currentPrice < targetValue |
-| **Portfolio-Verlust >X%** | Benachrichtigung bei Portfolio-Verlust | % | totalProfitLossPercent < -targetValue |
-| **Portfolio-Gewinn >X%** | Benachrichtigung bei Portfolio-Gewinn | % | totalProfitLossPercent > targetValue |
-| **Earnings-Erinnerung** | Benachrichtigung vor Quartalsbericht | Tage vorher | earningsDate - today ≤ reminderDays |
-| **Dividenden-Erinnerung** | Benachrichtigung vor Dividendenzahlung | Tage vorher | dividendDate - today ≤ reminderDays |
+**Why is this useful?** Instead of wading through dozens of metrics, you see at a glance: "Apple has 78 points -- that is good!" or "Alibaba has 35 points -- be careful!" The score summarizes everything that matters: Is the company healthy? Is the stock fairly priced? Is the trend upward? Is the risk acceptable? What do the professionals think?
 
-### 4 Status
+### Recommendations by Score Range
 
-| Status | Beschreibung | Symbol |
-|--------|--------------|--------|
-| **Aktiv** | Alarm überwacht Bedingung | 🟢 |
-| **Pausiert** | Alarm temporär deaktiviert | ⏸️ |
-| **Ausgelöst** | Alarm-Bedingung wurde erfüllt | 🔔 |
-| **Abgelaufen** | Alarm ist abgelaufen (nur für zeitbasierte) | ⏱️ |
+| Score | Recommendation | Color | What does it mean? |
+|-------|---------------|-------|-------------------|
+| **75-100** | Buy | Dark Green | Strong signals across almost all areas: good fundamentals, fair valuation, positive trend, low risk, positive analyst opinions. A thoroughly convincing investment. |
+| **60-74** | Buy on Dip | Light Green | Good quality, but perhaps currently a bit expensive. Wait for a better entry price (a "dip"). When the price pulls back 5-10%, that could be a good time. |
+| **50-59** | Hold | Yellow | Neutral -- neither particularly good nor bad. If you already own the stock, keep it. But do not add more and invest new money in better-rated assets instead. |
+| **45-49** | Watch | Orange | There are weakness signals. Monitor the stock closely and be ready to sell if things deteriorate. Consider setting a stop-loss. |
+| **0-44** | Sell | Red | Multiple negative signals. Seriously consider whether you should still hold this position. In many cases, it is better to cut losses. |
 
-### Alarm-Details
+**Data Completeness:** Not all data is available for every asset (e.g., ETFs lack Forward P/E or analyst ratings). The app indicates how complete the data basis is: above 50% completeness the score is considered reliable; below 30% the score is not very meaningful.
 
-| Feld | Beschreibung | Typ | Einheit |
-|------|--------------|-----|---------|
-| **Asset Symbol** | Welches Asset überwacht werden soll | Text | - |
-| **Zielwert** | Schwellenwert für Alarm | Dezimal | EUR oder % |
-| **Wiederholen** | Ob Alarm sich nach Auslösung reaktiviert | Boolean | Ja/Nein |
-| **Notiz** | Optionale Notiz zum Alarm | Text | - |
-| **Erstellt** | Erstellungsdatum des Alarms | Datum | - |
+### The 5 Categories
 
-### Benachrichtigungs-Beispiele
+#### Category 1: Fundamental (40% Weight) -- Is the Company Healthy?
 
-**Kurs über X**:
-```
-🔔 Preisalarm für AAPL
-Kurs: 185,50 EUR (Ziel: 180,00 EUR)
-```
+The most important category with the largest weighting. It checks whether the company behind the stock is financially solid. Long-term, stock prices always follow fundamentals.
 
-**Portfolio-Verlust**:
-```
-⚠️ Portfolio-Alarm
-Gesamtverlust: -12,3% (Schwelle: -10,0%)
-```
+| Metric | What is checked? | Good (10 pts) | Medium (5 pts) | Poor (0 pts) | Example |
+|--------|-----------------|:-------------:|:--------------:|:------------:|---------|
+| **Revenue Growth** | Is the company growing? | >15% | 5-15% | <5% | Apple grows 8% = 5 points |
+| **Profitability** | Does the company actually make money? (Net margin) | >20% | 10-20% | <10% | Apple has 25% margin = 10 points |
+| **Stability** | Is the company financially stable? (Equity ratio) | >40% | 25-40% | <25% | Apple has 35% = 5 points |
+| **Cash Flow** | Is actual money flowing in? Paper profit is good, real cash inflow is better. | Positive & growing | Positive & stable | Negative | Apple has growing cash flow = 10 points |
 
-**Earnings-Erinnerung**:
-```
-📅 Earnings-Erinnerung für MSFT
-Quartalsbericht in 2 Tagen (12.02.2026)
-```
+#### Category 2: Valuation (20% Weight) -- Is the Stock Fairly Priced?
 
-**Dividenden-Erinnerung**:
-```
-💰 Dividenden-Erinnerung für JNJ
-Ex-Dividenden-Datum morgen (11.02.2026)
-Erwartete Dividende: 1,19 USD
-```
+Checks whether you are paying a fair price. A great company can still be a bad investment if the price is too high.
 
-### Alarm-Historie
+| Metric | What is checked? | Beginner's guide |
+|--------|-----------------|-----------------|
+| **Forward P/E** | Price divided by expected earnings next year. Lower = cheaper. | Under 15: cheap. 15-30: fair. Over 30: expensive. |
+| **PEG Ratio** | P/E divided by growth rate. Accounts for whether a high P/E is justified by fast growth. | Under 1: undervalued. 1-2: fair. Over 2: overvalued. |
+| **Sector Comparison** | Is the stock more expensive or cheaper than its competitors in the same sector? | Below sector average: good. Above: expensive. |
 
-Liste aller ausgelösten Alarme mit:
-- **Asset**: Symbol des Assets
-- **Typ**: Art des Alarms
-- **Ausgelöst am**: Zeitstempel der Auslösung
-- **Wert**: Wert zum Zeitpunkt der Auslösung
-- **Zielwert**: Definierter Schwellenwert
+#### Category 3: Technical (20% Weight) -- What Does the Chart Say?
 
-**Sortierung**: Neueste zuerst (absteigende Zeitstempel)
+Analyzes price trends and technical signals. While fundamentals show the "what" (company quality), technicals show the "when" (is now a good time?).
+
+| Metric | What is checked? | Simply explained |
+|--------|-----------------|-----------------|
+| **MA50 / MA200** | Is the price above or below the 50-day and 200-day moving average? | Above both = uptrend (bullish). Below both = downtrend (bearish). |
+| **RSI** | Is the stock overbought or oversold? | RSI >70: overbought (possible pullback ahead). RSI <30: oversold (possible buying opportunity). |
+| **Golden/Death Cross** | Do the 50-day and 200-day averages cross? | Golden Cross (MA50 crosses above MA200): very positive signal, often starts a longer uptrend (+5 bonus points). Death Cross (opposite): very negative (-5 points). |
+
+#### Category 4: Risk (10% Weight) -- How Risky Is the Stock?
+
+| Metric | What is checked? | Simply explained |
+|--------|-----------------|-----------------|
+| **Volatility (ATR)** | How much does the price swing daily? | Under 2%: calm. 2-5%: normal. Over 5%: very volatile. |
+| **Beta** | Does the stock fluctuate more or less than the overall market? | Beta <1: calmer than the market. Beta >1.5: significantly more volatile. |
+
+**Beta example:** Beta 0.8 means: if the market falls 10%, this stock falls only about 8%. Beta 1.5 means: if the market falls 10%, this stock falls about 15%. In a crash, you lose 50% more with a beta-1.5 stock.
+
+#### Category 5: Sentiment (10% Weight) -- What Do the Professionals Think?
+
+| Metric | What is checked? |
+|--------|-----------------|
+| **Analyst Rating** | Average of all professional analyst recommendations on a scale from 1 (Strong Buy) to 5 (Strong Sell). |
+| **Market Sentiment** | Overall market mood based on the VIX (fear index) and other sentiment indicators. |
 
 ---
 
-## 🇬🇧 English
+### Analyst Ratings
 
-### ASSET SCORE (0-100)
+**What are analysts?** Analysts are professional financial experts at banks and research firms (like Goldman Sachs, Morgan Stanley, Deutsche Bank, UBS) who analyze companies in detail. They read quarterly reports, speak with management, compare with competitors, and then issue a recommendation.
 
-The Asset Score is a holistic rating from 0 to 100 points that combines fundamental data, valuation metrics, technical indicators, risk metrics, and market sentiment.
+**Rating Scale:**
 
-#### Overall Score
+| Rating | Value | Expectation | What the analyst is saying |
+|--------|:-----:|-------------|---------------------------|
+| **Strong Buy** | 1.0 | Price should rise >20% | "I am convinced: this stock is massively undervalued and will rise significantly." |
+| **Buy** | 2.0 | Price should rise 10-20% | "Good buying opportunity. I expect solid price gains." |
+| **Hold** | 3.0 | Price stays roughly the same (-5% to +10%) | "Wait and see. Do not buy, but do not sell either." |
+| **Sell** | 4.0 | Price could fall 10-20% | "I see problems. Better to sell now." |
+| **Strong Sell** | 5.0 | Price could fall >20% | "Sell urgently! Major losses ahead." |
 
-| Score Range | Recommendation | Color Coding | Meaning |
-|-------------|----------------|--------------|---------|
-| **≥ 75** | Strong Buy | Dark Green | Strong fundamental and technical signals |
-| **60-74** | Buy on Dip | Light Green | Good quality, wait for better entry |
-| **50-59** | Hold | Yellow | Neutral, no clear direction |
-| **45-49** | Watch | Orange | Weakness signals, monitor closely |
-| **< 45** | Sell | Red | Multiple negative signals |
+**Consensus Rating:** The average of all analysts. Example: if 20 analysts rate Apple and the average is 1.8, that is between Strong Buy and Buy -- a very positive signal.
 
-#### Data Completeness
+**What the app shows:** Recommendation, number of analysts, average price target in EUR, upside potential in %, whether the rating has recently changed (upgrade/downgrade).
 
-| Metric | Description | Unit |
-|--------|-------------|------|
-| **Data Completeness** | Percentage of available data points | % |
+**Bar Visualization:** A horizontal bar chart shows the distribution of opinions: how many analysts say Strong Buy, Buy, Hold, Sell, Strong Sell. This lets you see at a glance whether opinions are unified or divided.
 
-**Interpretation**:
-- **≥ 50%**: Reliable assessment possible
-- **30-50%**: Limited data quality, caution
-- **< 30%**: Insufficient data, score not meaningful
+**Filter Options:** All assets, portfolio only, watchlist only, recently changed ratings.
 
 ---
 
-### CATEGORY 1: FUNDAMENTAL (40% Weight)
+### Price Alerts -- Never Miss an Opportunity
 
-This category assesses the business health and financial stability of the company.
+Price Alerts notify you automatically when certain conditions are met. You do not need to watch prices all day -- the app monitors for you and alerts you when the time comes.
 
-| Metric | Description | Rating | Unit |
-|--------|-------------|--------|------|
-| **Revenue Growth** | Annual revenue growth rate | > 15%: Excellent (10 pts)<br>5-15%: Good (5 pts)<br>< 5%: Weak (0 pts) | % |
-| **Profitability (Profit Margin)** | Net profit margin | > 20%: Excellent (10 pts)<br>10-20%: Good (5 pts)<br>< 10%: Weak (0 pts) | % |
-| **Stability (Equity Ratio)** | Equity / Total Assets | > 40%: Very stable (10 pts)<br>25-40%: Solid (5 pts)<br>< 25%: Risky (0 pts) | % |
-| **Cash Flow** | Operating cash flow | Positive & growing: 10 pts<br>Positive & stable: 5 pts<br>Negative: 0 pts | EUR |
+**Dual Delivery:** Every alert is delivered twice:
+1. As a **macOS system notification** (appears in the top-right corner, even when the app is in the background)
+2. As an **in-app toast** (an animated notification within the app)
 
-**Weighting within Fundamental**:
-- Revenue Growth: 25%
-- Profitability: 30%
-- Stability: 25%
-- Cash Flow: 20%
+**The 6 Alert Types:**
 
-**Sector Adjustment**: Some metrics are adjusted sector-specifically (e.g., tech startups often have higher growth rates but lower margins).
-
----
-
-### CATEGORY 2: VALUATION (20% Weight)
-
-This category assesses whether the current stock price is fair, cheap, or overpriced.
-
-| Metric | Description | Rating | Unit |
-|--------|-------------|--------|------|
-| **P/E (Forward)** | Price-to-Earnings ratio (future earnings) | < 15: Cheap (10 pts)<br>15-30: Fair (5 pts)<br>> 30: Expensive (0 pts) | Ratio |
-| **PEG Ratio** | P/E / Earnings growth rate | < 1: Undervalued (10 pts)<br>1-2: Fair (5 pts)<br>> 2: Overvalued (0 pts) | Ratio |
-| **Sector Comparison** | P/E vs. sector average | Below sector avg: 10 pts<br>At average: 5 pts<br>Above average: 0 pts | Relative |
-
-**Weighting within Valuation**:
-- Forward P/E: 40%
-- PEG Ratio: 40%
-- Sector Comparison: 20%
-
-**PEG Ratio Calculation**:
-```
-PEG = Forward P/E / Expected EPS Growth Rate
-```
-
-**Interpretation**:
-- **PEG < 1**: Stock is undervalued relative to growth
-- **PEG = 1**: Fair valuation
-- **PEG > 2**: Overpriced or growth expectations too low
-
----
-
-### CATEGORY 3: TECHNICAL (20% Weight)
-
-This category analyzes price trends and technical indicators.
-
-| Metric | Description | Rating | Unit |
-|--------|-------------|--------|------|
-| **MA50 (50-Day Average)** | Price relative to 50-day moving average | Price > MA50: 5 pts<br>Price < MA50: 0 pts | % Deviation |
-| **MA200 (200-Day Average)** | Price relative to 200-day moving average | Price > MA200: 5 pts<br>Price < MA200: 0 pts | % Deviation |
-| **RSI (Relative Strength Index)** | Momentum indicator | < 30: Oversold, buy signal (10 pts)<br>30-70: Neutral (5 pts)<br>> 70: Overbought, sell signal (0 pts) | Index (0-100) |
-| **Support/Resistance** | Proximity to key support/resistance zones | Near support: 10 pts<br>Neutral: 5 pts<br>Near resistance: 0 pts | - |
-
-**Weighting within Technical**:
-- MA50: 25%
-- MA200: 25%
-- RSI: 30%
-- Support/Resistance: 20%
-
-**RSI Calculation**:
-```
-RSI = 100 - (100 / (1 + RS))
-RS = Average Gain / Average Loss (over 14 periods)
-```
-
-**Golden Cross / Death Cross**:
-- **Golden Cross**: MA50 crosses MA200 upward → Bullish signal (Bonus +5 pts)
-- **Death Cross**: MA50 crosses MA200 downward → Bearish signal (Penalty -5 pts)
-
----
-
-### CATEGORY 4: RISK (10% Weight)
-
-This category assesses the volatility and market risk of the asset.
-
-| Metric | Description | Rating | Unit |
-|--------|-------------|--------|------|
-| **Volatility (ATR)** | Average True Range (14 days) | < 2%: Calm (10 pts)<br>2-5%: Normal (5 pts)<br>> 5%: Volatile (0 pts) | % |
-| **Beta** | Volatility relative to overall market | < 1: Defensive (10 pts)<br>1-1.5: Market-conform (5 pts)<br>> 1.5: Aggressive (0 pts) | Factor |
-
-**Weighting within Risk**:
-- Volatility (ATR): 60%
-- Beta: 40%
-
-**Beta Interpretation**:
-- **Beta < 1**: Asset fluctuates less than the market (defensive)
-- **Beta = 1**: Asset moves in sync with the market
-- **Beta > 1**: Asset is more volatile than the market (aggressive)
-
-**Example**:
-- Beta 0.8: If market falls 10%, asset falls ~8%
-- Beta 1.5: If market falls 10%, asset falls ~15%
-
----
-
-### CATEGORY 5: SENTIMENT (10% Weight)
-
-This category captures analyst opinion and general market sentiment.
-
-| Metric | Description | Rating | Unit |
-|--------|-------------|--------|------|
-| **Analyst Rating** | Consensus rating from analysts | 1.0-1.5: Strong Buy (10 pts)<br>1.5-2.5: Buy (7 pts)<br>2.5-3.5: Hold (5 pts)<br>3.5-4.5: Sell (2 pts)<br>4.5-5.0: Strong Sell (0 pts) | Scale 1-5 |
-| **Market Sentiment** | Overall market sentiment (VIX, sentiment indicators) | Very positive: 5 pts<br>Neutral: 2.5 pts<br>Very negative: 0 pts | - |
-
-**Weighting within Sentiment**:
-- Analyst Rating: 70%
-- Market Sentiment: 30%
-
----
-
-## ANALYST RATINGS
-
-Summary of recommendations from professional analysts at leading banks and research firms.
-
-### Rating Scale
-
-| Rating | Value | Meaning | Expectation |
-|--------|-------|---------|-------------|
-| **Strong Buy** | 1.0 | Strong buy recommendation | Significant upside potential (>20%) |
-| **Buy** | 2.0 | Buy recommendation | Moderate upside potential (10-20%) |
-| **Hold** | 3.0 | Hold | Limited potential (-5% to +10%) |
-| **Sell** | 4.0 | Sell recommendation | Downside potential (-10% to -20%) |
-| **Strong Sell** | 5.0 | Strong sell recommendation | Significant downside potential (< -20%) |
-
-**Consensus Rating**: Average of all analyst ratings (e.g., 1.8 = between Strong Buy and Buy)
-
-### Asset Details
-
-| Metric | Description | Calculation | Unit |
-|--------|-------------|-------------|------|
-| **Recommendation** | Consensus from Strong Buy to Strong Sell | Average of all analyst ratings | Scale 1.0-5.0 |
-| **Number of Analysts** | How many analysts cover this stock | Count | Number |
-| **Average Target Price** | Mean analyst price target | Arithmetic mean of all price targets | EUR |
-| **Upside Potential** | Upside potential to current price | ((targetPrice - currentPrice) / currentPrice) × 100 | % (signed) |
-| **Rating Change** | Whether recommendation changed recently | Comparison with previous consensus | ↑ / ↓ / - |
-
-### Bar Visualization
-
-Shows the distribution of analyst opinions:
-
-| Category | Color | Description |
-|----------|-------|-------------|
-| **Strong Buy** | Dark Green | Number of analysts with strong buy recommendation |
-| **Buy** | Light Green | Number of analysts with buy recommendation |
-| **Hold** | Gray | Number of analysts with hold recommendation |
-| **Sell** | Light Orange | Number of analysts with sell recommendation |
-| **Strong Sell** | Red | Number of analysts with strong sell recommendation |
-
-**Example**:
-```
-Strong Buy: ████████████ 12
-Buy:        ████████ 8
-Hold:       ████ 4
-Sell:       ██ 2
-Strong Sell: █ 1
-```
-
-### Filter Options
-
-| Filter | Description |
-|--------|-------------|
-| **All** | Shows all available assets with analyst coverage |
-| **Portfolio** | Only assets in the portfolio |
-| **Watchlist** | Only assets on the watchlist |
-| **Changed** | Only assets whose rating changed recently |
-
-### Sorting
-
-| Sort | Description |
-|------|-------------|
-| **Recommendation** | By consensus rating (ascending: Strong Buy first) |
-| **Potential** | By upside potential (descending: highest potential first) |
-| **Name** | Alphabetically by asset symbol |
-| **Analysts** | By number of analysts (descending: most coverage first) |
-
----
-
-## PRICE ALERTS
-
-Automatic notifications when defined conditions are met. Dual delivery: system notification + in-app toast.
-
-### 6 Alert Types
-
-| Type | Description | Input | Trigger |
+| Type | What happens? | Input | Example |
 |------|-------------|-------|---------|
-| **Price Above X** | Notification when price rises above target | EUR | currentPrice > targetValue |
-| **Price Below X** | Notification when price falls below target | EUR | currentPrice < targetValue |
-| **Portfolio Loss >X%** | Notification on portfolio loss | % | totalProfitLossPercent < -targetValue |
-| **Portfolio Gain >X%** | Notification on portfolio gain | % | totalProfitLossPercent > targetValue |
-| **Earnings Reminder** | Notification before earnings report | Days before | earningsDate - today ≤ reminderDays |
-| **Dividend Reminder** | Notification before dividend payment | Days before | dividendDate - today ≤ reminderDays |
+| **Price Above X** | Alert when price rises above your target | EUR amount | "Notify me when Apple rises above 200 EUR" -- e.g., because you want to sell at that price |
+| **Price Below X** | Alert when price falls below your target | EUR amount | "Notify me when Apple falls below 160 EUR" -- e.g., because that would be a buying opportunity |
+| **Portfolio Loss >X%** | Alert when your total portfolio falls too much | Percent | "Warning when my portfolio is more than 10% in the red" -- protection against large losses |
+| **Portfolio Gain >X%** | Alert when your portfolio reaches a profit target | Percent | "Notify me when my portfolio is 20% in profit" -- time to take some gains? |
+| **Earnings Reminder** | Reminder before a company's quarterly report | Days before | "Remind me 3 days before Apple's earnings" -- so you are prepared |
+| **Dividend Reminder** | Reminder before the dividend ex-date | Days before | "Remind me 1 day before Allianz's ex-dividend date" -- last chance to buy with dividend entitlement |
 
-### 4 Statuses
+**What is the ex-date?** The ex-dividend date is the day from which a stock trades "without" (ex) the dividend entitlement. If you own the stock BEFORE the ex-date, you receive the dividend. If you buy on or after the ex-date, you do NOT receive the next dividend.
 
-| Status | Description | Symbol |
-|--------|-------------|--------|
-| **Active** | Alert is monitoring condition | 🟢 |
-| **Paused** | Alert temporarily disabled | ⏸️ |
-| **Triggered** | Alert condition was met | 🔔 |
-| **Expired** | Alert has expired (only for time-based) | ⏱️ |
+**4 Alert Statuses:**
+- **Active:** The alert is actively monitoring the condition
+- **Paused:** Temporarily deactivated (you can reactivate anytime)
+- **Triggered:** The condition was met and you were notified
+- **Expired:** A time-based alert (e.g., earnings reminder) has expired
 
-### Alert Details
+**Additional Options:**
+- **Repeating Alert:** Automatically reactivates after triggering (useful for: "Notify me EVERY time Apple falls below 160 EUR")
+- **Optional Note:** Add a personal note so you remember later WHY you set this alert (e.g., "Buy if below 160 because P/E drops under 20")
 
-| Field | Description | Type | Unit |
-|-------|-------------|------|------|
-| **Asset Symbol** | Which asset to monitor | Text | - |
-| **Target Value** | Threshold value for alert | Decimal | EUR or % |
-| **Repeating** | Whether alert reactivates after triggering | Boolean | Yes/No |
-| **Note** | Optional note for alert | Text | - |
-| **Created** | Alert creation date | Date | - |
+---
 
-### Notification Examples
-
-**Price Above X**:
-```
-🔔 Price Alert for AAPL
-Price: 185.50 EUR (Target: 180.00 EUR)
-```
-
-**Portfolio Loss**:
-```
-⚠️ Portfolio Alert
-Total Loss: -12.3% (Threshold: -10.0%)
-```
-
-**Earnings Reminder**:
-```
-📅 Earnings Reminder for MSFT
-Earnings report in 2 days (12.02.2026)
-```
-
-**Dividend Reminder**:
-```
-💰 Dividend Reminder for JNJ
-Ex-dividend date tomorrow (11.02.2026)
-Expected dividend: 1.19 USD
-```
-
-### Alert History
-
-List of all triggered alerts with:
-- **Asset**: Asset symbol
-- **Type**: Alert type
-- **Triggered At**: Trigger timestamp
-- **Value**: Value at time of trigger
-- **Target Value**: Defined threshold
-
-**Sorting**: Newest first (descending timestamps)
+*Dieses Feature ist Teil des Plus- und Premium-Abonnements. / This feature is part of the Plus and Premium subscription.*

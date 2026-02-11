@@ -1,23 +1,23 @@
 # AktienTracker Wiki
 
-### 📊 Grundlagen
+### Grundlagen / Basics
 - [Home](Home)
 - [Dashboard](Dashboard)
 - [Portfolio](Portfolio)
 - [Transaktionen](Transaktionen)
 - [Watchlist](Watchlist)
 
-### 📈 Analyse-Tools
-- [Dividenden](Dividenden)
+### Analyse-Tools / Analysis
+- [Dividenden / Dividends](Dividenden)
 - [Rebalancing & Attribution](Rebalancing-Attribution)
-- [Korrelation](Korrelation)
+- [Korrelation / Correlation](Korrelation)
 - [Position Sizing](Position-Sizing)
 
-### ⚠️ Risiko-Management
-- [Risiko-Analyse](Risiko-Analyse)
+### Risiko / Risk Management
+- [Risiko-Analyse / Risk Analysis](Risiko-Analyse)
 
-### 🏆 Bewertung
+### Bewertung / Ratings
 - [Asset Score & Ratings](Asset-Score-Ratings)
 
-### 🔢 Referenz
-- [Berechnungsformeln](Berechnungsformeln)
+### Referenz / Reference
+- [Berechnungsformeln / Formulas](Berechnungsformeln)
