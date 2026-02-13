@@ -10,6 +10,20 @@ Der **KI-Investment-Report** (Tab #18, Icon: Zauberstab) ist das Herzstück der 
 
 ---
 
+### Konkrete Handlungsempfehlungen
+
+> *"Der Aufsichtsratsvorsitzende kennt die Zahlen. Er will konkrete Handlungsanweisungen."*
+
+Der Report liefert in **beiden Modi** namentlich benannte Buy/Sell/Reduce-Empfehlungen — keine allgemeine Analyse, sondern direkte Antworten:
+
+- **Welches Asset jetzt kaufen?** — Name, Ticker, Begruendung, Zielgewichtung
+- **Welches Asset jetzt verkaufen?** — Gewinnmitnahme oder Verlustbegrenzung
+- **Welches Asset reduzieren?** — Uebergewichtete Positionen mit negativem Momentum
+
+Jede Empfehlung zeigt: **Assetname (Symbol)**, Aktions-Badge (Kaufen/Verkaufen/Halten/Aufstocken/Reduzieren), Dringlichkeit (Hoch/Mittel/Niedrig), und eine praezise Begruendung.
+
+---
+
 ### Zwei Modi
 
 #### KI-Analyse (Nur mit KI)
@@ -24,7 +38,9 @@ Nutzt Anthropics **Opus 4.6** Modell fuer eine vollstaendige Analyse. Das Modell
 - Aktuelle Nachrichten (via Yahoo Finance)
 - Watchlist-Assets
 
-**Benötigt:** Anthropic API-Key (sicher im macOS-Schlüsselbund gespeichert, konfigurierbar in den Einstellungen)
+Das KI-Modell wird explizit angewiesen, **konkrete Ticker-Empfehlungen** mit Begruendung zu liefern — mindestens 1 Buy- und 1 Sell-Empfehlung, sortiert nach Dringlichkeit.
+
+**Benötigt:** Anthropic API-Key (sicher im macOS-Schlüsselbund gespeichert, konfigurierbar in den [Einstellungen](#api-key--einstellungen))
 
 #### Hybrid (Algorithmisch + KI)
 
@@ -40,19 +56,30 @@ Der algorithmische Score bewertet fuenf Dimensionen:
 | Bewertung | 20% | Durchschnittlicher Asset-Bewertungsscore |
 | Fundamentaldaten | 15% | Durchschnittlicher Fundamental-Score |
 
-**Ergebnis:** Score 0-100 mit Note (A+ bis F), regelbasierte Staerken/Schwaechen, Top 3 Buy/Sell aus dem Empfehlungssystem.
+**Ergebnis:** Score 0-100 mit Note (A+ bis F), regelbasierte Staerken/Schwaechen.
 
-Ist ein API-Key vorhanden, ergaenzt die KI den Score mit detaillierter Begruendung und konkreten Handlungsempfehlungen. Ohne Key erhalten Sie den reinen algorithmischen Report.
+**Algorithmische Handlungsempfehlungen** (3 Strategien):
+
+| Strategie | Kriterien | Aktion |
+|-----------|-----------|--------|
+| Gewinnmitnahme | >30% Gewinn + schwacher Score, oder >60% Gewinn | Verkaufen |
+| Verlustbegrenzung | >20% Verlust + Score <40 | Verkaufen |
+| Kaufkandidaten | Aus RecommendationService (Portfolio + Watchlist + Discovery) | Kaufen |
+| Uebergewicht | >15% Portfolioanteil + negatives Momentum | Reduzieren |
+
+Zusaetzlich: **Chancen** aus Watchlist-Momentum und Sektor-Diversifikation.
+
+Ist ein API-Key vorhanden, ergaenzt die KI den Score mit detaillierter Begruendung. Ohne Key erhalten Sie den reinen algorithmischen Report mit konkreten Empfehlungen.
 
 ---
 
 ### Report-Sektionen
 
-1. **Zusammenfassung** — Executive Summary: 3-5 Saetze Gesamteinschaetzung
-2. **Algorithmischer Score** (nur Hybrid) — Visueller Score mit 5 Balken fuer jede Dimension und Note
-3. **Markteinschaetzung** — Sentiment (Bullisch/Baerisch/Neutral), wesentliche Treiber
-4. **Portfolio-Gesundheit** — Score 0-100, Note A+..F, Staerken und Schwaechen
-5. **Handlungsempfehlungen** — Pro Asset: Aktion (Kaufen/Verkaufen/Halten/Aufstocken/Reduzieren), Dringlichkeit, Begruendung, Zielgewichtung
+1. **Zusammenfassung** — Executive Summary: 3-5 Saetze Gesamteinschaetzung, beginnt mit der wichtigsten Empfehlung
+2. **Handlungsempfehlungen** — Direkt nach der Zusammenfassung: Pro Asset "Name (Symbol)", Aktions-Badge, Dringlichkeit, Begruendung, Zielgewichtung
+3. **Algorithmischer Score** (nur Hybrid) — Visueller Score mit 5 Balken fuer jede Dimension und Note
+4. **Markteinschaetzung** — Sentiment (Bullisch/Baerisch/Neutral), wesentliche Treiber
+5. **Portfolio-Gesundheit** — Score 0-100, Note A+..F, Staerken und Schwaechen
 6. **Risikowarnungen** — Kritisch/Hoch/Mittel/Niedrig mit Beschreibung
 7. **Chancen** — Titel, Beschreibung, Zeitrahmen (kurzfristig/mittelfristig/langfristig)
 8. **Makro & Geopolitik** — Makro-Einschaetzung, Nachrichten-Highlights
@@ -86,18 +113,19 @@ Frisch berechnet aus 3-Monats-Daten (Top 10 Assets):
 
 ---
 
+### API-Key & Einstellungen
+
+- Der **API-Key** wird im macOS-Schlüsselbund (Keychain) gespeichert — **niemals** in Dateien oder Git
+- Konfiguration ueber **Einstellungen → KI-Einstellungen** (SecureField mit Speichern/Loeschen)
+- Bei fehlendem Key zeigt die View einen Hinweis mit direktem **"Einstellungen oeffnen"**-Button
+- Status-Anzeige: Gruenes Schild-Icon wenn Key hinterlegt
+
 ### Caching & Kosten
 
 - **Tages-Cache:** Ein Report pro Tag wird gecacht. Erneutes Oeffnen am selben Tag zeigt das gecachte Ergebnis.
 - **Kein Auto-Run:** Die Analyse startet nur per Klick auf "Analyse starten" — keine unerwarteten API-Kosten.
 - **Token-Budget:** ~3-5K Input-Token, ~8K Output-Token pro Analyse
-
----
-
-### Sicherheit
-
-- Der **API-Key** wird im macOS-Schlüsselbund (Keychain) gespeichert — **niemals** in Dateien oder Git
-- Konfiguration ueber die App-Einstellungen
+- **6 Fortschrittsmeldungen** waehrend der Analyse (animiert)
 
 ---
 
@@ -121,6 +149,20 @@ The **AI Investment Report** (Tab #18, Icon: wand) is the centerpiece of Premium
 
 ---
 
+### Concrete Action Recommendations
+
+> *"The board chairman knows the numbers. He wants concrete action items."*
+
+The report delivers named buy/sell/reduce recommendations in **both modes** — no generic analysis, but direct answers:
+
+- **Which asset to buy now?** — Name, ticker, reasoning, target weight
+- **Which asset to sell now?** — Profit-taking or loss-cutting
+- **Which asset to reduce?** — Overweight positions with negative momentum
+
+Each recommendation shows: **Asset Name (Symbol)**, action badge (Buy/Sell/Hold/Increase/Reduce), urgency (High/Medium/Low), and precise reasoning.
+
+---
+
 ### Two Modes
 
 #### AI Analysis (AI Only)
@@ -135,7 +177,9 @@ Uses Anthropic's **Opus 4.6** model for a comprehensive analysis. The model rece
 - Current news (via Yahoo Finance)
 - Watchlist assets
 
-**Requires:** Anthropic API key (securely stored in macOS Keychain, configurable in settings)
+The AI model is explicitly instructed to deliver **concrete ticker-level recommendations** with reasoning — at least 1 buy and 1 sell recommendation, sorted by urgency.
+
+**Requires:** Anthropic API key (securely stored in macOS Keychain, configurable in [Settings](#api-key--settings))
 
 #### Hybrid (Algorithmic + AI)
 
@@ -151,19 +195,30 @@ The algorithmic score evaluates five dimensions:
 | Valuation | 20% | Average asset valuation score |
 | Fundamentals | 15% | Average fundamental score |
 
-**Result:** Score 0-100 with grade (A+ to F), rule-based strengths/weaknesses, top 3 buy/sell from the recommendation system.
+**Result:** Score 0-100 with grade (A+ to F), rule-based strengths/weaknesses.
 
-If an API key is available, the AI enhances the score with detailed reasoning and concrete action recommendations. Without a key, you receive the pure algorithmic report.
+**Algorithmic Action Recommendations** (3 strategies):
+
+| Strategy | Criteria | Action |
+|----------|----------|--------|
+| Profit-taking | >30% gain + weak score, or >60% gain | Sell |
+| Loss-cutting | >20% loss + score <40 | Sell |
+| Buy candidates | From RecommendationService (portfolio + watchlist + discovery) | Buy |
+| Overweight | >15% portfolio share + negative momentum | Reduce |
+
+Additionally: **Opportunities** from watchlist momentum and sector diversification.
+
+If an API key is available, the AI enhances the score with detailed reasoning. Without a key, you receive the pure algorithmic report with concrete recommendations.
 
 ---
 
 ### Report Sections
 
-1. **Executive Summary** — 3-5 sentence overall assessment
-2. **Algorithmic Score** (Hybrid only) — Visual score with 5 bars for each dimension and grade
-3. **Market Outlook** — Sentiment (Bullish/Bearish/Neutral), key drivers
-4. **Portfolio Health** — Score 0-100, grade A+..F, strengths and weaknesses
-5. **Asset Actions** — Per asset: action (Buy/Sell/Hold/Increase/Reduce), urgency, reasoning, target weight
+1. **Executive Summary** — 3-5 sentence overall assessment, starts with the top recommendation
+2. **Asset Actions** — Directly after summary: per asset "Name (Symbol)", action badge, urgency, reasoning, target weight
+3. **Algorithmic Score** (Hybrid only) — Visual score with 5 bars for each dimension and grade
+4. **Market Outlook** — Sentiment (Bullish/Bearish/Neutral), key drivers
+5. **Portfolio Health** — Score 0-100, grade A+..F, strengths and weaknesses
 6. **Risk Warnings** — Critical/High/Medium/Low with description
 7. **Opportunities** — Title, description, timeframe (short/medium/long-term)
 8. **Macro & Geopolitics** — Macro assessment, news highlights
@@ -197,18 +252,19 @@ Freshly computed from 3-month data (top 10 assets):
 
 ---
 
+### API Key & Settings
+
+- The **API key** is stored in the macOS Keychain — **never** in files or Git
+- Configuration via **Settings → AI Settings** (SecureField with save/delete)
+- When no key is present, the view shows a hint with a direct **"Open Settings"** button
+- Status display: green shield icon when key is stored
+
 ### Caching & Costs
 
 - **Daily cache:** One report per day is cached. Reopening on the same day shows the cached result.
 - **No auto-run:** Analysis only starts on click "Start Analysis" — no unexpected API costs.
 - **Token budget:** ~3-5K input tokens, ~8K output tokens per analysis
-
----
-
-### Security
-
-- The **API key** is stored in the macOS Keychain — **never** in files or Git
-- Configuration via app settings
+- **6 progress messages** during analysis (animated)
 
 ---
 
