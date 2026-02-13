@@ -4,7 +4,7 @@
 
 ### Rebalancing -- Ihr Portfolio ins Gleichgewicht bringen
 
-**Was ist Rebalancing?** Stellen Sie sich vor, Sie haben entschieden: 50% Ihres Geldes soll in Technologie und 50% in Finanzen investiert sein. Nach einem guten Monat fuer Tech-Aktien ist Ihr Portfolio aber ploetzlich 70% Technologie und nur noch 30% Finanzen. Rebalancing bedeutet: Sie verkaufen etwas Technologie und kaufen dafuer Finanzen nach, bis wieder 50/50 herrscht.
+> **Was ist Rebalancing?** Eine hellblaue Erklaerungskarte am oberen Rand der Ansicht fasst das Konzept zusammen: Rebalancing bedeutet, Ihr Portfolio wieder an Ihre Ziel-Allokation anzupassen -- uebergewichtete Positionen werden reduziert, untergewichtete aufgestockt, damit die gewuenschte Verteilung wiederhergestellt wird.
 
 **Warum ist das wichtig?** Ohne Rebalancing kann Ihr Portfolio "aus dem Ruder laufen". Wenn ein Sektor stark waechst, dominiert er irgendwann Ihr gesamtes Portfolio. Faellt dieser Sektor dann, verlieren Sie ueberproportional viel Geld. Rebalancing schuetzt Sie vor diesem Klumpenrisiko.
 
@@ -17,6 +17,8 @@ Sie koennen Ihr Portfolio nach drei verschiedenen Kriterien gruppieren und rebal
 | **Sektor** | Nach Branchen-Zugehoerigkeit (S&P-Klassifikation). | Technologie: 35%, Finanzen: 20%, Gesundheit: 15%, ... |
 | **Region** | Nach Laendern/Regionen basierend auf dem Firmensitz. | Nordamerika: 60%, Europa: 25%, Asien: 15% |
 | **Asset-Typ** | Nach Art der Anlage. | Aktien: 70%, ETFs: 25%, Krypto: 5% |
+
+**Hinweis:** Ein frueherer Datenrotations-Bug wurde behoben. Beim Wechsel zwischen Sektor/Region/Asset-Typ werden jetzt immer die korrekten Daten angezeigt (zuvor konnte es durch ein Combine-Timing-Problem zu vertauschten Daten kommen).
 
 ### Vergleichstabelle -- Ist vs. Soll
 
@@ -34,8 +36,9 @@ Die Tabelle ist das Herzstueck des Rebalancing. Sie zeigt fuer jede Gruppe den V
 
 ### Ziel-Allokation festlegen
 
-Im Editor koennen Sie fuer jede Gruppe einen Ziel-Prozentsatz festlegen:
+Im Editor koennen Sie fuer jede Gruppe einen Ziel-Prozentsatz festlegen. Das Sheet hat einen Gradient-Header im primaeren App-Stil fuer visuelle Konsistenz.
 
+- **Auto-Gleichverteilung:** Wenn Sie Rebalancing zum ersten Mal oeffnen und noch keine Zielwerte gesetzt sind, wird automatisch eine Gleichverteilung ueber alle Gruppen angewendet. Sie muessen keine initialen Ziele manuell eingeben.
 - **Prozent-Felder:** Bearbeitbare Eingabefelder fuer jeden Sektor/Region/Typ
 - **Gleichverteilung:** Ein Button verteilt automatisch gleichmaessig (100% / Anzahl Gruppen). Bei 5 Sektoren erhaelt jeder 20%.
 - **Summen-Validierung:** Die Summe muss genau 100% ergeben. Ist das nicht der Fall, zeigt die App eine Fehlermeldung.
@@ -66,7 +69,9 @@ Vorgeschlagene Trades koennen direkt als Transaktion ausgefuehrt werden.
 
 ### Attribution -- Wer hat wie viel zum Gewinn beigetragen?
 
-**Was ist Attribution?** Die Attribution-Analyse zeigt Ihnen detailliert, welche Teile Ihres Portfolios am meisten zu Ihrem Gesamtgewinn (oder -verlust) beigetragen haben. Es ist wie eine "Leistungsbeurteilung" fuer Ihre Investments.
+> **Was ist Performance-Attribution?** Eine hellblaue Erklaerungskarte am oberen Rand der Ansicht fasst das Konzept zusammen: Die Attribution-Analyse zeigt Ihnen, woher Ihr Gewinn oder Verlust stammt -- aufgeschluesselt nach einzelnen Assets, Sektoren oder Regionen.
+
+Die detaillierte Analyse zeigt, welche Teile Ihres Portfolios am meisten zu Ihrem Gesamtgewinn (oder -verlust) beigetragen haben. Es ist wie eine "Leistungsbeurteilung" fuer Ihre Investments.
 
 ### Die 3 Gruppen-Modi
 
@@ -116,7 +121,7 @@ Fuer jede Position sehen Sie:
 
 ### Rebalancing -- Bringing Your Portfolio Back to Balance
 
-**What is Rebalancing?** Imagine you decided: 50% of your money should be in technology and 50% in financials. After a good month for tech stocks, your portfolio is suddenly 70% technology and only 30% financials. Rebalancing means: you sell some technology and buy financials, until you are back to 50/50.
+> **What is Rebalancing?** A light blue explanation card at the top of the view summarizes the concept: Rebalancing means adjusting your portfolio back to your target allocation -- overweight positions are reduced, underweight ones are increased, restoring your desired distribution.
 
 **Why is this important?** Without rebalancing, your portfolio can "get out of hand". When one sector grows strongly, it eventually dominates your entire portfolio. If that sector then falls, you lose a disproportionate amount. Rebalancing protects you from this cluster risk.
 
@@ -129,6 +134,8 @@ You can group and rebalance your portfolio by three different criteria:
 | **Sector** | By industry (S&P classification) | Technology: 35%, Financials: 20%, Healthcare: 15%, ... |
 | **Region** | By country/region based on company headquarters | North America: 60%, Europe: 25%, Asia: 15% |
 | **Asset Type** | By investment type | Stocks: 70%, ETFs: 25%, Crypto: 5% |
+
+**Note:** A previous data rotation bug has been fixed. When switching between Sector/Region/Asset Type tabs, the correct data is now always displayed (previously, a Combine timing issue could cause mismatched data).
 
 ### Comparison Table -- Current vs. Target
 
@@ -146,8 +153,9 @@ The table is the heart of rebalancing. It shows for each group the comparison be
 
 ### Setting Target Allocation
 
-In the editor you can set a target percentage for each group:
+In the editor you can set a target percentage for each group. The sheet features a gradient header matching the app's primary gradient style for visual consistency.
 
+- **Auto equal distribution:** When opening Rebalancing for the first time with no targets set, the system automatically applies equal distribution across all groups. No need to manually set initial targets.
 - **Percent fields:** Editable input fields for each sector/region/type
 - **Equal distribution:** A button automatically distributes evenly (100% / number of groups). With 5 sectors, each gets 20%.
 - **Sum validation:** The sum must equal exactly 100%. If not, the app shows an error message.
@@ -176,7 +184,9 @@ Suggested trades can be directly executed as transactions.
 
 ### Attribution -- Who Contributed How Much to Your Profit?
 
-**What is Attribution?** Attribution analysis shows you in detail which parts of your portfolio contributed most to your total profit (or loss). It is like a "performance review" for your investments.
+> **What is Performance Attribution?** A light blue explanation card at the top of the view summarizes the concept: Attribution analysis shows you where your profit or loss comes from -- broken down by individual assets, sectors, or regions.
+
+The detailed analysis shows which parts of your portfolio contributed most to your total profit (or loss). It is like a "performance review" for your investments.
 
 ### The 3 Group Modes
 

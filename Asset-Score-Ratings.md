@@ -8,6 +8,18 @@ Der Asset Score ist eine Gesamtbewertung von 0 bis 100 Punkten fuer jedes Wertpa
 
 **Warum ist das nuetzlich?** Anstatt sich durch dutzende Kennzahlen zu wuehlen, sehen Sie auf einen Blick: "Apple hat 78 Punkte -- das ist gut!" oder "Alibaba hat 35 Punkte -- Vorsicht!" Der Score fasst alles zusammen, was wichtig ist: Ist das Unternehmen gesund? Ist die Aktie fair bewertet? Geht der Trend nach oben? Ist das Risiko akzeptabel? Was sagen die Profis?
 
+**Erklaerungskarte:** Oben in der Ansicht befindet sich eine hellblaue "Was ist der Asset Score?"-Karte, die das 0-100-Punktesystem kurz und verstaendlich erklaert. Alle ProFeatures-Tabs haben solche hellblauen "Was ist X?"-Erklaerungskarten, die Einsteigern den Einstieg erleichtern.
+
+### Layout -- Sidebar mit Asset-Karten
+
+Die Asset-Score-Ansicht ist als zweispaltiges Layout aufgebaut:
+
+- **Linke Seite (~20% Breite):** Eine scrollbare Liste von Asset-Karten. Jede Karte zeigt den Asset-Namen mit Symbol (z.B. "Apple (AAPL)"), ein farbiges Score-Badge und die Empfehlung (Kaufen, Halten, Verkaufen etc.).
+- **Rechte Seite (~80% Breite):** Die detaillierte Score-Aufschluesselung des ausgewaehlten Assets mit allen 5 Bewertungskategorien.
+- **Navigation:** Klicken Sie auf eine Asset-Karte links, um rechts die Details dieses Assets zu sehen.
+
+**Tipp:** Im Portfolio koennen Sie in der Asset-Score-Sektion auf "Details anzeigen" klicken -- die App navigiert dann direkt zum ProFeatures Asset-Score-Tab mit dem jeweiligen Asset vorausgewaehlt.
+
 ### Empfehlungen nach Score-Bereich
 
 | Score | Empfehlung | Farbe | Was bedeutet das? |
@@ -114,7 +126,11 @@ Analysiert den Kursverlauf und technische Signale. Waehrend die Fundamentaldaten
 
 ### Preis-Alarme -- Nie eine Gelegenheit verpassen
 
+**Erklaerungskarte:** Oben in der Ansicht befindet sich eine hellblaue "Was sind Kursziele?"-Karte, die das Konzept von Preis-Alarmen einfach erklaert.
+
 Preis-Alarme benachrichtigen Sie automatisch, wenn bestimmte Bedingungen erfuellt sind. Sie muessen nicht den ganzen Tag auf die Kurse schauen -- die App ueberwacht fuer Sie und meldet sich, wenn es soweit ist.
+
+**Score-basierte Kursziel-Vorschlaege:** Die App zeigt bis zu 3 intelligente Kursziel-Vorschlaege, basierend auf den Assets mit dem hoechsten Asset Score. Fuer Assets, die noch keinen aktiven Alarm haben, schlaegt die App automatisch Kursziele vor. Mit dem Button "Kursziel anlegen" wird das Alarm-Formular mit den vorgeschlagenen Werten vorausgefuellt, sodass Sie den Alarm mit einem Klick erstellen koennen.
 
 **Zweifache Zustellung:** Jeder Alarm wird doppelt zugestellt:
 1. Als **macOS-System-Benachrichtigung** (erscheint oben rechts auf Ihrem Bildschirm, auch wenn die App im Hintergrund laeuft)
@@ -152,6 +168,18 @@ Preis-Alarme benachrichtigen Sie automatisch, wenn bestimmte Bedingungen erfuell
 The Asset Score is an overall rating from 0 to 100 points for each security in your portfolio. Think of the score like a school grade: 100 is best, 0 is failing. The score combines five different assessment categories into a single number that tells you whether an asset is doing well or poorly.
 
 **Why is this useful?** Instead of wading through dozens of metrics, you see at a glance: "Apple has 78 points -- that is good!" or "Alibaba has 35 points -- be careful!" The score summarizes everything that matters: Is the company healthy? Is the stock fairly priced? Is the trend upward? Is the risk acceptable? What do the professionals think?
+
+**Explanation Card:** At the top of the view there is a light blue "Was ist der Asset Score?" explanation card that briefly explains the 0-100 scoring system. All ProFeatures tabs have these light blue "Was ist X?" explanation cards to help beginners get started.
+
+### Layout -- Sidebar with Asset Cards
+
+The Asset Score view uses a two-column layout:
+
+- **Left side (~20% width):** A scrollable list of asset cards. Each card shows the asset name with symbol (e.g., "Apple (AAPL)"), a colored score badge, and the recommendation (Buy, Hold, Sell, etc.).
+- **Right side (~80% width):** The detailed score breakdown for the selected asset with all 5 assessment categories.
+- **Navigation:** Click an asset card on the left to see its details on the right.
+
+**Tip:** In the Portfolio view, you can click "Details anzeigen" in the Asset Score section -- the app navigates directly to the ProFeatures Asset Score tab with that asset preselected.
 
 ### Recommendations by Score Range
 
@@ -242,7 +270,11 @@ Analyzes price trends and technical signals. While fundamentals show the "what" 
 
 ### Price Alerts -- Never Miss an Opportunity
 
+**Explanation Card:** At the top of the view there is a light blue "Was sind Kursziele?" explanation card that explains the concept of price alerts in simple terms.
+
 Price Alerts notify you automatically when certain conditions are met. You do not need to watch prices all day -- the app monitors for you and alerts you when the time comes.
+
+**Score-based Price Target Suggestions:** The app shows up to 3 intelligent price target suggestions based on the assets with the highest Asset Score. For assets that do not yet have an active alert, the app automatically suggests price targets. The "Kursziel anlegen" button prefills the alert form with the suggested values, so you can create the alert with a single click.
 
 **Dual Delivery:** Every alert is delivered twice:
 1. As a **macOS system notification** (appears in the top-right corner, even when the app is in the background)

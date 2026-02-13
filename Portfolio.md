@@ -73,6 +73,8 @@ Eine AI-basierte Gesamtbewertung von 0 bis 100 Punkten, die fundamentale Daten, 
 | 45-49 | Beobachten | Schwaeche-Signale -- engmaschig ueberwachen |
 | 0-44 | Verkaufen | Mehrere negative Signale -- Verkauf erwaegen |
 
+**Navigation zu Details:** Der Asset Score wird als farbiges Badge im Detail-Panel angezeigt. Klicken Sie auf "Details anzeigen", um direkt in den ProFeatures Asset-Score-Tab zu navigieren -- das ausgewaehlte Asset ist dabei automatisch vorselektiert. So koennen Sie die detaillierte Aufschluesselung nach Fundamentaldaten, Bewertung, Technik, Risiko und Sentiment sofort einsehen.
+
 **Datenvollstaendigkeit:** Zeigt an, wie viele Datenpunkte fuer die Score-Berechnung verfuegbar waren. Ab 50% gilt der Score als zuverlaessig.
 
 ### Detail-Sheet -- Transaktionen bearbeiten
@@ -161,6 +163,8 @@ An AI-based overall rating from 0 to 100 points that combines fundamental data, 
 | 50-59 | Hold | Neutral -- neither buy nor sell |
 | 45-49 | Watch | Weakness signals -- monitor closely |
 | 0-44 | Sell | Multiple negative signals -- consider selling |
+
+**Navigation to Details:** The Asset Score is displayed as a colored badge in the detail panel. Click "Details anzeigen" (Show Details) to navigate directly to the ProFeatures Asset Score tab -- the selected asset is automatically preselected. This lets you immediately view the detailed breakdown by fundamentals, valuation, technicals, risk, and sentiment.
 
 **Data Completeness:** Shows how many data points were available for the score calculation. From 50% onward, the score is considered reliable.
 

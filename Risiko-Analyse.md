@@ -6,6 +6,18 @@ Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie best
 
 **Warum brauchen Sie Risiko-Analyse?** Viele Anleger schauen nur auf die Rendite: "Mein Portfolio hat 12% gemacht -- toll!" Aber das ist nur die halbe Wahrheit. Die andere Haelfte ist das Risiko: Wie wahrscheinlich ist es, dass Ihr Portfolio 20% oder mehr verliert? Koennte ein Crash Ihren Ruhestand gefaehrden? Die Risiko-Analyse beantwortet genau diese Fragen -- mit wissenschaftlichen Methoden, die auch professionelle Fondsmanager verwenden.
 
+**Layout der Risiko-Analyse:**
+- **Obere Reihe:** Links ein Gauge-Diagramm mit Breakdown-Balken (Risikoverteilung), rechts ein Scatter-Chart "Risiko nach Positionen" (jede Position als Punkt nach Volatilitaet und Gewichtung)
+- **Kennzahlen-Reihe:** Darunter 6 Kernkennzahlen in einer einzigen Reihe (LazyVGrid, 6 Spalten) -- kompakt und auf einen Blick erfassbar
+- **Asset-Liste:** Zeigt jetzt **Name + (Symbol)** statt nur dem Symbol, fuer bessere Lesbarkeit
+- Klare **Divider** trennen die einzelnen Abschnitte visuell voneinander
+
+**Erklaerungskarten:** Alle Risiko-Module enthalten eine hellblaue "Was ist X?"-Erklaerungskarte am Anfang, die das jeweilige Konzept kurz und verstaendlich erklaert:
+- Risiko-Analyse: *"Was zeigt die Risiko-Analyse?"*
+- Risikosimulation (Monte Carlo): *"Was ist die Risikosimulation?"*
+- Backtesting: *"Was ist Backtesting?"*
+- Sektor-Rotation: *"Was ist Sektor-Rotation?"*
+
 ---
 
 ### Monte-Carlo-Simulation -- 1.000 moegliche Zukunftsszenarien
@@ -80,6 +92,11 @@ Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie best
 
 **Equity Curve:** Ein Doppellinien-Chart zeigt visuell den Verlauf ueber die Zeit: Blaue Linie = Ihr tatsaechlicher Portfoliowert, Gruene Linie = was die Strategie gebracht haette. Wo die gruene Linie ueber der blauen liegt, haette die Strategie besser abgeschnitten.
 
+**Automatische Ausfuehrung:** Der Backtest startet automatisch -- kein manueller Klick auf "Backtest starten" noetig:
+- Beim Oeffnen der Ansicht wird der Backtest sofort ausgefuehrt
+- Beim Wechsel zwischen den Modi (Portfolio / Sektoren) wird automatisch neu berechnet
+- Beim Aendern des Risikoprofils (Konservativ / Moderat / Aggressiv) wird automatisch neu berechnet
+
 **Warum ist das nuetzlich?** Der Backtest zeigt Ihnen objektiv, ob Ihre bisherige Vorgehensweise gut war oder ob Sie mit einer systematischen Strategie besser gefahren waeren. Das hilft, emotionale Entscheidungen ("Ich kaufe jetzt ganz viel, weil ich ein gutes Gefuehl habe!") durch datenbasierte Entscheidungen zu ersetzen.
 
 ---
@@ -141,6 +158,18 @@ Der VIX (Volatility Index) misst die erwartete Marktschwankung der naechsten 30 
 The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It consists of five modules: Monte Carlo Simulation, Risk Budget, Backtest, Sector Backtest, and Sector Rotation. All are **Premium features**.
 
 **Why do you need Risk Analysis?** Many investors only look at returns: "My portfolio made 12% -- great!" But that is only half the story. The other half is risk: How likely is it that your portfolio loses 20% or more? Could a crash endanger your retirement? The Risk Analysis answers exactly these questions -- using scientific methods that professional fund managers also use.
+
+**Risk Analysis Layout:**
+- **Top row:** Gauge diagram with breakdown bars (risk distribution) on the left, scatter chart "Risk by Position" on the right (each position plotted by volatility and weight)
+- **Metrics row:** Below that, 6 key metrics in a single row (LazyVGrid, 6 columns) -- compact and visible at a glance
+- **Asset list:** Now shows **Name + (Symbol)** instead of just the symbol, for better readability
+- Clear **dividers** visually separate the individual sections
+
+**Explanation Cards:** All risk modules include a light blue "What is X?" explanation card at the top that briefly and clearly explains the respective concept:
+- Risk Analysis: *"What does Risk Analysis show?"*
+- Risk Simulation (Monte Carlo): *"What is Risk Simulation?"*
+- Backtesting: *"What is Backtesting?"*
+- Sector Rotation: *"What is Sector Rotation?"*
 
 ---
 
@@ -211,6 +240,11 @@ The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It 
 | **Strategy Rate** | Percent of trades that would have been profitable with the strategy | 65% -- the strategy would have been "right" more often |
 
 **Equity Curve:** A dual-line chart visually shows the progression over time: Blue line = your actual portfolio value, Green line = what the strategy would have produced. Where the green line is above the blue, the strategy would have outperformed.
+
+**Automatic Execution:** The backtest runs automatically -- no need to manually click "Start Backtest":
+- On view load, the backtest executes immediately
+- When switching between modes (Portfolio / Sectors), it automatically recalculates
+- When changing the risk profile (Conservative / Moderate / Aggressive), it automatically recalculates
 
 **Why is this useful?** The backtest objectively shows whether your approach has been good or whether you would have been better off with a systematic strategy. This helps replace emotional decisions with data-driven ones.
 

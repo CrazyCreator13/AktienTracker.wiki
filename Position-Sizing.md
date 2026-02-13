@@ -4,6 +4,8 @@
 
 ### Was ist Position Sizing?
 
+Am oberen Rand der Position-Sizing-Ansicht befindet sich eine Erklaerungskarte **"Was ist Position-Sizing?"**, die das Konzept kurz und verstaendlich zusammenfasst. Diese Erklaerungskarten sind in allen ProFeatures-Tabs verfuegbar und helfen besonders Einsteigern, die Analyse-Werkzeuge besser zu verstehen.
+
 Position Sizing beantwortet die Frage: **"Wie viele Aktien sollte ich kaufen?"** Viele Anleger kaufen "aus dem Bauch heraus" -- 10 Stueck hier, 50 Stueck dort. Professionelle Investoren berechnen die optimale Anzahl dagegen systematisch, basierend auf Risikotoleranz und Portfoliogroesse.
 
 **Einfaches Beispiel:** Sie haben 50.000 EUR im Portfolio und moechten Apple-Aktien kaufen (Kurs: 185 EUR). Sollten Sie 5 Stueck (925 EUR = 1,9%) oder 50 Stueck (9.250 EUR = 18,5%) kaufen? Die Antwort haengt von Ihrem Risikoprofil, der Volatilitaet der Aktie und Ihrer bestehenden Portfolio-Zusammensetzung ab.
@@ -114,6 +116,8 @@ Die App warnt automatisch bei zwei kritischen Situationen:
 ## English
 
 ### What Is Position Sizing?
+
+At the top of the Position Sizing view, there is an explanation card **"Was ist Position-Sizing?"** (What is Position Sizing?) that briefly and clearly summarizes the concept. These explanation cards are available across all ProFeatures tabs and are especially helpful for beginners to better understand the analysis tools.
 
 Position Sizing answers the question: **"How many shares should I buy?"** Many investors buy "by gut feeling" -- 10 here, 50 there. Professional investors calculate the optimal number systematically, based on risk tolerance and portfolio size.
 

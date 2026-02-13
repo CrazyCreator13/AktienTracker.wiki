@@ -25,6 +25,8 @@ Der Korrelationskoeffizient (r) liegt zwischen -1 und +1:
 
 ### Portfolio-Korrelation
 
+Am oberen Rand der Korrelations-Ansicht befindet sich eine Erklaerungskarte **"Was ist Korrelation?"**, die das Konzept kurz und verstaendlich zusammenfasst. Diese Erklaerungskarten sind in allen ProFeatures-Tabs verfuegbar und helfen besonders Einsteigern, die Analyse-Werkzeuge besser zu verstehen.
+
 Die App berechnet die Pearson-Korrelation zwischen allen Ihren Assets auf Basis der **taeglichen Renditen** (nicht der Rohpreise -- siehe Berechnungsformeln fuer Details). Mindestens 20 gemeinsame Datenpunkte sind erforderlich.
 
 **Zusammenfassung:**
@@ -111,6 +113,8 @@ The correlation coefficient (r) ranges from -1 to +1:
 | **-1.0** | Perfectly negatively correlated | Assets ALWAYS move oppositely. Perfect hedge, but rare in reality. | Theory, practically never occurs |
 
 ### Portfolio Correlation
+
+At the top of the correlation view, there is an explanation card **"Was ist Korrelation?"** (What is Correlation?) that briefly and clearly summarizes the concept. These explanation cards are available across all ProFeatures tabs and are especially helpful for beginners to better understand the analysis tools.
 
 The app calculates the Pearson correlation between all your assets based on **daily returns** (not raw prices -- see Calculation Formulas for details). At least 20 shared data points are required.
 
