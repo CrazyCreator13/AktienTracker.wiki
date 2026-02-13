@@ -12,8 +12,6 @@ Der **KI-Investment-Report** (Tab #18, Icon: Zauberstab) ist das Herzstück der 
 
 ### Konkrete Handlungsempfehlungen
 
-> *"Der Aufsichtsratsvorsitzende kennt die Zahlen. Er will konkrete Handlungsanweisungen."*
-
 Der Report liefert in **beiden Modi** namentlich benannte Buy/Sell/Reduce-Empfehlungen — keine allgemeine Analyse, sondern direkte Antworten:
 
 - **Welches Asset jetzt kaufen?** — Name, Ticker, Begruendung, Zielgewichtung
@@ -150,8 +148,6 @@ The **AI Investment Report** (Tab #18, Icon: wand) is the centerpiece of Premium
 ---
 
 ### Concrete Action Recommendations
-
-> *"The board chairman knows the numbers. He wants concrete action items."*
 
 The report delivers named buy/sell/reduce recommendations in **both modes** — no generic analysis, but direct answers:
 
