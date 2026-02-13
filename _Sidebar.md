@@ -16,6 +16,9 @@
 ### Risiko / Risk Management
 - [Risiko-Analyse / Risk Analysis](Risiko-Analyse)
 
+### KI / AI
+- [KI-Investment-Report / AI Report](KI-Investment-Report)
+
 ### Bewertung / Ratings
 - [Asset Score & Ratings](Asset-Score-Ratings)
 

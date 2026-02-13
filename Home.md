@@ -83,6 +83,9 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 ### Risiko-Management (Premium)
 - **[Risiko-Analyse](Risiko-Analyse)** -- Monte-Carlo-Simulation (1.000 Szenarien), Risk Budget mit 3 Methoden, Backtest, Sektor-Rotation mit Marktphasen-Erkennung
 
+### KI-Analyse (Premium)
+- **[KI-Investment-Report](KI-Investment-Report)** -- Taeglicher KI-gestuetzter Report: aggregiert alle 17 Analyse-Module, Risikokennzahlen, Nachrichten und Marktdaten. Zwei Modi: reine KI-Analyse (Opus 4.6) oder Hybrid (algorithmischer Score + KI)
+
 ### Bewertung (Premium)
 - **[Asset Score & Ratings](Asset-Score-Ratings)** -- AI-basiertes 5-Kategorien-Scoring (0-100 Punkte), Analysten-Ratings, 6 verschiedene Preis-Alarm-Typen
 
@@ -107,6 +110,9 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 
 ### Risk Management (Premium)
 - **[Risk Analysis](Risiko-Analyse)** -- Monte Carlo simulation (1,000 scenarios), risk budget with 3 methods, backtesting, sector rotation with market phase detection
+
+### AI Analysis (Premium)
+- **[AI Investment Report](KI-Investment-Report)** -- Daily AI-powered report: aggregates all 17 analysis modules, risk metrics, news, and market data. Two modes: pure AI analysis (Opus 4.6) or Hybrid (algorithmic score + AI)
 
 ### Valuation (Premium)
 - **[Asset Score & Ratings](Asset-Score-Ratings)** -- AI-based 5-category scoring (0-100 points), analyst ratings, 6 different price alert types
@@ -142,6 +148,7 @@ AktienTracker offers different subscription tiers. Here you can see which featur
 | Risiko-Analyse (Monte Carlo, Risk Budget, Backtest) | -- | -- | Ja/Yes |
 | Sektor-Rotation | -- | -- | Ja/Yes |
 | KI-Analyse & KI-Assistent | -- | -- | Ja/Yes |
+| KI-Investment-Report (Magic Badge) | -- | -- | Ja/Yes |
 | Preis-Alarme | -- | -- | Ja/Yes |
 
 ### Was bedeutet das konkret? / What does this mean in practice?
