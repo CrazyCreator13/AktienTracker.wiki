@@ -6,7 +6,7 @@
 
 > **Was ist Rebalancing?** Eine hellblaue Erklaerungskarte am oberen Rand der Ansicht fasst das Konzept zusammen: Rebalancing bedeutet, Ihr Portfolio wieder an Ihre Ziel-Allokation anzupassen -- uebergewichtete Positionen werden reduziert, untergewichtete aufgestockt, damit die gewuenschte Verteilung wiederhergestellt wird.
 
-**Warum ist das wichtig?** Ohne Rebalancing kann Ihr Portfolio "aus dem Ruder laufen". Wenn ein Sektor stark waechst, dominiert er irgendwann Ihr gesamtes Portfolio. Faellt dieser Sektor dann, verlieren Sie ueberproportional viel Geld. Rebalancing schuetzt Sie vor diesem Klumpenrisiko.
+**Warum ist das wichtig?** Ohne Rebalancing kann Ihr Portfolio "aus dem Ruder laufen". Wenn ein Sektor stark waechst, dominiert er irgendwann Ihr gesamtes Portfolio. Faellt dieser Sektor dann, verlieren Sie ueberproportional viel Geld. Rebalancing schuetzt Sie vor diesem Klumpenrisiko. Die [[Korrelation|Korrelationsanalyse]] hilft dabei, Klumpenrisiken fruehzeitig zu erkennen.
 
 ### Die 3 Allokations-Modi
 
@@ -63,7 +63,11 @@ Die App waehlt: Bei **untergewichteten** Gruppen das guenstigste Asset zum Kaufe
 
 **Mindest-Handelsgroesse:** Sie koennen eine Mindest-Handelsgroesse einstellen (25, 50, 100, 250 oder 500 EUR), damit keine Kleinstorders generiert werden.
 
-Vorgeschlagene Trades koennen direkt als Transaktion ausgefuehrt werden.
+Vorgeschlagene Trades koennen direkt als [[Transaktionen|Transaktion]] ausgefuehrt werden.
+
+#### Sektor-Rotation-Export
+
+Die optimalen Sektorgewichte aus der [[Risiko-Analyse]] (Sektor-Rotation) koennen direkt als Rebalancing-Ziele uebernommen werden. Ueber den "Exportieren"-Button in der Sektor-Rotation werden die phasenoptimalen Gewichte als Soll-Allokation im Sektor-Modus gesetzt.
 
 ---
 
@@ -113,7 +117,7 @@ Fuer jede Position sehen Sie:
 | **Beitrag** | Wie viel Prozent des Gesamtgewinns hat diese Position beigesteuert? | 27,8% (diese Position hat 27,8% Ihres Gesamtgewinns erzeugt) |
 | **Gewichtung** | Wie gross ist diese Position im Portfolio? | 15% des Portfolios |
 
-**Verfuegbare Benchmarks:** S&P 500, NASDAQ 100, DAX, FTSE 100, Nikkei 225 und weitere internationale Indizes. Der Benchmark-Return wird berechnet als: ((letzter Preis / erster Preis im Zeitraum) - 1) x 100.
+**Verfuegbare Benchmarks:** S&P 500, NASDAQ 100, DAX, FTSE 100, Nikkei 225 und weitere internationale Indizes. Der Benchmark-Return wird berechnet als: ((letzter Preis / erster Preis im Zeitraum) - 1) x 100. Fuer tiefere Risikoanalysen siehe [[Risiko-Analyse|Monte Carlo und Backtest]].
 
 ---
 
@@ -123,7 +127,7 @@ Fuer jede Position sehen Sie:
 
 > **What is Rebalancing?** A light blue explanation card at the top of the view summarizes the concept: Rebalancing means adjusting your portfolio back to your target allocation -- overweight positions are reduced, underweight ones are increased, restoring your desired distribution.
 
-**Why is this important?** Without rebalancing, your portfolio can "get out of hand". When one sector grows strongly, it eventually dominates your entire portfolio. If that sector then falls, you lose a disproportionate amount. Rebalancing protects you from this cluster risk.
+**Why is this important?** Without rebalancing, your portfolio can "get out of hand". When one sector grows strongly, it eventually dominates your entire portfolio. If that sector then falls, you lose a disproportionate amount. Rebalancing protects you from this cluster risk. The [[Korrelation|correlation analysis]] helps identify cluster risks early.
 
 ### The 3 Allocation Modes
 
@@ -178,7 +182,11 @@ The app selects: For **underweight** groups, the cheapest asset to buy. For **ov
 
 **Minimum trade size:** You can set a minimum trade size (25, 50, 100, 250, or 500 EUR) so no tiny orders are generated.
 
-Suggested trades can be directly executed as transactions.
+Suggested trades can be directly executed as [[Transaktionen|transactions]].
+
+#### Sector Rotation Export
+
+The optimal sector weights from [[Risiko-Analyse|Risk Analysis]] (Sector Rotation) can be directly imported as rebalancing targets. The "Export" button in Sector Rotation sets the phase-optimal weights as target allocation in sector mode.
 
 ---
 
@@ -210,7 +218,7 @@ The detailed analysis shows which parts of your portfolio contributed most to yo
 
 For each position you see: Name, P&L in EUR and %, comparison vs. benchmark (e.g. S&P 500), contribution to total P&L, and portfolio weight.
 
-**Available Benchmarks:** S&P 500, NASDAQ 100, DAX, FTSE 100, Nikkei 225, and more international indices. Benchmark return is calculated as: ((last price / first price in period) - 1) x 100.
+**Available Benchmarks:** S&P 500, NASDAQ 100, DAX, FTSE 100, Nikkei 225, and more international indices. Benchmark return is calculated as: ((last price / first price in period) - 1) x 100. For deeper risk analysis, see [[Risiko-Analyse|Monte Carlo and Backtest]].
 
 ---
 

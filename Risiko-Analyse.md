@@ -24,7 +24,7 @@ Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie best
 
 **Was ist eine Monte-Carlo-Simulation?** Stellen Sie sich vor, Sie wuerden 1.000 Paralleluniversen simulieren, in denen Ihr Portfolio unterschiedliche Wege nimmt. In manchen Universen laeuft alles gut, in anderen gibt es Crashs, und in den meisten passiert etwas dazwischen. Die Monte-Carlo-Simulation zeigt Ihnen, wie wahrscheinlich verschiedene Ergebnisse sind.
 
-**Wie funktioniert das technisch?** Die App nimmt die historische Volatilitaet Ihrer groessten Assets (Top 15 nach Wert) und generiert 1.000 zufaellige Rendite-Pfade mit der Box-Muller-Methode (siehe Berechnungsformeln). Jeder Pfad simuliert einen moeglichen Kursverlauf. 20 dieser Pfade werden als Linien im Chart angezeigt, damit Sie die Bandbreite visuell sehen koennen.
+**Wie funktioniert das technisch?** Die App nimmt die historische [[Berechnungsformeln|Volatilitaet]] Ihrer groessten Assets (Top 15 nach Wert) und generiert 1.000 zufaellige Rendite-Pfade mit der [[Berechnungsformeln|Box-Muller-Methode]]. Jeder Pfad simuliert einen moeglichen Kursverlauf. 20 dieser Pfade werden als Linien im Chart angezeigt, damit Sie die Bandbreite visuell sehen koennen.
 
 **Kernkennzahlen:**
 
@@ -34,7 +34,7 @@ Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie best
 | **Median-Rendite** | Die mittlere Endrendite ueber alle 1.000 Szenarien. | +4,2% bedeutet: In einem typischen Szenario waechst Ihr Portfolio um 4,2% |
 | **95. Perzentil** | Der Verlust, der in 95% der Szenarien NICHT ueberschritten wird. Nur in 5% der Faelle geht es schlechter. | -18% bedeutet: In 95 von 100 Szenarien verlieren Sie nicht mehr als 18% |
 | **99. Perzentil** | Das extreme Tail-Risiko. Nur in 1% der Faelle schlimmer. | -28% bedeutet: Fast nie schlimmer, aber im absoluten Worst Case -28% |
-| **Value at Risk (VaR)** | Entspricht dem 95. Perzentil. DER Standard fuer Risikomessung bei Banken weltweit. | VaR 95% = -18% |
+| **[[Berechnungsformeln|Value at Risk (VaR)]]** | Entspricht dem 95. Perzentil. DER Standard fuer Risikomessung bei Banken weltweit. | VaR 95% = -18% |
 
 **Zeithorizonte:** Sie koennen 4 verschiedene Zeitraeume simulieren: 1 Monat, 3 Monate, 6 Monate oder 1 Jahr. Laengere Zeithorizonte zeigen naturgemaeß groessere Schwankungsbreiten.
 
@@ -63,13 +63,15 @@ Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie best
 
 | Methode | Einfach erklaert | Fuer wen? |
 |---------|-----------------|-----------|
-| **Risk Parity** | Jedes Asset soll gleich viel zum Risiko beitragen. Volatile Assets bekommen weniger Gewicht, stabile mehr. | Anleger, die maximale Risiko-Diversifikation wollen |
+| **[[Berechnungsformeln|Risk Parity]]** | Jedes Asset soll gleich viel zum Risiko beitragen. Volatile Assets bekommen weniger Gewicht, stabile mehr. | Anleger, die maximale Risiko-Diversifikation wollen |
 | **Inverse Volatilitaet** | Gewichtung umgekehrt proportional zur Schwankung. Je ruhiger ein Asset, desto groesser seine Gewichtung. | Anleger, die ein moeglichst ruhiges Portfolio wollen |
 | **Max Diversifikation** | Maximiert das Verhaeltnis zwischen Einzelvolatilitaeten und Portfoliovolatilitaet -- nutzt den Diversifikationseffekt optimal aus. | Anleger, die die bestmoegliche Streuung suchen |
 
 **Portfolio-Metriken:**
 - **Portfolio-Volatilitaet:** Wie stark Ihr Gesamtportfolio schwankt (annualisiert). Unter 15% ist ruhig, ueber 30% ist sehr volatil.
-- **Konzentration (HHI):** Herfindahl-Hirschman-Index -- misst, wie konzentriert Ihr Portfolio ist. 1/N = perfekt diversifiziert (N = Anzahl Assets), > 0,4 = hohes Klumpenrisiko. Details: Siehe Berechnungsformeln.
+- **Sharpe Ratio** — Misst die risikobereinigte Rendite: Wie viel Rendite erhalten Sie pro Einheit eingegangenes Risiko? Ein hoeherer Wert ist besser. Ueber 1,0 gilt als gut, ueber 2,0 als sehr gut.
+- **Sortino Ratio** — Wie die Sharpe Ratio, aber beruecksichtigt nur die Downside-Volatilitaet (negative Renditen). Ein hoeherer Wert bedeutet bessere risikobereinigte Rendite bei Betrachtung nur der Verlustrisiken.
+- **Konzentration ([[Berechnungsformeln|HHI]]):** Herfindahl-Hirschman-Index -- misst, wie konzentriert Ihr Portfolio ist. 1/N = perfekt diversifiziert (N = Anzahl Assets), > 0,4 = hohes Klumpenrisiko. Details: Siehe [[Berechnungsformeln]].
 - **Asset-Tabelle:** Zeigt fuer jedes Asset in einer uebersichtlichen Tabelle: Volatilitaet, aktuelle Gewichtung, tatsaechlicher Risikobeitrag in %, optimale Gewichtung laut Methode, und Delta (Differenz mit Farbcodierung: gruen = wenig anpassen, rot = stark anpassen)
 
 **Praxisbeispiel:** Marias Portfolio (50.000 EUR): Apple 40%, Microsoft 30%, Bitcoin 10%, Gold-ETF 20%. Die Risk-Parity-Analyse zeigt: Bitcoin (10% Gewicht) traegt 45% des Gesamtrisikos bei! Die optimale Gewichtung waere nur 4% Bitcoin. Das Delta ist -6% (rot markiert).
@@ -78,7 +80,7 @@ Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie best
 
 ### Backtest -- Haette eine Strategie besser funktioniert?
 
-**Was ist ein Backtest?** Der Backtest nimmt Ihre tatsaechlichen Transaktionen und stellt die Frage: "Was waere passiert, wenn Sie statt 'nach Bauchgefuehl' eine systematische Positionsgroessen-Strategie verwendet haetten?" Er spielt Ihre echten Trades nochmal durch, aber mit volatilitaetsbasierter Positionsgroesse, und vergleicht das Ergebnis.
+**Was ist ein Backtest?** Der Backtest nimmt Ihre tatsaechlichen [[Transaktionen]] und stellt die Frage: "Was waere passiert, wenn Sie statt 'nach Bauchgefuehl' eine systematische [[Position-Sizing|Positionsgroessen-Strategie]] verwendet haetten?" Er spielt Ihre echten Trades nochmal durch, aber mit volatilitaetsbasierter Positionsgroesse, und vergleicht das Ergebnis.
 
 **Zusammenfassung:**
 
@@ -149,7 +151,7 @@ Der VIX (Volatility Index) misst die erwartete Marktschwankung der naechsten 30 
 - **VIX 20-30:** Erhoehte Unsicherheit -- Vorsicht geboten, defensive Beimischung erwaegen
 - **VIX > 30:** Panik -- extreme Angst am Markt, stark defensive Positionierung empfohlen
 
-**Allokationsvergleich:** Eine Tabelle zeigt Ihre aktuelle Sektor-Verteilung direkt neben der optimalen Verteilung fuer die aktuelle Marktphase. Abweichungen sind farbcodiert: gruen = gut positioniert, rot = stark abweichend.
+**Allokationsvergleich:** Eine Tabelle zeigt Ihre aktuelle Sektor-Verteilung direkt neben der optimalen Verteilung fuer die aktuelle Marktphase. Abweichungen sind farbcodiert: gruen = gut positioniert, rot = stark abweichend. Nutzen Sie [[Rebalancing-Attribution|Rebalancing]], um Ihr Portfolio an die optimale Allokation anzupassen.
 
 ---
 
@@ -177,7 +179,7 @@ The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It 
 
 **What is a Monte Carlo Simulation?** Imagine you could simulate 1,000 parallel universes in which your portfolio takes different paths. In some universes everything goes well, in others there are crashes, and in most something in between happens. The Monte Carlo Simulation shows you how probable different outcomes are.
 
-**How does it work technically?** The app takes the historical volatility of your largest assets (top 15 by value) and generates 1,000 random return paths using the Box-Muller method (see Calculation Formulas page). Each path simulates one possible price trajectory. 20 of these paths are displayed as lines in the chart so you can visually see the range of outcomes.
+**How does it work technically?** The app takes the historical [[Berechnungsformeln|volatility]] of your largest assets (top 15 by value) and generates 1,000 random return paths using the [[Berechnungsformeln|Box-Muller method]]. Each path simulates one possible price trajectory. 20 of these paths are displayed as lines in the chart so you can visually see the range of outcomes.
 
 **Key Metrics:**
 
@@ -187,7 +189,7 @@ The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It 
 | **Median Return** | The middle end-return across all 1,000 scenarios. | +4.2% means: in a typical scenario, your portfolio grows by 4.2% |
 | **95th Percentile** | The loss that is NOT exceeded in 95% of scenarios. Only in 5% of cases is it worse. | -18% means: in 95 out of 100 scenarios, you lose no more than 18% |
 | **99th Percentile** | The extreme tail risk. Only worse in 1% of cases. | -28% means: almost never worse, but in the absolute worst case -28% |
-| **Value at Risk (VaR)** | Equals the 95th percentile. THE standard for risk measurement at banks worldwide. | VaR 95% = -18% |
+| **[[Berechnungsformeln|Value at Risk (VaR)]]** | Equals the 95th percentile. THE standard for risk measurement at banks worldwide. | VaR 95% = -18% |
 
 **Time Horizons:** You can simulate 4 different time periods: 1 month, 3 months, 6 months, or 1 year. Longer time horizons naturally show wider fluctuation ranges.
 
@@ -212,13 +214,15 @@ The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It 
 
 | Method | Simply explained | For whom? |
 |--------|-----------------|-----------|
-| **Risk Parity** | Each asset should contribute equally to total risk. Volatile assets get less weight, stable ones more. | Investors seeking maximum risk diversification |
+| **[[Berechnungsformeln|Risk Parity]]** | Each asset should contribute equally to total risk. Volatile assets get less weight, stable ones more. | Investors seeking maximum risk diversification |
 | **Inverse Volatility** | Weighting inversely proportional to fluctuation. The calmer an asset, the larger its weight. | Investors wanting the calmest possible portfolio |
 | **Max Diversification** | Maximizes the ratio between individual volatilities and portfolio volatility -- optimally exploits the diversification effect. | Investors looking for the best possible spread |
 
 **Portfolio Metrics:**
 - **Portfolio Volatility:** How much your overall portfolio fluctuates (annualized). Under 15% is calm, over 30% is very volatile.
-- **Concentration (HHI):** Herfindahl-Hirschman Index -- measures how concentrated your portfolio is. 1/N = perfectly diversified (N = number of assets), > 0.4 = high cluster risk.
+- **Sharpe Ratio** — Measures risk-adjusted return: how much return do you get per unit of risk taken? A higher value is better. Above 1.0 is considered good, above 2.0 very good.
+- **Sortino Ratio** — Like the Sharpe Ratio but only considers downside volatility (negative returns). A higher value means better risk-adjusted return when considering only loss risks.
+- **Concentration ([[Berechnungsformeln|HHI]]):** Herfindahl-Hirschman Index -- measures how concentrated your portfolio is. 1/N = perfectly diversified (N = number of assets), > 0.4 = high cluster risk.
 - **Asset Table:** Shows for each asset: volatility, current weight, actual risk contribution in %, optimal weight per method, and delta (difference with color coding: green = little adjustment needed, red = significant adjustment needed)
 
 **Practical Example:** Maria's portfolio (50,000 EUR): Apple 40%, Microsoft 30%, Bitcoin 10%, Gold ETF 20%. The Risk Parity analysis shows: Bitcoin (10% weight) contributes 45% of total risk! The optimal weight would be only 4% Bitcoin. The delta is -6% (marked in red).
@@ -227,7 +231,7 @@ The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It 
 
 ### Backtest -- Would a Strategy Have Worked Better?
 
-**What is a Backtest?** The backtest takes your actual transactions and asks: "What would have happened if, instead of trading 'by gut feeling,' you had used a systematic position sizing strategy?" It replays your real trades, but with volatility-based position sizing, and compares the results.
+**What is a Backtest?** The backtest takes your actual [[Transaktionen|transactions]] and asks: "What would have happened if, instead of trading 'by gut feeling,' you had used a systematic [[Position-Sizing|position sizing]] strategy?" It replays your real trades, but with volatility-based position sizing, and compares the results.
 
 **Summary:**
 
@@ -298,7 +302,7 @@ The VIX (Volatility Index) measures expected market fluctuation for the next 30 
 - **VIX 20-30:** Elevated uncertainty -- caution advised, consider defensive additions
 - **VIX > 30:** Panic -- extreme fear in the market, strongly defensive positioning recommended
 
-**Allocation Comparison:** A table shows your current sector distribution directly alongside the optimal distribution for the current market phase. Deviations are color-coded: green = well positioned, red = significantly deviating.
+**Allocation Comparison:** A table shows your current sector distribution directly alongside the optimal distribution for the current market phase. Deviations are color-coded: green = well positioned, red = significantly deviating. Use [[Rebalancing-Attribution|Rebalancing]] to adjust your portfolio to the optimal allocation.
 
 ---
 

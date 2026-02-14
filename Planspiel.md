@@ -2,7 +2,7 @@
 
 ## Deutsch
 
-Das **Planspiel** ist eine KI-gesteuerte Investment-Simulation, in der zwei virtuelle Portfolios gegen Ihr echtes Depot antreten. Beide starten als exakter Klon Ihres realen Portfolios — danach uebernimmt die KI und schlaegt eigenstaendig Trades vor.
+Das **Planspiel** ist eine KI-gesteuerte Investment-Simulation, in der zwei virtuelle Portfolios gegen Ihr echtes [[Portfolio|Depot]] antreten. Beide starten als exakter Klon Ihres realen Portfolios — danach uebernimmt die KI und schlaegt eigenstaendig Trades vor.
 
 **Ziel:** Herausfinden, ob eine KI-Strategie Ihr manuelles Trading schlagen kann — ohne echtes Geld zu riskieren.
 
@@ -18,7 +18,7 @@ Das **Planspiel** ist eine KI-gesteuerte Investment-Simulation, in der zwei virt
 
 #### Gewinn-Modus (Konservativ)
 - **Ziel:** Stabile 2-4% monatliche Rendite
-- Fokus auf Dividenden-Aktien, Blue Chips, defensive Sektoren
+- Fokus auf [[Dividenden|Dividenden-Aktien]], Blue Chips, defensive Sektoren
 - Schrittweise Umstrukturierung (max 3-5 Trades pro Zug)
 - Ueberschuesse werden aggressiv reinvestiert
 
@@ -26,7 +26,7 @@ Das **Planspiel** ist eine KI-gesteuerte Investment-Simulation, in der zwei virt
 
 ### Funktionsweise
 
-1. **Planspiel starten** — Klont Ihr echtes Portfolio (alle Positionen und Werte)
+1. **Planspiel starten** — Klont Ihr echtes [[Portfolio]] (alle Positionen und Werte)
 2. **Zug anfordern** — Die KI (Opus 4.6) analysiert Ihr virtuelles Portfolio und den Marktkontext
 3. **Vorschlag pruefen** — Sie sehen konkrete Kauf-/Verkaufsvorschlaege mit Begruendung
 4. **Bestaetigen oder Ablehnen** — Der Vorschlag wird nur bei Bestaetigung ausgefuehrt
@@ -41,6 +41,44 @@ Jedes virtuelle Portfolio hat ein eigenes Cash-Konto:
 - **Kaeufe** benoetigen ausreichend Cash
 - Beim Start ist Cash = 0 (alle Mittel sind in Positionen gebunden)
 - Um Kaeufe zu taetigen, muss erst verkauft werden
+
+---
+
+### Teilaktien (Fractional Shares)
+
+Die KI kann auch Bruchteile von Aktien handeln. Wenn z.B. eine Aktie 500 EUR kostet, aber nur 250 EUR Cash verfuegbar sind, kann die KI 0.5 Anteile kaufen. Dies ermoeglicht praeziseres Portfolio-Management auch mit kleinen Cash-Bestaenden.
+
+---
+
+### Transaktionsgebuehren
+
+Jeder Trade (Kauf oder Verkauf) wird mit einer pauschalen Gebuehr von **1 EUR** belastet. Die Gebuehr wird automatisch vom Cash-Konto abgezogen. Bei Kaeufen erhoehen die Gebuehren den effektiven Kaufpreis.
+
+---
+
+### Cash-Editor
+
+Ueber den Bearbeiten-Button (Stift-Icon) im Cash-Bereich kann das virtuelle Cash-Guthaben manuell angepasst werden. Dies ist nuetzlich um:
+- Virtuelle Einzahlungen zu simulieren
+- Startbudget festzulegen
+- Szenarien mit unterschiedlichem Kapital zu testen
+
+---
+
+### KI-Modell-Auswahl
+
+Beim Anfordern eines Zuges kann zwischen drei KI-Modellen gewaehlt werden:
+- **Haiku** — Schnell, guenstig, fuer einfache Entscheidungen
+- **Sonnet** — Ausgewogen, gutes Preis-Leistungs-Verhaeltnis
+- **Opus** — Premium, tiefste Analyse, beste Ergebnisse
+
+Das Modell wird nur fuer den aktuellen Zug verwendet — jeder Zug kann ein anderes Modell nutzen.
+
+---
+
+### Budget-Validierung
+
+Die KI beruecksichtigt das verfuegbare Cash bei der Erstellung von Trade-Vorschlaegen. Kaeufe, die das verfuegbare Cash uebersteigen wuerden, werden automatisch auf die maximal moegliche Menge reduziert oder uebersprungen.
 
 ---
 
@@ -85,7 +123,7 @@ Das Planspiel hat einen eigenen Sidebar-Eintrag (Icon: Gamecontroller) unterhalb
 
 ## English
 
-The **Planspiel** (Game Plan) is an AI-powered investment simulation where two virtual portfolios compete against your real portfolio. Both start as exact clones of your actual holdings — then the AI takes over and proposes trades autonomously.
+The **Planspiel** (Game Plan) is an AI-powered investment simulation where two virtual portfolios compete against your real [[Portfolio|portfolio]]. Both start as exact clones of your actual holdings — then the AI takes over and proposes trades autonomously.
 
 **Goal:** Find out if an AI strategy can beat your manual trading — without risking real money.
 
@@ -101,7 +139,7 @@ The **Planspiel** (Game Plan) is an AI-powered investment simulation where two v
 
 #### Profit Mode (Conservative)
 - **Goal:** Stable 2-4% monthly returns
-- Focus on dividend stocks, blue chips, defensive sectors
+- Focus on [[Dividenden|dividend stocks]], blue chips, defensive sectors
 - Gradual restructuring (max 3-5 trades per move)
 - Excess gains are aggressively reinvested
 
@@ -109,7 +147,7 @@ The **Planspiel** (Game Plan) is an AI-powered investment simulation where two v
 
 ### How It Works
 
-1. **Start Simulation** — Clones your real portfolio (all positions and values)
+1. **Start Simulation** — Clones your real [[Portfolio|portfolio]] (all positions and values)
 2. **Request Move** — AI (Opus 4.6) analyzes your virtual portfolio and market context
 3. **Review Proposal** — View concrete buy/sell proposals with reasoning
 4. **Confirm or Reject** — Proposal is only executed upon confirmation
@@ -124,6 +162,44 @@ Each virtual portfolio has its own cash account:
 - **Buys** require sufficient cash
 - Cash starts at 0 (all funds are in positions)
 - To buy, you must sell first
+
+---
+
+### Fractional Shares
+
+The AI can trade fractional shares. For example, if a stock costs 500 EUR but only 250 EUR cash is available, the AI can buy 0.5 shares. This enables precise portfolio management even with small cash balances.
+
+---
+
+### Transaction Fees
+
+Every trade (buy or sell) incurs a flat fee of **1 EUR**. The fee is automatically deducted from the cash account. For purchases, fees increase the effective buy price.
+
+---
+
+### Cash Editor
+
+The edit button (pencil icon) in the cash section allows manual adjustment of the virtual cash balance. This is useful for:
+- Simulating virtual deposits
+- Setting a starting budget
+- Testing scenarios with different capital amounts
+
+---
+
+### AI Model Selection
+
+When requesting a move, you can choose between three AI models:
+- **Haiku** — Fast, cost-effective, for simple decisions
+- **Sonnet** — Balanced, good price-performance ratio
+- **Opus** — Premium, deepest analysis, best results
+
+The model is only used for the current move — each move can use a different model.
+
+---
+
+### Budget Validation
+
+The AI considers available cash when creating trade proposals. Buys that would exceed available cash are automatically reduced to the maximum possible quantity or skipped.
 
 ---
 

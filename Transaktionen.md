@@ -4,7 +4,7 @@
 
 ### Was sind Transaktionen?
 
-Transaktionen sind das Fundament Ihres Portfolios in AktienTracker. Jedes Mal, wenn Sie in der echten Welt eine Aktie kaufen, verkaufen, eine Dividende erhalten oder Bonusaktien zugeteilt bekommen, tragen Sie dies als Transaktion in die App ein. AktienTracker berechnet dann automatisch alle Kennzahlen wie Gewinn/Verlust, Durchschnittspreis, Portfoliowert und mehr.
+Transaktionen sind das Fundament Ihres [[Portfolio|Portfolios]] in AktienTracker. Jedes Mal, wenn Sie in der echten Welt eine Aktie kaufen, verkaufen, eine [[Dividenden|Dividende]] erhalten oder Bonusaktien zugeteilt bekommen, tragen Sie dies als Transaktion in die App ein. AktienTracker berechnet dann automatisch alle Kennzahlen wie Gewinn/Verlust, [[Berechnungsformeln|Durchschnittspreis]], Portfoliowert und mehr.
 
 Stellen Sie sich Transaktionen wie ein Haushaltsbuch vor: Sie notieren jeden Ein- und Ausgang, und die App macht den Rest.
 
@@ -111,7 +111,7 @@ Ergebnis: In Ihrem Portfolio erscheint jetzt Apple mit 10 Aktien, einem BuyIn vo
 
 ### What Are Transactions?
 
-Transactions are the foundation of your portfolio in AktienTracker. Every time you buy or sell a stock in the real world, receive a dividend, or get bonus shares, you enter this as a transaction in the app. AktienTracker then automatically calculates all metrics like profit/loss, average price, portfolio value, and more.
+Transactions are the foundation of your [[Portfolio]] in AktienTracker. Every time you buy or sell a stock in the real world, receive a [[Dividenden|dividend]], or get bonus shares, you enter this as a transaction in the app. AktienTracker then automatically calculates all metrics like profit/loss, [[Berechnungsformeln|average price]], portfolio value, and more.
 
 Think of transactions like a financial diary: you note every in and out, and the app does the rest.
 

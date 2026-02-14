@@ -2,7 +2,7 @@
 
 ## Deutsch
 
-Das Dashboard ist die Startseite von AktienTracker und gibt Ihnen auf einen Blick alle wichtigen Informationen ueber Ihr Portfolio. Stellen Sie sich das Dashboard wie das Armaturenbrett Ihres Autos vor: Alles Wichtige ist sofort sichtbar, ohne dass Sie in Untermenues navigieren muessen.
+Das Dashboard ist die Startseite von AktienTracker und gibt Ihnen auf einen Blick alle wichtigen Informationen ueber Ihr [[Portfolio]]. Stellen Sie sich das Dashboard wie das Armaturenbrett Ihres Autos vor: Alles Wichtige ist sofort sichtbar, ohne dass Sie in Untermenues navigieren muessen.
 
 Wenn Sie die App oeffnen, landen Sie automatisch hier. Das Dashboard besteht aus mehreren Bereichen, die wir im Folgenden ausfuehrlich erklaeren.
 
@@ -19,7 +19,7 @@ Die Hero Card ist der prominenteste Bereich ganz oben auf dem Dashboard. Sie zei
 | **Investiert** | Wie viel Geld haben Sie insgesamt investiert? Das ist Ihr "Einsatz". | Fuer jedes Asset: Durchschnittlicher Kaufpreis x Anzahl Anteile. Alles zusammenzaehlen. | Sie haben Apple fuer durchschnittlich 170 EUR gekauft und den ETF fuer 75 EUR: 10 x 170 + 20 x 75 = 1.700 + 1.500 = **3.200 EUR** |
 | **G/V (Gewinn/Verlust)** | Haben Sie insgesamt Geld verdient oder verloren? G/V ist die Differenz zwischen dem aktuellen Wert und Ihrer Investition. | Portfoliowert minus Investiert. Prozentual: (G/V / Investiert) x 100. | 3.450 - 3.200 = **+250 EUR (+7,81%)** -- Sie haben 250 EUR Gewinn gemacht! |
 | **Aktien / ETFs / Krypto** | Wie viele verschiedene Wertpapiere jedes Typs besitzen Sie? | Zaehlt alle Assets mit Anteilen > 0 pro Typ. | **3 Aktien, 2 ETFs, 1 Krypto** |
-| **Watchlist** | Wie viele Wertpapiere beobachten Sie, ohne sie zu besitzen? | Zaehlt alle Assets auf der Watchlist. | **5 auf der Watchlist** |
+| **[[Watchlist]]** | Wie viele Wertpapiere beobachten Sie, ohne sie zu besitzen? | Zaehlt alle Assets auf der Watchlist. | **5 auf der Watchlist** |
 
 **Warum ist das nuetzlich?** Die Hero Card gibt Ihnen in Sekunden eine Antwort auf die wichtigsten Fragen: "Wie viel ist mein Portfolio wert?", "Habe ich heute Geld verloren oder gewonnen?" und "Bin ich insgesamt im Plus oder Minus?".
 
@@ -105,7 +105,7 @@ Die Zahl in der Mitte des Donuts zeigt die **Anzahl verschiedener Sektoren** in 
 
 **Beispiel:** Wenn 40% Ihres Portfoliowerts in Technologie-Aktien steckt, 25% in Finanzen und 35% verteilt auf andere Sektoren, sehen Sie das sofort im Donut.
 
-**Warum ist das wichtig?** Wenn fast Ihr gesamtes Geld in einem Sektor steckt (z.B. 80% Technologie), haben Sie ein "Klumpenrisiko". Faellt der Technologie-Sektor, faellt Ihr gesamtes Portfolio. Diversifikation ueber mehrere Sektoren reduziert dieses Risiko.
+**Warum ist das wichtig?** Wenn fast Ihr gesamtes Geld in einem Sektor steckt (z.B. 80% Technologie), haben Sie ein "Klumpenrisiko". Faellt der Technologie-Sektor, faellt Ihr gesamtes Portfolio. Diversifikation ueber mehrere Sektoren reduziert dieses Risiko. Mehr zur Diversifikation erfahren Sie unter [[Korrelation]].
 
 ### Asset-Typen-Donut -- Aktien vs. ETFs vs. Krypto
 
@@ -142,7 +142,7 @@ Dieser Bereich zeigt Ihnen, welche Unternehmen **diese Woche** ihre Quartalszahl
 
 ## English
 
-The Dashboard is the home screen of AktienTracker and gives you all important information about your portfolio at a glance. Think of the Dashboard like the instrument panel of your car: everything important is immediately visible without having to navigate through submenus.
+The Dashboard is the home screen of AktienTracker and gives you all important information about your [[Portfolio]] at a glance. Think of the Dashboard like the instrument panel of your car: everything important is immediately visible without having to navigate through submenus.
 
 When you open the app, you automatically land here. The Dashboard consists of several sections, which we explain in detail below.
 
@@ -159,7 +159,7 @@ The Hero Card is the most prominent area at the top of the Dashboard. It display
 | **Invested** | How much money have you invested in total? This is your "stake". | For each asset: average purchase price x number of shares. Add everything up. | You bought Apple for an average of 170 EUR and the ETF for 75 EUR: 10 x 170 + 20 x 75 = 1,700 + 1,500 = **3,200 EUR** |
 | **P&L (Profit/Loss)** | Have you made or lost money overall? P&L is the difference between current value and your investment. | Portfolio Value minus Invested. Percentage: (P&L / Invested) x 100. | 3,450 - 3,200 = **+250 EUR (+7.81%)** -- you made 250 EUR profit! |
 | **Stocks / ETFs / Crypto** | How many different securities of each type do you own? | Counts all assets with shares > 0 per type. | **3 Stocks, 2 ETFs, 1 Crypto** |
-| **Watchlist** | How many securities are you watching without owning? | Counts all assets on the watchlist. | **5 on the watchlist** |
+| **[[Watchlist]]** | How many securities are you watching without owning? | Counts all assets on the watchlist. | **5 on the watchlist** |
 
 **Why is this useful?** The Hero Card gives you answers to the most important questions in seconds: "How much is my portfolio worth?", "Did I gain or lose money today?" and "Am I up or down overall?".
 
@@ -245,7 +245,7 @@ The number in the center of the donut shows the **number of different sectors** 
 
 **Example:** If 40% of your portfolio value is in technology stocks, 25% in financials, and 35% spread across other sectors, you see this immediately in the donut.
 
-**Why is this important?** If almost all your money is in one sector (e.g. 80% technology), you have a "cluster risk". If the technology sector falls, your entire portfolio falls. Diversification across multiple sectors reduces this risk.
+**Why is this important?** If almost all your money is in one sector (e.g. 80% technology), you have a "cluster risk". If the technology sector falls, your entire portfolio falls. Diversification across multiple sectors reduces this risk. Learn more about diversification under [[Korrelation|Correlation]].
 
 ### Asset Types Donut -- Stocks vs. ETFs vs. Crypto
 

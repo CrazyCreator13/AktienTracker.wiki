@@ -33,7 +33,7 @@ Die App berechnet drei verschiedene Positionsgroessen und empfiehlt dann das **M
 
 #### Methode 1: Kelly-Kriterium
 
-**Was ist das?** Eine mathematische Formel aus der Spieltheorie, die die optimale "Wettgroesse" berechnet, basierend auf Ihren bisherigen Erfolgen.
+**Was ist das?** Eine mathematische Formel aus der Spieltheorie (siehe [[Berechnungsformeln|Kelly-Kriterium]]), die die optimale "Wettgroesse" berechnet, basierend auf Ihren bisherigen Erfolgen.
 
 Die App analysiert Ihre **Transaktionshistorie** und berechnet:
 - **Gewinnquote (p):** Wie viel Prozent Ihrer bisherigen Trades waren profitabel? (z.B. 62% = 0,62)
@@ -49,7 +49,7 @@ Falls Sie weniger als 5 Trades haben, nutzt die App konservative Marktwerte (p=0
 
 #### Methode 2: Volatilitaetsbasiert
 
-**Was ist das?** Volatile (stark schwankende) Aktien bekommen eine kleinere Position als stabile Aktien. Logik: Bei einer Aktie, die taeglich 5% schwankt, brauchen Sie weniger Stueck als bei einer, die nur 1% schwankt -- weil das Verlustpotenzial pro Stueck hoeher ist.
+**Was ist das?** Volatile (stark schwankende) Aktien bekommen eine kleinere Position als stabile Aktien (basierend auf der [[Berechnungsformeln|Volatilitaet]]). Logik: Bei einer Aktie, die taeglich 5% schwankt, brauchen Sie weniger Stueck als bei einer, die nur 1% schwankt -- weil das Verlustpotenzial pro Stueck hoeher ist.
 
 **Formel:** Anteile = (Risikobudget x Portfoliowert) / (Volatilitaet x Preis)
 
@@ -103,13 +103,13 @@ Zwei Tortendiagramme zeigen nebeneinander:
 - **Links (Aktuell):** Wie Ihr Portfolio derzeit verteilt ist
 - **Rechts (Optimal):** Wie die optimale Verteilung basierend auf einem Composite Score aussehen wuerde
 
-Der Composite Score besteht aus: Asset-Qualitaet (40%), Sharpe Ratio (30%), Momentum (20%) und Stabilitaet (10%). Assets mit hohem Score bekommen eine groessere optimale Gewichtung.
+Der Composite Score besteht aus: [[Asset-Score-Ratings|Asset-Qualitaet]] (40%), [[Berechnungsformeln|Sharpe Ratio]] (30%), Momentum (20%) und Stabilitaet (10%). Assets mit hohem Score bekommen eine groessere optimale Gewichtung.
 
 ### Warnungen
 
 Die App warnt automatisch bei zwei kritischen Situationen:
 - **Hohe Volatilitaet (>40%):** "Kleinere Position empfohlen" -- die Aktie schwankt so stark, dass selbst eine kleine Position grosse Verluste verursachen kann. Besondere Vorsicht geboten.
-- **Hohe Portfolio-Korrelation (>0,7):** "Redundanzrisiko" -- das neue Asset bewegt sich sehr aehnlich wie Ihr bestehendes Portfolio. Sie erhoehen damit das Klumpenrisiko, anstatt zu diversifizieren.
+- **Hohe [[Korrelation|Portfolio-Korrelation]] (>0,7):** "Redundanzrisiko" -- das neue Asset bewegt sich sehr aehnlich wie Ihr bestehendes Portfolio. Sie erhoehen damit das Klumpenrisiko, anstatt zu diversifizieren.
 
 ---
 
@@ -146,7 +146,7 @@ Choose a profile based on your risk appetite:
 
 #### Method 1: Kelly Criterion
 
-**What is it?** A mathematical formula from game theory that calculates the optimal "bet size" based on your past trading success.
+**What is it?** A mathematical formula from game theory (see [[Berechnungsformeln|Kelly Criterion]]) that calculates the optimal "bet size" based on your past trading success.
 
 The app analyzes your **transaction history** and calculates:
 - **Win Rate (p):** What percentage of your past trades were profitable? (e.g., 62% = 0.62)
@@ -162,7 +162,7 @@ Falls back to market averages (p=0.55, b=1.5) if fewer than 5 trades exist.
 
 #### Method 2: Volatility-Based
 
-**What is it?** Volatile (highly fluctuating) stocks get a smaller position than stable stocks. Logic: a stock swinging 5% daily needs fewer shares than one swinging only 1% -- because the loss potential per share is higher.
+**What is it?** Volatile (highly fluctuating) stocks get a smaller position than stable stocks (based on [[Berechnungsformeln|volatility]]). Logic: a stock swinging 5% daily needs fewer shares than one swinging only 1% -- because the loss potential per share is higher.
 
 **Formula:** Shares = (Risk Budget x Portfolio Value) / (Volatility x Price)
 
@@ -212,13 +212,13 @@ This lets you assess before buying: "Can I live with a 777 EUR loss if Apple dro
 
 ### Dual Pie Charts
 
-Current vs. optimal portfolio distribution based on a composite score (Asset Quality 40%, Sharpe Ratio 30%, Momentum 20%, Stability 10%). Assets with higher scores get larger optimal allocations.
+Current vs. optimal portfolio distribution based on a composite score ([[Asset-Score-Ratings|Asset Quality]] 40%, [[Berechnungsformeln|Sharpe Ratio]] 30%, Momentum 20%, Stability 10%). Assets with higher scores get larger optimal allocations.
 
 ### Warnings
 
 Automatic warnings for two critical situations:
 - **High Volatility (>40%):** "Smaller position recommended" -- the stock fluctuates so much that even a small position can cause large losses
-- **High Portfolio Correlation (>0.7):** "Redundancy risk" -- the new asset moves very similarly to your existing portfolio, increasing cluster risk instead of diversifying
+- **High [[Korrelation|Portfolio Correlation]] (>0.7):** "Redundancy risk" -- the new asset moves very similarly to your existing portfolio, increasing cluster risk instead of diversifying
 
 ---
 

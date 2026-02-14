@@ -10,7 +10,7 @@ Dividenden sind Gewinnausschuettungen von Unternehmen an ihre Aktionaere. Wenn e
 
 **Beispiel mit Zahlen:** Sie besitzen 100 Allianz-Aktien. Allianz zahlt 11,40 EUR Dividende pro Aktie. Sie erhalten: 100 x 11,40 = **1.140 EUR** Dividende -- einfach dafuer, dass Sie die Aktien besitzen!
 
-Der Dividenden-Bereich in AktienTracker hilft Ihnen, Ihre Dividenden-Einnahmen zu ueberblicken, zukuenftige Zahlungen vorherzusagen und Reinvestitions-Strategien zu planen. Dies ist ein **Premium-Feature**.
+Der Dividenden-Bereich in AktienTracker hilft Ihnen, Ihre Dividenden-Einnahmen zu ueberblicken, zukuenftige Zahlungen vorherzusagen und Reinvestitions-Strategien zu planen. Die [[Berechnungsformeln|Dividendenrendite-Formel]] erklaert die mathematischen Grundlagen. Dies ist ein **Premium-Feature**.
 
 ### Kalender-Uebersicht
 
@@ -20,7 +20,7 @@ Die Kalender-Uebersicht zeigt Ihnen auf einen Blick, wie viel Dividende Sie in e
 |----------|-------------------|----------|
 | **Gesamt [Jahr]** | Die Summe aller Dividenden, die Sie im gewaehlten Jahr erhalten haben. | Gesamt 2025: 2.340 EUR (Sie haben 2025 insgesamt 2.340 EUR an Dividenden erhalten) |
 | **Prognostiziert** | Die Summe der vorhergesagten Dividenden fuer den Rest des Jahres. Die App erkennt das Zahlungsmuster und rechnet hoch. | Prognostiziert: 780 EUR (basierend auf bisherigen Zahlungen erwartet die App noch 780 EUR) |
-| **Durchschnittliche Rendite** | Die durchschnittliche Dividendenrendite aller Ihrer Positionen. Die Rendite zeigt, wie viel Prozent des aktuellen Aktienkurses Sie als Dividende erhalten. | 3,2% (im Schnitt erhalten Sie 3,2% des Aktienwerts als Dividende pro Jahr) |
+| **Durchschnittliche Rendite** | Die durchschnittliche [[Berechnungsformeln|Dividendenrendite]] aller Ihrer Positionen. Die Rendite zeigt, wie viel Prozent des aktuellen Aktienkurses Sie als Dividende erhalten. | 3,2% (im Schnitt erhalten Sie 3,2% des Aktienwerts als Dividende pro Jahr) |
 | **Verfuegbares Budget** | Wie viel Dividende Sie im laufenden Jahr bereits erhalten haben. Dieses Geld koennten Sie reinvestieren. | 1.560 EUR (so viel Dividende ist dieses Jahr bereits auf Ihrem Konto gelandet) |
 | **Anzahl Zahlungen** | Wie viele einzelne Dividendenzahlungen im gewaehlten Jahr stattgefunden haben. | 18 Zahlungen (z.B. 4 Quartals-Zahlungen von 4 verschiedenen Aktien + 2 Sonderdividenden) |
 | **Durchschnittlich pro Monat** | Ihr monatliches Durchschnitts-Dividendeneinkommen. | 195 EUR/Monat (2.340 / 12 Monate) |
@@ -75,7 +75,7 @@ Der Reinvest-Planer zeigt:
 ### Zeitraum und Waehrung
 
 - **Jahr-Auswahl:** Sie koennen die letzten 5 Jahre und das naechste Jahr anzeigen
-- **Waehrungskonvertierung:** Alle Dividenden werden automatisch in EUR umgerechnet, auch wenn sie in USD, GBP oder anderen Waehrungen gezahlt werden
+- **Waehrungskonvertierung:** Alle Dividenden werden automatisch in EUR umgerechnet ([[Berechnungsformeln|EUR-Konvertierung]]), auch wenn sie in USD, GBP oder anderen Waehrungen gezahlt werden
 
 ---
 
@@ -89,7 +89,7 @@ Dividends are profit distributions from companies to their shareholders. When a 
 
 **Example with numbers:** You own 100 Allianz shares. Allianz pays 11.40 EUR dividend per share. You receive: 100 x 11.40 = **1,140 EUR** dividend -- simply for owning the shares!
 
-The Dividends section in AktienTracker helps you overview your dividend income, predict future payments, and plan reinvestment strategies. This is a **Premium feature**.
+The Dividends section in AktienTracker helps you overview your dividend income, predict future payments, and plan reinvestment strategies. The [[Berechnungsformeln|dividend yield formula]] explains the mathematical foundations. This is a **Premium feature**.
 
 ### Calendar Overview
 
@@ -154,7 +154,7 @@ The reinvestment planner shows:
 ### Time Period and Currency
 
 - **Year selector:** You can display the last 5 years and the next year
-- **Currency conversion:** All dividends are automatically converted to EUR, even if they are paid in USD, GBP, or other currencies
+- **Currency conversion:** All dividends are automatically converted to EUR ([[Berechnungsformeln|EUR conversion]]), even if they are paid in USD, GBP, or other currencies
 
 ---
 

@@ -27,12 +27,37 @@ Die Asset-Score-Ansicht ist als zweispaltiges Layout aufgebaut:
 | **75-100** | Kaufen | Dunkelgruen | Das Asset zeigt starke Signale in fast allen Bereichen: gute Fundamentaldaten, faire Bewertung, positiver Trend, geringes Risiko, positive Analystenmeinungen. Ein rundum ueberzeugendes Investment. |
 | **60-74** | Kauf bei Ruecksetzer | Hellgruen | Gute Qualitaet, aber vielleicht gerade etwas teuer. Warten Sie auf einen guenstigeren Einstiegspreis (einen "Dip"). Wenn der Kurs 5-10% zurueckkommt, koennte das ein guter Zeitpunkt sein. |
 | **50-59** | Halten | Gelb | Neutral -- weder besonders gut noch schlecht. Wenn Sie die Aktie schon besitzen, behalten Sie sie. Aber kaufen Sie nicht nach und investieren Sie neues Geld lieber in besser bewertete Assets. |
-| **45-49** | Beobachten | Orange | Es gibt Schwaeche-Signale. Behalten Sie die Aktie eng im Auge und seien Sie bereit zu verkaufen, wenn es schlechter wird. Setzen Sie ggf. einen Stop-Loss. |
+| **45-49** | Beobachten | Orange | Es gibt Schwaeche-Signale. Behalten Sie die Aktie eng im Auge und seien Sie bereit zu verkaufen, wenn es schlechter wird. Setzen Sie ggf. einen [[Position-Sizing|Stop-Loss]]. |
 | **0-44** | Verkaufen | Rot | Mehrere negative Signale. Ueberpruefen Sie ernsthaft, ob Sie die Position noch halten sollten. In vielen Faellen ist es besser, Verluste zu begrenzen. |
 
 **Datenvollstaendigkeit:** Nicht fuer jedes Asset sind alle Daten verfuegbar (z.B. haben ETFs keine Forward P/E oder Analysten-Ratings). Die App zeigt an, wie vollstaendig die Datenbasis ist:
 - Ab 50% Vollstaendigkeit gilt der Score als zuverlaessig
 - Unter 30% ist der Score wenig aussagekraeftig -- zu wenige Datenpunkte fuer eine fundierte Bewertung
+
+---
+
+### Entdeckungspool (Discovery Pool)
+
+Neben Ihren eigenen Portfolio-Assets bewertet der Empfehlungs-Algorithmus automatisch einen Pool von 25 internationalen Blue-Chip-Aktien:
+
+AAPL, MSFT, GOOGL, AMZN, NVDA, META, TSLA, V, JNJ, WMT, JPM, PG, UNH, HD, MA (US) sowie SAP.DE, SIE.DE, ALV.DE, DTE.DE, MBG.DE, BAS.DE, MUV2.DE (DE), AIR.PA (FR), ASML.AS (NL), NOVO-B.CO (DK).
+
+Die **Top 5 Kaufempfehlungen** aus diesem Pool werden angezeigt — allerdings nur Assets, die noch nicht in Ihrem Portfolio sind.
+
+### Datenquellen-Kaskade (Data Source Cascade)
+
+Die Bewertungsdaten werden aus bis zu 6 Quellen zusammengetragen, wobei jede Quelle spezifische Daten liefert:
+
+| Prioritaet | Quelle | Tageslimit | Daten |
+|-------------|--------|-----------|-------|
+| 1 | Yahoo Finance | Unbegrenzt | Kurs, KGV, Analysten, Charts |
+| 2 | FMP | 250/Tag | Beta, Sektor, Branche, Marktkapitalisierung |
+| 3 | EODHD | 20/Tag | PEG, Margen, ROE, Wachstum |
+| 4 | Alpha Vantage | 25/Tag | Fundamentaldaten-Lueckenfuellung |
+| 5 | Finnhub | 60/Min | Analysten-Empfehlungen |
+| 6 | Technisch (berechnet) | N/A | MA50/200, RSI, ATR, Support/Resistance |
+
+Bei Erreichen des Tageslimits einer Quelle wird automatisch die naechste Quelle verwendet.
 
 ---
 
@@ -77,8 +102,8 @@ Analysiert den Kursverlauf und technische Signale. Waehrend die Fundamentaldaten
 
 | Kennzahl | Was wird geprueft? | Einfach erklaert |
 |----------|-------------------|-----------------|
-| **Volatilitaet (ATR)** | Wie stark schwankt der Kurs taeglich? ATR = Average True Range, die durchschnittliche taegliche Schwankungsbreite. | Unter 2%: ruhig (langweilig, aber sicher). 2-5%: normal fuer die meisten Aktien. Ueber 5%: sehr volatil (aufregend, aber riskant). |
-| **Beta** | Schwankt die Aktie mehr oder weniger als der Gesamtmarkt? | Beta <1: ruhiger als der Markt (defensiv). Beta 1,0: bewegt sich genau wie der Markt. Beta >1,5: deutlich volatiler als der Markt (aggressiv). |
+| **[[Berechnungsformeln|Volatilitaet]] (ATR)** | Wie stark schwankt der Kurs taeglich? ATR = Average True Range, die durchschnittliche taegliche Schwankungsbreite. | Unter 2%: ruhig (langweilig, aber sicher). 2-5%: normal fuer die meisten Aktien. Ueber 5%: sehr volatil (aufregend, aber riskant). |
+| **[[Berechnungsformeln|Beta]]** | Schwankt die Aktie mehr oder weniger als der Gesamtmarkt? | Beta <1: ruhiger als der Markt (defensiv). Beta 1,0: bewegt sich genau wie der Markt. Beta >1,5: deutlich volatiler als der Markt (aggressiv). |
 
 **Beta-Beispiel fuer Einsteiger:** Beta 0,8 bedeutet: Wenn der S&P 500 um 10% faellt, faellt diese Aktie nur um ca. 8%. Beta 1,5 bedeutet: Wenn der Markt um 10% faellt, faellt die Aktie um ca. 15%. In Crashs verlieren Sie mit einer Beta-1,5-Aktie also 50% mehr als der Markt.
 
@@ -87,7 +112,7 @@ Analysiert den Kursverlauf und technische Signale. Waehrend die Fundamentaldaten
 | Kennzahl | Was wird geprueft? |
 |----------|--------------------|
 | **Analysten-Rating** | Der Durchschnitt aller professionellen Analysten-Empfehlungen auf einer Skala von 1 (Strong Buy) bis 5 (Strong Sell). Je naeher an 1, desto positiver die Expertenmeinung. |
-| **Marktstimmung** | Allgemeine Marktstimmung basierend auf dem VIX (Angst-Index) und weiteren Sentiment-Indikatoren. Zeigt, ob der Gesamtmarkt gerade optimistisch oder pessimistisch ist. |
+| **Marktstimmung** | Allgemeine Marktstimmung basierend auf dem VIX (Angst-Index, siehe [[Risiko-Analyse|Sektor-Rotation]]) und weiteren Sentiment-Indikatoren. Zeigt, ob der Gesamtmarkt gerade optimistisch oder pessimistisch ist. |
 
 ---
 
@@ -119,7 +144,7 @@ Analysiert den Kursverlauf und technische Signale. Waehrend die Fundamentaldaten
 **Filter-Optionen:**
 - **Alle Assets:** Zeigt Ratings fuer alle Assets in Ihrem Portfolio und Watchlist
 - **Nur Portfolio:** Nur Assets, die Sie tatsaechlich besitzen
-- **Nur Watchlist:** Nur Assets auf Ihrer Beobachtungsliste
+- **Nur [[Watchlist]]:** Nur Assets auf Ihrer Beobachtungsliste
 - **Kuerzlich geaendert:** Nur Assets, deren Rating sich kuerzlich geaendert hat (besonders interessant!)
 
 ---
@@ -145,7 +170,7 @@ Preis-Alarme benachrichtigen Sie automatisch, wenn bestimmte Bedingungen erfuell
 | **Portfolio-Verlust >X%** | Alarm wenn Ihr Gesamtportfolio zu stark faellt | Prozent | "Warnung wenn mein Portfolio mehr als 10% im Minus ist" -- Schutz vor grossen Verlusten |
 | **Portfolio-Gewinn >X%** | Alarm wenn Ihr Portfolio ein Gewinnziel erreicht | Prozent | "Benachrichtigung wenn mein Portfolio 20% im Plus ist" -- Zeit, Gewinne mitzunehmen? |
 | **Earnings-Erinnerung** | Erinnerung vor dem Quartalsbericht eines Unternehmens | Tage vorher | "Erinnere mich 3 Tage vor den Apple-Earnings" -- damit Sie vorbereitet sind |
-| **Dividenden-Erinnerung** | Erinnerung vor dem Dividenden-Ex-Tag | Tage vorher | "Erinnere mich 1 Tag vor dem Ex-Dividenden-Datum von Allianz" -- letzte Chance zum Kauf mit Dividendenanspruch |
+| **[[Dividenden|Dividenden]]-Erinnerung** | Erinnerung vor dem Dividenden-Ex-Tag | Tage vorher | "Erinnere mich 1 Tag vor dem Ex-Dividenden-Datum von Allianz" -- letzte Chance zum Kauf mit Dividendenanspruch |
 
 **Was ist der Ex-Tag?** Der Ex-Dividenden-Tag ist der Tag, ab dem eine Aktie "ohne" (ex) Dividendenanspruch gehandelt wird. Wenn Sie die Aktie VOR dem Ex-Tag besitzen, erhalten Sie die Dividende. Wenn Sie sie am Ex-Tag oder danach kaufen, erhalten Sie die naechste Dividende NICHT.
 
@@ -188,10 +213,33 @@ The Asset Score view uses a two-column layout:
 | **75-100** | Buy | Dark Green | Strong signals across almost all areas: good fundamentals, fair valuation, positive trend, low risk, positive analyst opinions. A thoroughly convincing investment. |
 | **60-74** | Buy on Dip | Light Green | Good quality, but perhaps currently a bit expensive. Wait for a better entry price (a "dip"). When the price pulls back 5-10%, that could be a good time. |
 | **50-59** | Hold | Yellow | Neutral -- neither particularly good nor bad. If you already own the stock, keep it. But do not add more and invest new money in better-rated assets instead. |
-| **45-49** | Watch | Orange | There are weakness signals. Monitor the stock closely and be ready to sell if things deteriorate. Consider setting a stop-loss. |
+| **45-49** | Watch | Orange | There are weakness signals. Monitor the stock closely and be ready to sell if things deteriorate. Consider setting a [[Position-Sizing|stop-loss]]. |
 | **0-44** | Sell | Red | Multiple negative signals. Seriously consider whether you should still hold this position. In many cases, it is better to cut losses. |
 
 **Data Completeness:** Not all data is available for every asset (e.g., ETFs lack Forward P/E or analyst ratings). The app indicates how complete the data basis is: above 50% completeness the score is considered reliable; below 30% the score is not very meaningful.
+
+### Discovery Pool
+
+Beyond your own portfolio assets, the recommendation algorithm automatically evaluates a pool of 25 international blue-chip stocks:
+
+AAPL, MSFT, GOOGL, AMZN, NVDA, META, TSLA, V, JNJ, WMT, JPM, PG, UNH, HD, MA (US) plus SAP.DE, SIE.DE, ALV.DE, DTE.DE, MBG.DE, BAS.DE, MUV2.DE (DE), AIR.PA (FR), ASML.AS (NL), NOVO-B.CO (DK).
+
+The **Top 5 buy recommendations** from this pool are displayed — only assets not already in your portfolio.
+
+### Data Source Cascade
+
+Valuation data is gathered from up to 6 sources, each providing specific data:
+
+| Priority | Source | Daily Limit | Data Provided |
+|----------|--------|-------------|--------------|
+| 1 | Yahoo Finance | Unlimited | Price, P/E, Analysts, Charts |
+| 2 | FMP | 250/day | Beta, Sector, Industry, Market Cap |
+| 3 | EODHD | 20/day | PEG, Margins, ROE, Growth |
+| 4 | Alpha Vantage | 25/day | Fundamentals gap-fill |
+| 5 | Finnhub | 60/min | Analyst recommendations |
+| 6 | Technical (computed) | N/A | MA50/200, RSI, ATR, Support/Resistance |
+
+When a source hits its daily limit, the next source is automatically used.
 
 ### The 5 Categories
 
@@ -230,8 +278,8 @@ Analyzes price trends and technical signals. While fundamentals show the "what" 
 
 | Metric | What is checked? | Simply explained |
 |--------|-----------------|-----------------|
-| **Volatility (ATR)** | How much does the price swing daily? | Under 2%: calm. 2-5%: normal. Over 5%: very volatile. |
-| **Beta** | Does the stock fluctuate more or less than the overall market? | Beta <1: calmer than the market. Beta >1.5: significantly more volatile. |
+| **[[Berechnungsformeln|Volatility]] (ATR)** | How much does the price swing daily? | Under 2%: calm. 2-5%: normal. Over 5%: very volatile. |
+| **[[Berechnungsformeln|Beta]]** | Does the stock fluctuate more or less than the overall market? | Beta <1: calmer than the market. Beta >1.5: significantly more volatile. |
 
 **Beta example:** Beta 0.8 means: if the market falls 10%, this stock falls only about 8%. Beta 1.5 means: if the market falls 10%, this stock falls about 15%. In a crash, you lose 50% more with a beta-1.5 stock.
 
@@ -240,7 +288,7 @@ Analyzes price trends and technical signals. While fundamentals show the "what" 
 | Metric | What is checked? |
 |--------|-----------------|
 | **Analyst Rating** | Average of all professional analyst recommendations on a scale from 1 (Strong Buy) to 5 (Strong Sell). |
-| **Market Sentiment** | Overall market mood based on the VIX (fear index) and other sentiment indicators. |
+| **Market Sentiment** | Overall market mood based on the VIX (fear index, see [[Risiko-Analyse|Sector Rotation]]) and other sentiment indicators. |
 
 ---
 
@@ -264,7 +312,7 @@ Analyzes price trends and technical signals. While fundamentals show the "what" 
 
 **Bar Visualization:** A horizontal bar chart shows the distribution of opinions: how many analysts say Strong Buy, Buy, Hold, Sell, Strong Sell. This lets you see at a glance whether opinions are unified or divided.
 
-**Filter Options:** All assets, portfolio only, watchlist only, recently changed ratings.
+**Filter Options:** All assets, portfolio only, [[Watchlist|watchlist]] only, recently changed ratings.
 
 ---
 
@@ -289,7 +337,7 @@ Price Alerts notify you automatically when certain conditions are met. You do no
 | **Portfolio Loss >X%** | Alert when your total portfolio falls too much | Percent | "Warning when my portfolio is more than 10% in the red" -- protection against large losses |
 | **Portfolio Gain >X%** | Alert when your portfolio reaches a profit target | Percent | "Notify me when my portfolio is 20% in profit" -- time to take some gains? |
 | **Earnings Reminder** | Reminder before a company's quarterly report | Days before | "Remind me 3 days before Apple's earnings" -- so you are prepared |
-| **Dividend Reminder** | Reminder before the dividend ex-date | Days before | "Remind me 1 day before Allianz's ex-dividend date" -- last chance to buy with dividend entitlement |
+| **[[Dividenden|Dividend]] Reminder** | Reminder before the dividend ex-date | Days before | "Remind me 1 day before Allianz's ex-dividend date" -- last chance to buy with dividend entitlement |
 
 **What is the ex-date?** The ex-dividend date is the day from which a stock trades "without" (ex) the dividend entitlement. If you own the stock BEFORE the ex-date, you receive the dividend. If you buy on or after the ex-date, you do NOT receive the next dividend.
 

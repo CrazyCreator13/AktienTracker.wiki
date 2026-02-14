@@ -24,8 +24,8 @@ Die Haupttabelle zeigt alle Wertpapiere in Ihrem Portfolio mit 13 Spalten plus e
 | **G/V %** | - | Gesamter Gewinn/Verlust in Prozent | Ihre prozentuale Rendite auf diese Position. | +8,82% (150 / 1.700 x 100) |
 | **ANTEIL** | - | Portfolio-Allokation | Wie viel Prozent Ihres gesamten Portfoliowerts diese Position ausmacht. Hilft zu erkennen, ob eine Position zu dominant ist. | 35,2% (diese Position macht 35,2% Ihres Portfolios aus) |
 | **SEKTOR** | - | Branchenzugehoerigkeit | Der Wirtschaftssektor, zu dem das Unternehmen gehoert. | Technologie |
-| **DIV** | - | Kumulierte Dividenden | Die Gesamtsumme aller Dividenden, die Sie von diesem Asset erhalten haben. | 42,50 EUR (Summe aller bisherigen Dividendenzahlungen) |
-| **Detail-Icon** | - | Chevron-Pfeil | Klicken Sie auf den Pfeil, um das Transaktions-Sheet fuer dieses Asset zu oeffnen. Dort sehen Sie alle Transaktionen und koennen sie bearbeiten. | Pfeil-Icon am rechten Rand |
+| **DIV** | - | Kumulierte [[Dividenden]] | Die Gesamtsumme aller Dividenden, die Sie von diesem Asset erhalten haben. | 42,50 EUR (Summe aller bisherigen Dividendenzahlungen) |
+| **Detail-Icon** | - | Chevron-Pfeil | Klicken Sie auf den Pfeil, um das [[Transaktionen|Transaktions-Sheet]] fuer dieses Asset zu oeffnen. Dort sehen Sie alle Transaktionen und koennen sie bearbeiten. | Pfeil-Icon am rechten Rand |
 
 **Sortierung und Suche:**
 - **Suche:** Tippen Sie in das Suchfeld, um die Tabelle nach Symbol oder Name zu filtern. Wenn Sie z.B. "App" eingeben, wird nur Apple angezeigt.
@@ -37,7 +37,7 @@ Die Haupttabelle zeigt alle Wertpapiere in Ihrem Portfolio mit 13 Spalten plus e
 
 Wenn Sie ein Asset in der Tabelle auswaehlen, erscheint ein detaillierter Chart. Der Chart-Typ-Picker befindet sich unterhalb des Charts, direkt neben den Indikator-Buttons.
 
-**Was ist ein Candlestick-Chart?** Ein Candlestick-Chart (Kerzen-Chart) zeigt fuer jeden Zeitraum vier Preispunkte: den Eroeffnungskurs (Open), den Hoechstkurs (High), den Tiefstkurs (Low) und den Schlusskurs (Close). Gruene Kerzen bedeuten: Der Kurs ist gestiegen. Rote Kerzen bedeuten: Der Kurs ist gefallen.
+**Was ist ein Candlestick-Chart?** Ein Candlestick-Chart (Kerzen-Chart) zeigt fuer jeden Zeitraum vier Preispunkte: den Eroeffnungskurs (Open), den Hoechstkurs (High), den Tiefstkurs (Low) und den Schlusskurs (Close). Gruene Kerzen bedeuten: Der Kurs ist gestiegen. Rote Kerzen bedeuten: Der Kurs ist gefallen. Weitere Informationen zu [[Berechnungsformeln|Volatilitaet und Standardabweichung]] finden Sie auf der Formelseite.
 
 **Technische Indikatoren (Plus/Premium):**
 
@@ -50,6 +50,8 @@ Unterhalb des Charts koennen Sie verschiedene Indikatoren ein- und ausschalten:
 | **RSI** (Relative Strength Index) | Ein Momentum-Indikator von 0 bis 100. Zeigt an, ob ein Asset "ueberkauft" oder "ueberverkauft" ist. | RSI > 70: Das Asset ist moeglicherweise ueberkauft (zu teuer) und koennte fallen. RSI < 30: Das Asset ist moeglicherweise ueberverkauft (zu billig) und koennte steigen. 30-70 ist neutral. | RSI = 25: Die Aktie ist stark gefallen und koennte sich erholen. |
 | **MACD** (Moving Average Convergence Divergence) | Zeigt die Beziehung zwischen zwei gleitenden Durchschnitten. Hilfreich fuer Trendwechsel. | Wenn die MACD-Linie die Signal-Linie von unten kreuzt, ist das ein Kaufsignal. Von oben kreuzen ist ein Verkaufssignal. | MACD kreuzt Signal-Linie aufwaerts -- der Trend koennte sich umkehren. |
 | **Bollinger** (Bollinger-Baender) | Zwei Baender um den 20-Tage-SMA herum, die 2 Standardabweichungen entfernt sind. Zeigen die Volatilitaet. | Enge Baender: Geringe Volatilitaet, oft vor grossen Bewegungen. Weite Baender: Hohe Volatilitaet. Kurs nahe am oberen Band: Moeglicherweise ueberkauft. Kurs nahe am unteren Band: Moeglicherweise ueberverkauft. | Die Baender verengen sich -- eine grosse Preisbewegung koennte bevorstehen. |
+| **Support/Resistance** | Automatisch berechnete Unterstuetzungs- und Widerstandslinien basierend auf den letzten 20 Candlestick-Tiefs und -Hochs. | Support-Linien zeigen Preisbereiche, in denen die Aktie in der Vergangenheit Halt gefunden hat. Resistance-Linien zeigen Bereiche, an denen der Kurs abgeprallt ist. | Support bei 170 EUR, Resistance bei 195 EUR -- der Kurs bewegt sich in diesem Korridor. |
+| **Volumen-Durchschnitt** | 20-Perioden gleitender Durchschnitt des Handelsvolumens, dargestellt als horizontale Linie ueber den Volumenbalken. | Liegt das aktuelle Volumen ueber dem Durchschnitt, ist das Handelsinteresse ueberdurchschnittlich hoch -- das bestaetigt Kursbewegungen. | Volumen heute: 5 Mio., Durchschnitt: 3 Mio. -- ueberdurchschnittliches Interesse. |
 
 **Volumen:** Unterhalb des Preis-Charts sehen Sie Volumenbalken. Das Volumen zeigt, wie viele Aktien an einem Tag gehandelt wurden. Hohes Volumen bei Kursaenderungen bestaetigt den Trend.
 
@@ -63,7 +65,7 @@ Der 52-Wochen-Bereich zeigt den niedrigsten und hoechsten Kurs der letzten 12 Mo
 *Beispiel:* Apple hatte ein 52-Wochen-Tief von 150 EUR und ein -Hoch von 200 EUR. Der aktuelle Kurs ist 185 EUR. Position: (185 - 150) / (200 - 150) = 70%. Das bedeutet: Der Kurs liegt bei 70% seines Jahres-Bereichs -- naeher am Hoch als am Tief.
 
 **Asset Score (Plus/Premium):**
-Eine AI-basierte Gesamtbewertung von 0 bis 100 Punkten, die fundamentale Daten, Bewertung, Technik, Risiko und Marktstimmung kombiniert. Mehr dazu auf der Seite [Asset Score & Ratings](Asset-Score-Ratings).
+Eine AI-basierte Gesamtbewertung von 0 bis 100 Punkten, die fundamentale Daten, Bewertung, Technik, Risiko und Marktstimmung kombiniert. Mehr dazu auf der Seite [[Asset-Score-Ratings]].
 
 | Score | Empfehlung | Was bedeutet das? |
 |-------|------------|-------------------|
@@ -79,7 +81,7 @@ Eine AI-basierte Gesamtbewertung von 0 bis 100 Punkten, die fundamentale Daten, 
 
 ### Detail-Sheet -- Transaktionen bearbeiten
 
-Klicken Sie auf das Detail-Icon (Chevron) in der Tabelle, um das Detail-Sheet zu oeffnen. Es zeigt:
+Klicken Sie auf das Detail-Icon (Chevron) in der Tabelle, um das Detail-Sheet zu oeffnen. Alle [[Transaktionen]] fuer dieses Asset werden hier angezeigt:
 
 - **Kopfbereich:** Anteile, Investition, aktueller Wert und G/V mit Farbcodierung
 - **Kategorie-Picker:** Aendern Sie den Asset-Typ (Aktie, ETF, Krypto)
@@ -115,8 +117,8 @@ The main table shows all securities in your portfolio with 13 columns plus a det
 | **G/V %** (P&L %) | - | Total profit/loss in percent | Your percentage return on this position. | +8.82% (150 / 1,700 x 100) |
 | **ANTEIL** (Share) | - | Portfolio allocation | What percentage of your total portfolio value this position represents. Helps identify if a position is too dominant. | 35.2% (this position makes up 35.2% of your portfolio) |
 | **SEKTOR** (Sector) | - | Industry classification | The economic sector the company belongs to. | Technology |
-| **DIV** (Dividends) | - | Accumulated dividends | The total sum of all dividends you have received from this asset. | 42.50 EUR (sum of all dividend payments received so far) |
-| **Detail Icon** | - | Chevron arrow | Click the arrow to open the transaction sheet for this asset. There you can see all transactions and edit them. | Arrow icon on the right edge |
+| **DIV** ([[Dividenden|Dividends]]) | - | Accumulated dividends | The total sum of all dividends you have received from this asset. | 42.50 EUR (sum of all dividend payments received so far) |
+| **Detail Icon** | - | Chevron arrow | Click the arrow to open the [[Transaktionen|transaction sheet]] for this asset. There you can see all transactions and edit them. | Arrow icon on the right edge |
 
 **Sorting and Search:**
 - **Search:** Type in the search field to filter the table by symbol or name. For example, if you type "App", only Apple is shown.
@@ -128,7 +130,7 @@ The main table shows all securities in your portfolio with 13 columns plus a det
 
 When you select an asset in the table, a detailed chart appears. The chart type picker is located below the chart, right next to the indicator buttons.
 
-**What is a candlestick chart?** A candlestick chart shows four price points for each time period: the opening price (Open), the highest price (High), the lowest price (Low), and the closing price (Close). Green candles mean: the price rose. Red candles mean: the price fell.
+**What is a candlestick chart?** A candlestick chart shows four price points for each time period: the opening price (Open), the highest price (High), the lowest price (Low), and the closing price (Close). Green candles mean: the price rose. Red candles mean: the price fell. For details on [[Berechnungsformeln|volatility and standard deviation]], see the Calculation Formulas page.
 
 **Technical Indicators (Plus/Premium):**
 
@@ -141,6 +143,8 @@ Below the chart you can toggle various indicators on and off:
 | **RSI** (Relative Strength Index) | A momentum indicator from 0 to 100. Shows whether an asset is "overbought" or "oversold". | RSI > 70: The asset may be overbought (too expensive) and could fall. RSI < 30: The asset may be oversold (too cheap) and could rise. 30-70 is neutral. | RSI = 25: The stock has fallen heavily and could recover. |
 | **MACD** (Moving Average Convergence Divergence) | Shows the relationship between two moving averages. Helpful for trend reversals. | When the MACD line crosses the signal line from below, it is a buy signal. Crossing from above is a sell signal. | MACD crosses signal line upward -- the trend could be reversing. |
 | **Bollinger** (Bollinger Bands) | Two bands around the 20-day SMA, placed 2 standard deviations away. Show volatility. | Narrow bands: Low volatility, often before big moves. Wide bands: High volatility. Price near upper band: Possibly overbought. Price near lower band: Possibly oversold. | The bands are narrowing -- a big price move could be coming. |
+| **Support/Resistance** | Automatically calculated support and resistance lines based on the last 20 candlestick lows and highs. | Support lines show price areas where the stock has found footing in the past. Resistance lines show areas where the price has bounced off. | Support at 170 EUR, Resistance at 195 EUR -- the price moves within this corridor. |
+| **Volume Moving Average** | 20-period moving average of trading volume, shown as a horizontal line over the volume bars. | When current volume is above the average, trading interest is above average -- this confirms price movements. | Volume today: 5M, Average: 3M -- above-average interest. |
 
 **Volume:** Below the price chart you see volume bars. Volume shows how many shares were traded on a day. High volume during price changes confirms the trend.
 
@@ -154,7 +158,7 @@ The 52-week range shows the lowest and highest price over the last 12 months as 
 *Example:* Apple had a 52-week low of 150 EUR and a high of 200 EUR. The current price is 185 EUR. Position: (185 - 150) / (200 - 150) = 70%. This means: the price is at 70% of its annual range -- closer to the high than the low.
 
 **Asset Score (Plus/Premium):**
-An AI-based overall rating from 0 to 100 points that combines fundamental data, valuation, technicals, risk, and market sentiment. More details on the [Asset Score & Ratings](Asset-Score-Ratings) page.
+An AI-based overall rating from 0 to 100 points that combines fundamental data, valuation, technicals, risk, and market sentiment. More details on the [[Asset-Score-Ratings]] page.
 
 | Score | Recommendation | What does it mean? |
 |-------|---------------|-------------------|
@@ -170,7 +174,7 @@ An AI-based overall rating from 0 to 100 points that combines fundamental data, 
 
 ### Detail Sheet -- Edit Transactions
 
-Click the detail icon (chevron) in the table to open the detail sheet. It shows:
+Click the detail icon (chevron) in the table to open the detail sheet. All [[Transaktionen|transactions]] for this asset are shown here:
 
 - **Header area:** Shares, investment, current value, and P&L with color coding
 - **Category picker:** Change the asset type (Stock, ETF, Crypto)

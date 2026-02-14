@@ -59,7 +59,7 @@ Beide steigen und fallen fast immer gleichzeitig. Die Korrelation hier waere etw
 **Warum taegliche Renditen statt Rohpreise?** Zwei Aktien koennten beide seit Jahren steigen (steigende Rohpreise), aber an verschiedenen Tagen steigen und fallen (geringe Korrelation der taeglichen Renditen). Die Renditen zeigen die tatsaechliche Beziehung im Tagesverhalten.
 
 **Wo in der App:**
-- Korrelations-Analyse (Korrelationsmatrix zwischen Ihren Assets)
+- [[Korrelation|Korrelations-Analyse]] (Korrelationsmatrix zwischen Ihren Assets)
 - Portfolio-Korrelation (einzelnes Asset vs. gewichteter Portfolio-Return)
 - Diversifikations-Score-Berechnung (basiert auf dem Durchschnitt aller Paarkorrelationen)
 - Historische Korrelation (Rolling-Window-Analyse ueber die Zeit)
@@ -121,8 +121,8 @@ Kelly allein wuerde also 55 Apple-Aktien empfehlen. Das ist aber nur EINE der dr
 **Fallback bei wenigen Trades:** Wenn Sie weniger als 5 Trades in Ihrer Historie haben, nutzt die App konservative Marktwerte: p = 0,55 (55% Gewinnrate) und b = 1,5 (Gewinne 50% groesser als Verluste). Diese Werte basieren auf historischen Durchschnitten des Aktienmarkts.
 
 **Wo in der App:**
-- Position Sizing (Kelly-Methode)
-- Backtest-Strategie (wird als Vergleichsstrategie verwendet)
+- [[Position-Sizing]] (Kelly-Methode)
+- [[Risiko-Analyse|Backtest]]-Strategie (wird als Vergleichsstrategie verwendet)
 
 ---
 
@@ -178,10 +178,10 @@ Apple hat also eine annualisierte Volatilitaet von etwa 18% -- das ist im normal
 - **> 50%:** Sehr hohe Volatilitaet (Krypto, Biotech-Startups, Penny Stocks)
 
 **Wo in der App:**
-- Position Sizing (volatilitaetsbasierte Positionsgroesse)
-- Risk Budget (Inverse Volatility Gewichtung)
-- Asset Score (Risiko-Kategorie)
-- Monte-Carlo-Simulation (Grundlage fuer die Rendite-Pfade)
+- [[Position-Sizing]] (volatilitaetsbasierte Positionsgroesse)
+- [[Risiko-Analyse|Risk Budget]] (Inverse Volatility Gewichtung)
+- [[Asset-Score-Ratings|Asset Score]] (Risiko-Kategorie)
+- [[Risiko-Analyse|Monte-Carlo-Simulation]] (Grundlage fuer die Rendite-Pfade)
 
 ---
 
@@ -222,7 +222,7 @@ Fuer ein Portfolio von 50.000 EUR heisst das: Der maximale erwartete Verlust lie
 - **VaR 95% schlechter als -30%:** Hohes Risiko -- Risikoreduktion empfohlen
 
 **Wo in der App:**
-- Monte-Carlo-Simulation (Hauptrisikokennzahl)
+- [[Risiko-Analyse|Monte-Carlo-Simulation]] (Hauptrisikokennzahl)
 
 ---
 
@@ -271,7 +271,7 @@ Simulierte Monatsrendite = 0% + (-0,738 x 0,25 x Wurzel(21/252))
 In diesem simulierten Szenario wuerde Apple also in einem Monat um 5,3% fallen.
 
 **Wo in der App:**
-- Monte-Carlo-Simulation (erzeugt die 1.000 zufaelligen Rendite-Pfade)
+- [[Risiko-Analyse|Monte-Carlo-Simulation]] (erzeugt die 1.000 zufaelligen Rendite-Pfade)
 
 ---
 
@@ -305,7 +305,7 @@ Das ist ein guter Wert -- hauptsaechlich weil Gold als Diversifizierer wirkt. Oh
 - **< 30:** Schwache Diversifikation -- hohes Klumpenrisiko, die meisten Assets bewegen sich zusammen
 
 **Wo in der App:**
-- Risiko-Analyse (Korrelations-Score-Karte)
+- [[Risiko-Analyse]] (Korrelations-Score-Karte)
 - Portfolio-Qualitaets-Bewertung
 
 ---
@@ -355,7 +355,7 @@ Maximale Konzentration -- alles auf eine Karte.
 - **> 0,4:** Sehr hohe Konzentration -- hohes Klumpenrisiko
 
 **Wo in der App:**
-- Risk Budget (Konzentrations-Metrik)
+- [[Risiko-Analyse|Risk Budget]] (Konzentrations-Metrik)
 
 ---
 
@@ -399,7 +399,7 @@ Obwohl Portfolio B mehr Rendite hat (18% vs. 12%), ist Portfolio A risikoadjusti
 - **< 0:** Negativ (Sie verlieren Geld -- Tagesgeld waere besser gewesen)
 
 **Wo in der App:**
-- Position Sizing (Composite Score fuer optimale Verteilung -- 30% Gewichtung)
+- [[Position-Sizing]] (Composite Score fuer optimale Verteilung -- 30% Gewichtung)
 - Konzeptionell relevant fuer die Portfolio-Performance-Bewertung
 
 ---
@@ -467,7 +467,7 @@ Aktueller Kurs: 185 EUR
 - Portfolio-Uebersicht (G/V EUR und G/V % Spalten)
 - Asset-Details
 - Dashboard (Gesamtperformance)
-- Attribution (Gewinnbeitraege pro Asset/Sektor/Region)
+- [[Rebalancing-Attribution|Attribution]] (Gewinnbeitraege pro Asset/Sektor/Region)
 
 ---
 
@@ -503,7 +503,7 @@ Beachten Sie: Der Durchschnittspreis (101,11 EUR) ist NICHT einfach (100 + 110 +
 - **Average Cost Basis** (Standard in der App): Der Durchschnittspreis bleibt bei Teilverkaeufen unveraendert. Nur die Stueckzahl reduziert sich.
 
 **Wo in der App:**
-- Portfolio-Tabelle (BUYIN-Spalte)
+- [[Portfolio|Portfolio-Tabelle]] (BUYIN-Spalte)
 - G/V-Berechnung (Grundlage fuer Gewinn/Verlust)
 - Asset-Details
 
@@ -539,7 +539,7 @@ Die Aktie steht bei 75% ihres 52-Wochen-Bereichs -- also naeher am Hoch als am T
 
 **Wo in der App:**
 - Portfolio-Detail-Ansicht (technische Indikatoren)
-- Asset Score (wird in der Support/Resistance-Analyse beruecksichtigt)
+- [[Asset-Score-Ratings|Asset Score]] (wird in der Support/Resistance-Analyse beruecksichtigt)
 
 ---
 
@@ -574,7 +574,7 @@ RS = 1,065 bedeutet: Technologie hat den Markt um 6,5% geschlagen.
 - **RS < 0,95:** Schwach (rot) -- der Sektor hinkt dem Markt hinterher
 
 **Wo in der App:**
-- Sektor-Rotation (Ranking der 11 Sektoren nach relativer Staerke)
+- [[Risiko-Analyse|Sektor-Rotation]] (Ranking der 11 Sektoren nach relativer Staerke)
 
 ---
 
@@ -607,8 +607,8 @@ Fuer 100 Aktien (Wert: 15.000 EUR) erhalten Sie also 450 EUR Dividende pro Jahr.
 - **0%:** Keine Dividende -- das Unternehmen schuettet nicht aus (Reinvestition in Wachstum)
 
 **Wo in der App:**
-- Dividenden-Kalender
-- Portfolio-Tabelle (DIV-Spalte)
+- [[Dividenden|Dividenden-Kalender]]
+- [[Portfolio|Portfolio-Tabelle]] (DIV-Spalte)
 - Asset-Details
 
 ---
@@ -643,7 +643,7 @@ Durchschnitt: (90 + 91 + 92) / 3 = 91 Tage
 91 Tage liegt im Bereich 45-99 --> Erkannt als: **Vierteljaehrlich**
 
 **Wo in der App:**
-- Dividenden-Kalender (Frequenz-Anzeige und Prognose zukuenftiger Zahlungen)
+- [[Dividenden|Dividenden-Kalender]] (Frequenz-Anzeige und Prognose zukuenftiger Zahlungen)
 
 ---
 
@@ -677,8 +677,8 @@ Wenn Sie nun ein neues Asset (z.B. Gold) hinzufuegen moechten, berechnet die App
 - **Niedrig (< 0,3):** Fast unabhaengig von Ihrem Portfolio -- hervorragender Diversifizierer
 
 **Wo in der App:**
-- Position Sizing (Diversifikations-Bewertung und Warnung bei >0,7)
-- Risiko-Analyse
+- [[Position-Sizing]] (Diversifikations-Bewertung und Warnung bei >0,7)
+- [[Risiko-Analyse]]
 
 ---
 
@@ -709,7 +709,7 @@ MRC_Bitcoin = (0,30 x 0,70 x (0,30 x 0,30 x 0,70 + 0,70 x 1,0 x 0,25)) / Portfol
 Obwohl Bitcoin nur 30% des Portfolios ausmacht, koennte es ueber 60% des Risikos beitragen, weil die Volatilitaet so viel hoeher ist.
 
 **Wo in der App:**
-- Risk Budget (Risikobeitrags-Tabelle -- zeigt fuer jedes Asset den prozentualen Beitrag zum Gesamtrisiko)
+- [[Risiko-Analyse|Risk Budget]] (Risikobeitrags-Tabelle -- zeigt fuer jedes Asset den prozentualen Beitrag zum Gesamtrisiko)
 
 ---
 
@@ -744,7 +744,7 @@ Bitcoin:  1,43 / 12,1 = 11,8%
 Bitcoin bekommt nur 11,8% Gewicht (obwohl der "Bauchgefuehl"-Investor vielleicht 30% geben wuerde), weil es so viel volatiler ist. Der ruhige Gold-ETF bekommt die groesste Gewichtung.
 
 **Wo in der App:**
-- Risk Budget (Risk-Parity-Methode -- zeigt optimale Gewichtung in der Delta-Spalte)
+- [[Risiko-Analyse|Risk Budget]] (Risk-Parity-Methode -- zeigt optimale Gewichtung in der Delta-Spalte)
 
 ---
 
@@ -770,7 +770,7 @@ Optimales Gewicht B: 2,5 / 7,5 = 33,3%
 Asset A (halb so volatil wie B) bekommt doppelt so viel Gewicht. Die Logik: Bei gleicher Gewichtung wuerde Asset B das Portfolio-Risiko dominieren. Durch die umgekehrt proportionale Gewichtung wird das ausgeglichen.
 
 **Wo in der App:**
-- Risk Budget (Inverse-Volatility-Methode)
+- [[Risiko-Analyse|Risk Budget]] (Inverse-Volatility-Methode)
 
 ---
 
@@ -814,7 +814,7 @@ Ein DR von 1,34 bedeutet: Dank Diversifikation ist Ihr tatsaechliches Risiko (14
 **Ziel der Max-Diversification-Methode:** Die Gewichte so optimieren, dass DR maximiert wird -- also den groesst moeglichen Diversifikationsbonus herausholen.
 
 **Wo in der App:**
-- Risk Budget (Max-Diversification-Methode)
+- [[Risiko-Analyse|Risk Budget]] (Max-Diversification-Methode)
 
 ---
 
@@ -853,7 +853,7 @@ r = Sum[(xi - mean_x)(yi - mean_y)] / sqrt[Sum(xi - mean_x)^2 x Sum(yi - mean_y)
 
 **Why daily returns, not raw prices?** Two stocks could both be trending upward over years (rising raw prices) but rise and fall on different days (low return correlation). Returns reveal the actual day-to-day relationship.
 
-**Used in:** Correlation Analysis (matrix), Portfolio Correlation, Diversification Score, Historical Correlation (rolling window)
+**Used in:** [[Korrelation|Correlation Analysis]] (matrix), Portfolio Correlation, Diversification Score, Historical Correlation (rolling window)
 
 ---
 
@@ -905,7 +905,7 @@ Kelly alone would suggest 55 shares. But this is only ONE of three methods -- th
 
 **Fallback:** If you have fewer than 5 trades in your history, the app uses conservative market averages: p = 0.55, b = 1.5.
 
-**Used in:** Position Sizing (Kelly method), Backtest strategy
+**Used in:** [[Position-Sizing]] (Kelly method), [[Risiko-Analyse|Backtest]] strategy
 
 ---
 
@@ -938,7 +938,7 @@ Step 3: Annual Volatility = Daily Volatility x sqrt(252)
 - **30-50%:** High volatility (typical for smaller or speculative stocks)
 - **> 50%:** Very high volatility (crypto, biotech startups, penny stocks)
 
-**Used in:** Volatility-based position sizing, Risk Budget (Inverse Volatility), Asset Score (risk category), Monte Carlo Simulation
+**Used in:** [[Position-Sizing|Volatility-based position sizing]], [[Risiko-Analyse|Risk Budget]] (Inverse Volatility), [[Asset-Score-Ratings|Asset Score]] (risk category), [[Risiko-Analyse|Monte Carlo Simulation]]
 
 ---
 
@@ -959,7 +959,7 @@ Max Drawdown = max((peak - trough) / peak) per simulated path
 - VaR 95% between -15% and -30%: Medium risk
 - VaR 95% worse than -30%: High risk
 
-**Used in:** Monte Carlo Simulation (primary risk metric)
+**Used in:** [[Risiko-Analyse|Monte Carlo Simulation]] (primary risk metric)
 
 ---
 
@@ -984,7 +984,7 @@ Simulated Return = Expected Return + (z x Volatility x sqrt(Time Horizon / 252))
 
 **Example:** For Apple with 25% volatility over a 1-month horizon (21 trading days), a random z = -0.738 yields a simulated monthly return of -0.738 x 0.25 x sqrt(21/252) = -5.3%. In this scenario, Apple would fall 5.3% in one month.
 
-**Used in:** Monte Carlo Simulation (generates the 1,000 random return paths)
+**Used in:** [[Risiko-Analyse|Monte Carlo Simulation]] (generates the 1,000 random return paths)
 
 ---
 
@@ -1006,7 +1006,7 @@ Average Correlation = Mean of all pairwise Pearson correlations
 - **30-50:** Moderate diversification
 - **< 30:** Weak diversification (cluster risk)
 
-**Used in:** Risk Analysis (correlation score card), portfolio quality assessment
+**Used in:** [[Risiko-Analyse|Risk Analysis]] (correlation score card), portfolio quality assessment
 
 ---
 
@@ -1030,7 +1030,7 @@ HHI = Sum(weight_i squared)
 - **0.2-0.4:** High concentration
 - **> 0.4:** Very high concentration (cluster risk)
 
-**Used in:** Risk Budget (concentration metric)
+**Used in:** [[Risiko-Analyse|Risk Budget]] (concentration metric)
 
 ---
 
@@ -1063,7 +1063,7 @@ Despite higher raw returns, Portfolio B has worse risk-adjusted performance.
 - **< 0.5:** Suboptimal
 - **< 0:** Negative (you lost money -- savings account would have been better)
 
-**Used in:** Position Sizing (composite score for optimal distribution -- 30% weight)
+**Used in:** [[Position-Sizing]] (composite score for optimal distribution -- 30% weight)
 
 ---
 
@@ -1082,7 +1082,7 @@ Value_in_EUR = CurrencyService.convert(amount, from: currency)
 
 **Important:** Currency fluctuations affect your returns. If the dollar weakens, the EUR value of your US stocks falls even if the USD price is unchanged.
 
-**Used in:** Price display, dividend conversion, fee conversion, profit/loss calculation
+**Used in:** Price display, [[Dividenden|dividend]] conversion, fee conversion, profit/loss calculation
 
 ---
 
@@ -1105,7 +1105,7 @@ P&L in % = (P&L in EUR / Investment) x 100
 - **Unrealized P&L:** Based on current holdings -- a "paper" gain/loss that changes daily
 - **Realized P&L:** Based on completed sales -- money actually in your account
 
-**Used in:** Portfolio overview (P&L columns), asset details, dashboard, attribution
+**Used in:** [[Portfolio]] overview (P&L columns), asset details, [[Dashboard]], [[Rebalancing-Attribution|attribution]]
 
 ---
 
@@ -1131,7 +1131,7 @@ Note: This is NOT simply (100 + 110 + 90) / 3 = 100. Because you bought more sha
 
 **Fee Impact:** In AktienTracker, buy fees are added to the BuyIn. If you buy 10 shares at 100 EUR with a 5 EUR fee, the effective price becomes (1,000 + 5) / 10 = 100.50 EUR per share.
 
-**Used in:** Portfolio table (BUYIN column), P&L calculation, asset details
+**Used in:** [[Portfolio|Portfolio table]] (BUYIN column), P&L calculation, asset details
 
 ---
 
@@ -1152,7 +1152,7 @@ Position % = Position x 100
 - **40-60%:** Mid-level
 - **80-100%:** Near the 52-week high (performing well, but could be "overbought")
 
-**Used in:** Asset details (technical indicators), Asset Score (support/resistance)
+**Used in:** Asset details (technical indicators), [[Asset-Score-Ratings|Asset Score]] (support/resistance)
 
 ---
 
@@ -1172,7 +1172,7 @@ RS = (1 + Sector Return) / (1 + Index Return)
 - **RS 0.95 to 1.05:** Neutral (yellow) -- moves roughly with the market
 - **RS < 0.95:** Weak (red) -- sector lags behind the market
 
-**Used in:** Sector Rotation (ranking the 11 sectors by relative strength)
+**Used in:** [[Risiko-Analyse|Sector Rotation]] (ranking the 11 sectors by relative strength)
 
 ---
 
@@ -1195,7 +1195,7 @@ Yield = (Annual Dividend / Current Price) x 100
 - **< 2%:** Low yield (typical for growth stocks that reinvest profits)
 - **0%:** No dividend
 
-**Used in:** Dividend calendar, portfolio table (DIV column), asset details
+**Used in:** [[Dividenden|Dividend calendar]], [[Portfolio|portfolio table]] (DIV column), asset details
 
 ---
 
@@ -1220,7 +1220,7 @@ Average Interval = Mean of all time gaps between consecutive payments
 
 **Example:** Microsoft pays on Jan 1, Apr 1, Jul 1, Oct 1. Intervals: 90, 91, 92 days. Average: 91 days. 91 falls in the 45-99 range --> Detected as **Quarterly**.
 
-**Used in:** Dividend calendar (frequency display and future payment forecast)
+**Used in:** [[Dividenden|Dividend calendar]] (frequency display and future payment forecast)
 
 ---
 
@@ -1241,7 +1241,7 @@ Correlation = Pearson(Asset Returns, Portfolio Returns)
 - **Medium (0.3-0.7):** Moderate alignment -- acceptable diversification
 - **Low (< 0.3):** Nearly independent -- outstanding diversifier
 
-**Used in:** Position Sizing (diversification assessment, warning at >0.7), Risk Analysis
+**Used in:** [[Position-Sizing]] (diversification assessment, warning at >0.7), [[Risiko-Analyse|Risk Analysis]]
 
 ---
 
@@ -1262,7 +1262,7 @@ MRC_i = (w_i x sigma_i x Sum(w_j x rho_ij x sigma_j)) / sigma_p
 
 **Example:** Portfolio: 70% Apple (vol 25%) and 30% Bitcoin (vol 70%). Despite making up only 30% of the portfolio, Bitcoin could contribute over 60% of total risk because its volatility is so much higher.
 
-**Used in:** Risk Budget (risk contribution table)
+**Used in:** [[Risiko-Analyse|Risk Budget]] (risk contribution table)
 
 ---
 
@@ -1283,7 +1283,7 @@ w_i (normalized) = (1 / sigma_i) / Sum(1 / sigma_j)
 
 **Example:** Apple (vol 25%), Gold ETF (vol 15%), Bitcoin (vol 70%): Optimal weights are Apple 33.1%, Gold ETF 55.1%, Bitcoin 11.8%. Bitcoin gets only 11.8% because it is so much more volatile. The calm Gold ETF gets the largest allocation.
 
-**Used in:** Risk Budget (Risk Parity method)
+**Used in:** [[Risiko-Analyse|Risk Budget]] (Risk Parity method)
 
 ---
 
@@ -1298,7 +1298,7 @@ w_i = (1 / sigma_i) / Sum(1 / sigma_j)
 
 **Example:** Asset A (vol 20%) gets weight 66.7%, Asset B (vol 40%) gets weight 33.3%. Asset A is half as volatile, so it gets double the weight.
 
-**Used in:** Risk Budget (Inverse Volatility method)
+**Used in:** [[Risiko-Analyse|Risk Budget]] (Inverse Volatility method)
 
 ---
 
@@ -1324,7 +1324,7 @@ DR = Sum(w_i x sigma_i) / sigma_p
 
 **Goal of Max Diversification method:** Optimize weights to maximize DR -- extract the largest possible diversification bonus.
 
-**Used in:** Risk Budget (Max Diversification method)
+**Used in:** [[Risiko-Analyse|Risk Budget]] (Max Diversification method)
 
 ---
 

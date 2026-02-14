@@ -73,6 +73,7 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Portfolio](Portfolio)** -- Detaillierte Asset-Tabelle mit 13 Spalten, interaktive Charts mit 5 technischen Indikatoren, 52-Wochen-Bereich und AI-basierter Asset Score
 - **[Transaktionen](Transaktionen)** -- Alle Kaeufe, Verkaeufe, Dividenden und Boni verwalten, bearbeiten und loeschen. Neue verknuepfte Eingabe-Felder (Menge, Preis, Volumen)
 - **[Watchlist](Watchlist)** -- Wertpapiere beobachten ohne zu kaufen: Karten-Layout, Performance-Tracking seit Aufnahme, persoenliche Notizen
+- **[Import & Export](Import-Export)** -- PDF-Import von 8 Brokern (Drag-and-Drop), CSV-Import/Export, Text-Export und JSON-Backup
 
 ### Analyse-Tools (Premium)
 - **[Dividenden](Dividenden)** -- Kalender, Jahres-Prognosen, Wachstumsanalyse, Frequenz-Erkennung und Reinvest-Planer
@@ -84,10 +85,19 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Risiko-Analyse](Risiko-Analyse)** -- Monte-Carlo-Simulation (1.000 Szenarien), Risk Budget mit 3 Methoden, Backtest, Sektor-Rotation mit Marktphasen-Erkennung
 
 ### KI-Analyse (Premium)
+- **[KI-Assistent](KI-Assistent)** -- Chat-Interface mit KI: Portfolio-Fragen, personalisierte Empfehlungen, umfassende Analyse mit Score und Risiko-Bewertung
 - **[KI-Investment-Report](KI-Investment-Report)** -- Taeglicher KI-gestuetzter Report: aggregiert alle 17 Analyse-Module, Risikokennzahlen, Nachrichten und Marktdaten. Zwei Modi: reine KI-Analyse (Opus 4.6) oder Hybrid (algorithmischer Score + KI)
+- **[Planspiel](Planspiel)** -- KI-gesteuerte Investment-Simulation: zwei virtuelle Portfolios (aggressiv/konservativ) treten gegen Ihr echtes Depot an
 
 ### Bewertung (Premium)
 - **[Asset Score & Ratings](Asset-Score-Ratings)** -- AI-basiertes 5-Kategorien-Scoring (0-100 Punkte), Analysten-Ratings, 6 verschiedene Preis-Alarm-Typen
+
+### Community
+- **[Soziale Funktionen](Soziale-Funktionen)** -- Community-Timeline mit 5 Post-Typen, Direktnachrichten, oeffentliche Profile, Follow-System und Melde-System
+
+### Konto
+- **[Benutzerprofil](Benutzerprofil)** -- Profil- und Avatar-Verwaltung, Abo-Tiers, DSGVO-konformer Datenexport und Kontoloeschung
+- **[Einstellungen](Einstellungen)** -- Benachrichtigungen, Erscheinungsbild, KI-Konfiguration (API-Key) und Session-Timeout
 
 ### Referenz
 - **[Berechnungsformeln](Berechnungsformeln)** -- Alle 20 mathematischen Formeln ausfuehrlich erklaert mit Beispielen
@@ -101,6 +111,7 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Portfolio](Portfolio)** -- Detailed asset table with 13 columns, interactive charts with 5 technical indicators, 52-week range, and AI-based asset score
 - **[Transactions](Transaktionen)** -- Manage, edit, and delete all purchases, sales, dividends, and bonuses. New interconnected input fields (quantity, price, volume)
 - **[Watchlist](Watchlist)** -- Watch securities without buying: card layout, performance tracking since added, personal notes
+- **[Import & Export](Import-Export)** -- PDF import from 8 brokers (drag-and-drop), CSV import/export, text export, and JSON backup
 
 ### Analysis Tools (Premium)
 - **[Dividends](Dividenden)** -- Calendar, annual projections, growth analysis, frequency detection, and reinvestment planner
@@ -112,10 +123,19 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Risk Analysis](Risiko-Analyse)** -- Monte Carlo simulation (1,000 scenarios), risk budget with 3 methods, backtesting, sector rotation with market phase detection
 
 ### AI Analysis (Premium)
+- **[AI Assistant](KI-Assistent)** -- Chat interface with AI: portfolio questions, personalized recommendations, comprehensive analysis with score and risk assessment
 - **[AI Investment Report](KI-Investment-Report)** -- Daily AI-powered report: aggregates all 17 analysis modules, risk metrics, news, and market data. Two modes: pure AI analysis (Opus 4.6) or Hybrid (algorithmic score + AI)
+- **[Planspiel / AI Simulation](Planspiel)** -- AI-powered investment simulation: two virtual portfolios (aggressive/conservative) compete against your real portfolio
 
 ### Valuation (Premium)
 - **[Asset Score & Ratings](Asset-Score-Ratings)** -- AI-based 5-category scoring (0-100 points), analyst ratings, 6 different price alert types
+
+### Community
+- **[Social Features](Soziale-Funktionen)** -- Community timeline with 5 post types, direct messages, public profiles, follow system, and reporting system
+
+### Account
+- **[User Profile](Benutzerprofil)** -- Profile and avatar management, subscription tiers, GDPR-compliant data export and account deletion
+- **[Settings](Einstellungen)** -- Notifications, appearance, AI configuration (API key), and session timeout
 
 ### Reference
 - **[Calculation Formulas](Berechnungsformeln)** -- All 20 mathematical formulas explained in detail with examples

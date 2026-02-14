@@ -27,7 +27,7 @@ Der Korrelationskoeffizient (r) liegt zwischen -1 und +1:
 
 Am oberen Rand der Korrelations-Ansicht befindet sich eine Erklaerungskarte **"Was ist Korrelation?"**, die das Konzept kurz und verstaendlich zusammenfasst. Diese Erklaerungskarten sind in allen ProFeatures-Tabs verfuegbar und helfen besonders Einsteigern, die Analyse-Werkzeuge besser zu verstehen.
 
-Die App berechnet die Pearson-Korrelation zwischen allen Ihren Assets auf Basis der **taeglichen Renditen** (nicht der Rohpreise -- siehe Berechnungsformeln fuer Details). Mindestens 20 gemeinsame Datenpunkte sind erforderlich.
+Die App berechnet die [[Berechnungsformeln|Pearson-Korrelation]] zwischen allen Ihren Assets auf Basis der **taeglichen Renditen** (nicht der Rohpreise -- siehe [[Berechnungsformeln]] fuer Details). Mindestens 20 gemeinsame Datenpunkte sind erforderlich.
 
 **Zusammenfassung:**
 
@@ -35,13 +35,13 @@ Die App berechnet die Pearson-Korrelation zwischen allen Ihren Assets auf Basis 
 |----------|-------------------|----------|
 | **Durchschnittliche Korrelation** | Der Mittelwert aller paarweisen Korrelationen. Je niedriger, desto besser diversifiziert. | 0,42 (moderater Zusammenhang) |
 | **Hoechstes Paar** | Die zwei Assets, die am staerksten zusammen bewegen. | AAPL und MSFT: 0,85 (sehr hoch -- Klumpenrisiko!) |
-| **Diversifikations-Score** | (1 - Durchschnittliche Korrelation) x 100. Je hoeher, desto besser. | 58/100 (akzeptable Diversifikation) |
+| **[[Berechnungsformeln|Diversifikations-Score]]** | (1 - Durchschnittliche Korrelation) x 100. Je hoeher, desto besser. | 58/100 (akzeptable Diversifikation) |
 
 **Warnsystem:** Die App warnt automatisch bei Asset-Paaren mit Korrelation ueber 0,7 und empfiehlt zu pruefen, ob beide Positionen noetig sind.
 
 **Steuerung:** Zeitraum (1M, 3M, 6M, 1J) und maximale Anzahl Assets (10, 15, 20 nach Wert) einstellbar.
 
-**Praxisbeispiel:** Maria hat 8 Assets im Portfolio. Die Korrelationsmatrix zeigt: Apple/Microsoft haben r = 0,85, Apple/NVIDIA r = 0,78, Microsoft/NVIDIA r = 0,80. Das bedeutet: Ihre drei groessten Positionen bewegen sich fast synchron. Wenn Tech-Aktien fallen, fallen ALLE drei gleichzeitig. Der Diversifikations-Score ist nur 35/100. Die App empfiehlt: "Pruefen Sie, ob Sie alle drei Tech-Positionen benoetigen. Erwaegen Sie, einen Teil in einen anderen Sektor umzuschichten (z.B. Gesundheit, Energie oder Gold)."
+**Praxisbeispiel:** Maria hat 8 Assets im Portfolio. Die Korrelationsmatrix zeigt: Apple/Microsoft haben r = 0,85, Apple/NVIDIA r = 0,78, Microsoft/NVIDIA r = 0,80. Das bedeutet: Ihre drei groessten Positionen bewegen sich fast synchron. Wenn Tech-Aktien fallen, fallen ALLE drei gleichzeitig. Der Diversifikations-Score ist nur 35/100. Die App empfiehlt: "Pruefen Sie, ob Sie alle drei Tech-Positionen benoetigen. Erwaegen Sie, einen Teil in einen anderen Sektor umzuschichten (z.B. Gesundheit, Energie oder Gold)." Die [[Rebalancing-Attribution|Rebalancing]]-Funktion kann dabei helfen, Ihr Portfolio neu auszurichten.
 
 ### Sektor-Korrelation -- 11x11 Matrix
 
@@ -116,7 +116,7 @@ The correlation coefficient (r) ranges from -1 to +1:
 
 At the top of the correlation view, there is an explanation card **"Was ist Korrelation?"** (What is Correlation?) that briefly and clearly summarizes the concept. These explanation cards are available across all ProFeatures tabs and are especially helpful for beginners to better understand the analysis tools.
 
-The app calculates the Pearson correlation between all your assets based on **daily returns** (not raw prices -- see Calculation Formulas for details). At least 20 shared data points are required.
+The app calculates the [[Berechnungsformeln|Pearson correlation]] between all your assets based on **daily returns** (not raw prices -- see [[Berechnungsformeln|Calculation Formulas]] for details). At least 20 shared data points are required.
 
 **Summary:**
 
@@ -124,13 +124,13 @@ The app calculates the Pearson correlation between all your assets based on **da
 |--------|-------------------|---------|
 | **Average Correlation** | The mean of all pairwise correlations. Lower = better diversified. | 0.42 (moderate relationship) |
 | **Highest Pair** | The two assets that move together most strongly. | AAPL and MSFT: 0.85 (very high -- cluster risk!) |
-| **Diversification Score** | (1 - Average Correlation) x 100. Higher = better. | 58/100 (acceptable diversification) |
+| **[[Berechnungsformeln|Diversification Score]]** | (1 - Average Correlation) x 100. Higher = better. | 58/100 (acceptable diversification) |
 
 **Warning system:** The app automatically warns about asset pairs with correlation above 0.7 and recommends reviewing whether both positions are necessary.
 
 **Controls:** Time period (1M, 3M, 6M, 1Y) and maximum number of assets (10, 15, 20 by value) are adjustable.
 
-**Practical example:** Maria has 8 assets. The correlation matrix shows: Apple/Microsoft r = 0.85, Apple/NVIDIA r = 0.78, Microsoft/NVIDIA r = 0.80. Her three largest positions move almost in sync. If tech stocks fall, ALL three fall simultaneously. Diversification Score: only 35/100. The app recommends considering shifting some allocation to a different sector (e.g., healthcare, energy, or gold).
+**Practical example:** Maria has 8 assets. The correlation matrix shows: Apple/Microsoft r = 0.85, Apple/NVIDIA r = 0.78, Microsoft/NVIDIA r = 0.80. Her three largest positions move almost in sync. If tech stocks fall, ALL three fall simultaneously. Diversification Score: only 35/100. The app recommends considering shifting some allocation to a different sector (e.g., healthcare, energy, or gold). The [[Rebalancing-Attribution|Rebalancing]] feature can help you realign your portfolio.
 
 ### Sector Correlation -- 11x11 Matrix
 

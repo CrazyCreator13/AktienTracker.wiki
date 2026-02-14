@@ -4,7 +4,7 @@
 
 ### Was ist die Watchlist?
 
-Die Watchlist ist Ihre persoenliche Beobachtungsliste fuer Wertpapiere, die Sie noch nicht besitzen, aber im Auge behalten moechten. Stellen Sie sich die Watchlist wie ein Schaufenster vor: Sie schauen sich die Produkte an und ueberlegen, ob und wann Sie zuschlagen moechten.
+Die Watchlist ist Ihre persoenliche Beobachtungsliste fuer Wertpapiere, die Sie noch nicht besitzen, aber im Auge behalten moechten. Sobald Sie ein Asset kaufen, erscheint es in Ihrem [[Portfolio]] und die zugehoerigen [[Transaktionen]] werden erfasst. Stellen Sie sich die Watchlist wie ein Schaufenster vor: Sie schauen sich die Produkte an und ueberlegen, ob und wann Sie zuschlagen moechten.
 
 **Warum ist eine Watchlist nuetzlich?**
 
@@ -69,7 +69,7 @@ Klicken Sie auf eine Watchlist-Karte, um die Notizen zu bearbeiten. Das Bearbeit
 
 ### Praktische Anwendungsfaelle
 
-**Investitionsplanung:** Maria ueberlegt, ob sie NVIDIA kaufen soll. Sie fuegt NVDA zur Watchlist hinzu und notiert: "Kaufen wenn RSI unter 30 oder Kurs unter 100 EUR". Nach 3 Wochen sieht sie, dass NVIDIA 8% gestiegen ist. Sie entscheidet: "Der Kurs ist mir zu hoch, ich warte noch."
+**Investitionsplanung:** Maria ueberlegt, ob sie NVIDIA kaufen soll. Sie fuegt NVDA zur Watchlist hinzu und notiert: "Kaufen wenn RSI unter 30 oder Kurs unter 100 EUR". Der [[Asset-Score-Ratings|Asset Score]] und die [[Position-Sizing]]-Analyse helfen ihr bei der Entscheidung. Nach 3 Wochen sieht sie, dass NVIDIA 8% gestiegen ist. Sie entscheidet: "Der Kurs ist mir zu hoch, ich warte noch."
 
 **Sektoranalyse:** Tim moechte verstehen, wie der Energie-Sektor performt. Er fuegt Shell, TotalEnergies und ExxonMobil zur Watchlist hinzu und vergleicht deren Performance ueber die Zeit.
 
@@ -81,7 +81,7 @@ Klicken Sie auf eine Watchlist-Karte, um die Notizen zu bearbeiten. Das Bearbeit
 
 ### What is the Watchlist?
 
-The Watchlist is your personal observation list for securities you do not yet own but want to keep an eye on. Think of the Watchlist like a shop window: you look at the products and consider whether and when to make a purchase.
+The Watchlist is your personal observation list for securities you do not yet own but want to keep an eye on. Once you buy an asset, it appears in your [[Portfolio]] and the corresponding [[Transaktionen|transactions]] are recorded. Think of the Watchlist like a shop window: you look at the products and consider whether and when to make a purchase.
 
 **Why is a Watchlist useful?**
 
@@ -146,7 +146,7 @@ Click a Watchlist card to edit the notes. The editing window shows:
 
 ### Practical Use Cases
 
-**Investment Planning:** Maria is considering whether to buy NVIDIA. She adds NVDA to the Watchlist and notes: "Buy when RSI below 30 or price below 100 EUR". After 3 weeks she sees that NVIDIA has risen 8%. She decides: "The price is too high for me, I will wait."
+**Investment Planning:** Maria is considering whether to buy NVIDIA. She adds NVDA to the Watchlist and notes: "Buy when RSI below 30 or price below 100 EUR". The [[Asset-Score-Ratings|Asset Score]] and [[Position-Sizing]] analysis help her decide. After 3 weeks she sees that NVIDIA has risen 8%. She decides: "The price is too high for me, I will wait."
 
 **Sector Analysis:** Tim wants to understand how the energy sector performs. He adds Shell, TotalEnergies, and ExxonMobil to the Watchlist and compares their performance over time.
 

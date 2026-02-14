@@ -29,12 +29,12 @@ Jede Empfehlung zeigt: **Assetname (Symbol)**, Aktions-Badge (Kaufen/Verkaufen/H
 Nutzt Anthropics **Opus 4.6** Modell fuer eine vollstaendige Analyse. Das Modell erhaelt einen kompakten Snapshot Ihres Portfolios mit:
 - Portfoliowert, Gewinn/Verlust, Tagesveränderung
 - Top 20 Assets mit Gewichtung, Sektor, Performance
-- Risikokennzahlen (Volatilitaet, Beta, Sharpe, VaR, Max Drawdown, HHI)
-- Marktphase (Bull/Bear/Seitwaerts via 50-SMA/200-SMA auf S&P 500)
-- Algorithmische Empfehlungen und Asset Scores
+- Risikokennzahlen ([[Berechnungsformeln|Volatilitaet, Beta, Sharpe, VaR]], Max Drawdown, [[Berechnungsformeln|HHI]])
+- [[Risiko-Analyse|Marktphase]] (Bull/Bear/Seitwaerts via 50-SMA/200-SMA auf S&P 500)
+- Algorithmische Empfehlungen und [[Asset-Score-Ratings|Asset Scores]]
 - Kommende Earnings und aktive Kursziele
 - Aktuelle Nachrichten (via Yahoo Finance)
-- Watchlist-Assets
+- [[Watchlist]]-Assets
 
 Das KI-Modell wird explizit angewiesen, **konkrete Ticker-Empfehlungen** mit Begruendung zu liefern — mindestens 1 Buy- und 1 Sell-Empfehlung, sortiert nach Dringlichkeit.
 
@@ -49,7 +49,7 @@ Der algorithmische Score bewertet fuenf Dimensionen:
 | Komponente | Gewicht | Quelle |
 |------------|---------|--------|
 | Risiko-Gesundheit | 25% | Invertierte Volatilitaet, Beta, Sharpe Ratio |
-| Diversifikation | 20% | Durchschnittliche Korrelation und HHI |
+| Diversifikation | 20% | Durchschnittliche [[Korrelation]] und [[Berechnungsformeln|HHI]] |
 | Momentum | 20% | Aktuelle Tagesperformance (Sigmoid-Mapping) |
 | Bewertung | 20% | Durchschnittlicher Asset-Bewertungsscore |
 | Fundamentaldaten | 15% | Durchschnittlicher Fundamental-Score |
@@ -65,7 +65,7 @@ Der algorithmische Score bewertet fuenf Dimensionen:
 | Kaufkandidaten | Aus RecommendationService (Portfolio + Watchlist + Discovery) | Kaufen |
 | Uebergewicht | >15% Portfolioanteil + negatives Momentum | Reduzieren |
 
-Zusaetzlich: **Chancen** aus Watchlist-Momentum und Sektor-Diversifikation.
+Zusaetzlich: **Chancen** aus [[Watchlist]]-Momentum und Sektor-Diversifikation.
 
 Ist ein API-Key vorhanden, ergaenzt die KI den Score mit detaillierter Begruendung. Ohne Key erhalten Sie den reinen algorithmischen Report mit konkreten Empfehlungen.
 
@@ -166,12 +166,12 @@ Each recommendation shows: **Asset Name (Symbol)**, action badge (Buy/Sell/Hold/
 Uses Anthropic's **Opus 4.6** model for a comprehensive analysis. The model receives a compact snapshot of your portfolio including:
 - Portfolio value, profit/loss, daily change
 - Top 20 assets with weight, sector, performance
-- Risk metrics (volatility, beta, Sharpe, VaR, max drawdown, HHI)
-- Market phase (Bull/Bear/Sideways via 50-SMA/200-SMA on S&P 500)
-- Algorithmic recommendations and asset scores
+- Risk metrics ([[Berechnungsformeln|volatility, beta, Sharpe, VaR]], max drawdown, [[Berechnungsformeln|HHI]])
+- [[Risiko-Analyse|Market phase]] (Bull/Bear/Sideways via 50-SMA/200-SMA on S&P 500)
+- Algorithmic recommendations and [[Asset-Score-Ratings|asset scores]]
 - Upcoming earnings and active price alerts
 - Current news (via Yahoo Finance)
-- Watchlist assets
+- [[Watchlist]] assets
 
 The AI model is explicitly instructed to deliver **concrete ticker-level recommendations** with reasoning — at least 1 buy and 1 sell recommendation, sorted by urgency.
 
@@ -186,7 +186,7 @@ The algorithmic score evaluates five dimensions:
 | Component | Weight | Source |
 |-----------|--------|--------|
 | Risk Health | 25% | Inverted volatility, beta, Sharpe ratio |
-| Diversification | 20% | Average correlation and HHI |
+| Diversification | 20% | Average [[Korrelation|correlation]] and [[Berechnungsformeln|HHI]] |
 | Momentum | 20% | Current daily performance (sigmoid mapping) |
 | Valuation | 20% | Average asset valuation score |
 | Fundamentals | 15% | Average fundamental score |
@@ -202,7 +202,7 @@ The algorithmic score evaluates five dimensions:
 | Buy candidates | From RecommendationService (portfolio + watchlist + discovery) | Buy |
 | Overweight | >15% portfolio share + negative momentum | Reduce |
 
-Additionally: **Opportunities** from watchlist momentum and sector diversification.
+Additionally: **Opportunities** from [[Watchlist|watchlist]] momentum and sector diversification.
 
 If an API key is available, the AI enhances the score with detailed reasoning. Without a key, you receive the pure algorithmic report with concrete recommendations.
 
