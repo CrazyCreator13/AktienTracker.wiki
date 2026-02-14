@@ -173,6 +173,32 @@ Unlimited assets and full access to all analysis tools: dividend calendar, rebal
 
 ---
 
+## Sicherheit / Security
+
+### Session-Timeout (Automatische Abmeldung)
+
+AktienTracker meldet Sie automatisch ab, wenn Sie die App laengere Zeit nicht benutzen. So schuetzen wir Ihr Konto, falls Sie vergessen, sich abzumelden.
+
+- **Standard:** 60 Minuten Inaktivitaet
+- **Admin-konfigurierbar:** Admins koennen den Timeout im Admin-Panel anpassen (15 / 30 / 60 / 120 / 180 Minuten)
+- **Sofortige Wirkung:** Aenderungen greifen sofort, ohne die App neu zu starten
+- **Deaktivierbar:** Der Session-Timeout kann in den Einstellungen ein- und ausgeschaltet werden
+
+Jede Mausbewegung, Tastatureingabe oder Klick in der App setzt den Timer zurueck. Erst wenn Sie die eingestellte Zeit lang keine Aktion durchfuehren, werden Sie automatisch abgemeldet.
+
+### Session Timeout (Automatic Logout)
+
+AktienTracker automatically logs you out when the app has been inactive for a set period. This protects your account in case you forget to log out.
+
+- **Default:** 60 minutes of inactivity
+- **Admin-configurable:** Admins can adjust the timeout in the Admin Panel (15 / 30 / 60 / 120 / 180 minutes)
+- **Immediate effect:** Changes take effect instantly, no app restart required
+- **Can be disabled:** The session timeout can be toggled on and off in Settings
+
+Every mouse movement, keystroke, or click in the app resets the timer. Only after the configured period of no activity will you be automatically logged out.
+
+---
+
 ## Erste Schritte / Getting Started
 
 ### So starten Sie mit AktienTracker / How to get started
