@@ -18,6 +18,7 @@
 
 ### KI / AI
 - [KI-Investment-Report / AI Report](KI-Investment-Report)
+- [Planspiel / AI Simulation](Planspiel)
 
 ### Bewertung / Ratings
 - [Asset Score & Ratings](Asset-Score-Ratings)
