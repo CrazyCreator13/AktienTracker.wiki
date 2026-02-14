@@ -188,7 +188,7 @@ Here you manage your **Anthropic API key**, which is required for all AI feature
 **Features requiring the API key:**
 - [[KI-Assistent|AI Assistant]] — Chat interface and portfolio analysis
 - [[KI-Investment-Report|AI Investment Report]] — Daily AI report (AI mode and hybrid AI portion)
-- [[Planspiel]] — AI-powered investment simulation
+- [[Planspiel|AI Simulation]] — AI-powered investment simulation
 
 > **Note:** The Hybrid mode of the AI Investment Report works without an API key (purely algorithmic). The AI reasoning is simply skipped.
 
@@ -241,5 +241,5 @@ AktienTracker automatically logs you out when the app has been inactive for a se
 ### Related Pages
 
 - [[KI-Assistent|AI Assistant]] — Chat interface and portfolio analysis with AI
-- [[Planspiel]] — AI investment simulation (requires API key)
+- [[Planspiel|AI Simulation]] — AI investment simulation (requires API key)
 - [[Benutzerprofil|User Profile]] — Manage profile, password, and account

@@ -174,7 +174,7 @@ The AI Assistant saves your previous analyses so you can track development over 
 
 ### Prerequisites
 
-- **Anthropic API key**: Must be configured in Settings (stored in macOS Keychain, see [[Einstellungen]])
+- **Anthropic API key**: Must be configured in Settings (stored in macOS Keychain, see [[Einstellungen|Settings]])
 - **Premium subscription**: The AI Assistant is a Premium feature
 - **Internet connection**: An active connection is required for AI analysis
 
@@ -184,6 +184,6 @@ If no API key is present, the app shows a hint with a direct button to [[Einstel
 
 ### Related Pages
 
-- [[KI-Investment-Report]] — Daily detailed AI report with algorithmic score
-- [[Planspiel]] — AI-powered investment simulation with virtual portfolio
-- [[Einstellungen]] — API key management and AI configuration
+- [[KI-Investment-Report|AI Investment Report]] — Daily detailed AI report with algorithmic score
+- [[Planspiel|AI Simulation]] — AI-powered investment simulation with virtual portfolio
+- [[Einstellungen|Settings]] — API key management and AI configuration

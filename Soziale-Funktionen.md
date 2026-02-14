@@ -146,7 +146,7 @@ Every user has a public profile that can be viewed by others.
 - **Post count**: Number of your published posts
 - **Verification badge**: Blue checkmark for verified users (assigned by admins)
 
-For more details on profile management, see [[Benutzerprofil]].
+For more details on profile management, see [[Benutzerprofil|User Profile]].
 
 ---
 
@@ -170,4 +170,4 @@ After a report, the post is reviewed by a moderator or admin and removed if nece
 
 ### Related Pages
 
-- [[Benutzerprofil]] — Manage profile, avatar, and username
+- [[Benutzerprofil|User Profile]] — Manage profile, avatar, and username

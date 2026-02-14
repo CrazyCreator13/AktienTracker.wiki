@@ -216,4 +216,4 @@ The backup can later be re-imported into AktienTracker — ideal for data backup
 
 ### Related Pages
 
-- [[Transaktionen]] — Manually manage, edit, and delete transactions
+- [[Transaktionen|Transactions]] — Manually manage, edit, and delete transactions
