@@ -36,6 +36,8 @@ Nutzt Anthropics **Opus 4.6** Modell fuer eine vollstaendige Analyse. Das Modell
 - Aktuelle Nachrichten (via Yahoo Finance)
 - [[Watchlist]]-Assets
 
+**Web-Recherche:** Das KI-Modell nutzt automatisch das Anthropic **Web-Search-Tool**, um waehrend der Analyse eigenstaendig im Internet zu recherchieren — aktuelle Nachrichten, Analystenmeinungen, Kursziele und geopolitische Entwicklungen. Die Ergebnisse fliessen nahtlos in den Report ein. Ein "Web-Recherche aktiv"-Badge in der View zeigt an, dass diese Funktion aktiv ist. Maximal **5 Web-Suchen** pro Analyse.
+
 Das KI-Modell wird explizit angewiesen, **konkrete Ticker-Empfehlungen** mit Begruendung zu liefern — mindestens 1 Buy- und 1 Sell-Empfehlung, sortiert nach Dringlichkeit.
 
 **Benötigt:** Anthropic API-Key (sicher im macOS-Schlüsselbund gespeichert, konfigurierbar in den [Einstellungen](#api-key--einstellungen))
@@ -96,6 +98,7 @@ Der Report aggregiert Daten aus folgenden Quellen:
 - **EarningsService** — Kommende Earnings
 - **AlertService** — Aktive Kursziele
 - **YahooService** — Aktuelle Nachrichten
+- **Anthropic Web Search** — Echtzeit-Web-Recherche waehrend der KI-Analyse (Nachrichten, Analystenmeinungen, Kursziele)
 
 ### Berechnete Risikokennzahlen
 
@@ -123,7 +126,7 @@ Frisch berechnet aus 3-Monats-Daten (Top 10 Assets):
 - **Tages-Cache:** Ein Report pro Tag wird gecacht. Erneutes Oeffnen am selben Tag zeigt das gecachte Ergebnis.
 - **Kein Auto-Run:** Die Analyse startet nur per Klick auf "Analyse starten" — keine unerwarteten API-Kosten.
 - **Token-Budget:** ~3-5K Input-Token, ~8K Output-Token pro Analyse
-- **6 Fortschrittsmeldungen** waehrend der Analyse (animiert)
+- **7 Fortschrittsmeldungen** waehrend der Analyse (animiert, inkl. "Recherchiere aktuelle Marktdaten im Web...")
 
 ---
 
@@ -172,6 +175,8 @@ Uses Anthropic's **Opus 4.6** model for a comprehensive analysis. The model rece
 - Upcoming earnings and active price alerts
 - Current news (via Yahoo Finance)
 - [[Watchlist]] assets
+
+**Web Research:** The AI model automatically uses Anthropic's **web search tool** to independently research the internet during analysis — current news, analyst opinions, price targets, and geopolitical developments. Results are seamlessly integrated into the report. A "Web-Recherche aktiv" badge in the view indicates this feature is active. Up to **5 web searches** per analysis.
 
 The AI model is explicitly instructed to deliver **concrete ticker-level recommendations** with reasoning — at least 1 buy and 1 sell recommendation, sorted by urgency.
 
@@ -233,6 +238,7 @@ The report aggregates data from the following sources:
 - **EarningsService** — Upcoming earnings
 - **AlertService** — Active price alerts
 - **YahooService** — Current news
+- **Anthropic Web Search** — Real-time web research during AI analysis (news, analyst opinions, price targets)
 
 ### Computed Risk Metrics
 
@@ -260,7 +266,7 @@ Freshly computed from 3-month data (top 10 assets):
 - **Daily cache:** One report per day is cached. Reopening on the same day shows the cached result.
 - **No auto-run:** Analysis only starts on click "Start Analysis" — no unexpected API costs.
 - **Token budget:** ~3-5K input tokens, ~8K output tokens per analysis
-- **6 progress messages** during analysis (animated)
+- **7 progress messages** during analysis (animated, incl. "Recherchiere aktuelle Marktdaten im Web...")
 
 ---
 

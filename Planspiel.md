@@ -27,7 +27,7 @@ Das **Planspiel** ist eine KI-gesteuerte Investment-Simulation, in der zwei virt
 ### Funktionsweise
 
 1. **Planspiel starten** — Klont Ihr echtes [[Portfolio]] (alle Positionen und Werte)
-2. **Zug anfordern** — Die KI (Opus 4.6) analysiert Ihr virtuelles Portfolio und den Marktkontext
+2. **Zug anfordern** — Die KI (Opus 4.6) analysiert Ihr virtuelles Portfolio, den Marktkontext und recherchiert aktuelle Marktdaten via Web-Search
 3. **Vorschlag pruefen** — Sie sehen konkrete Kauf-/Verkaufsvorschlaege mit Begruendung
 4. **Bestaetigen oder Ablehnen** — Der Vorschlag wird nur bei Bestaetigung ausgefuehrt
 5. **Vergleichen** — Performance-Chart zeigt Echtes Depot vs. KI-Portfolio vs. Gewinn-Portfolio
@@ -114,6 +114,12 @@ Das Planspiel hat einen eigenen Sidebar-Eintrag (Icon: Gamecontroller) unterhalb
 
 ---
 
+### Web-Recherche
+
+Die KI nutzt automatisch das Anthropic **Web-Search-Tool**, um vor jedem Zug aktuelle Kurse, Nachrichten und Analystenmeinungen zu recherchieren. So basieren die Vorschlaege nicht nur auf den bereitgestellten Snapshot-Daten, sondern auf **aktuellen Marktinformationen**. Maximal **3 Web-Suchen** pro Zug (kosteneffizient).
+
+---
+
 ### Voraussetzungen
 
 - **Anthropic API-Key** muss in den Einstellungen hinterlegt sein
@@ -148,7 +154,7 @@ The **Planspiel** (Game Plan) is an AI-powered investment simulation where two v
 ### How It Works
 
 1. **Start Simulation** — Clones your real [[Portfolio|portfolio]] (all positions and values)
-2. **Request Move** — AI (Opus 4.6) analyzes your virtual portfolio and market context
+2. **Request Move** — AI (Opus 4.6) analyzes your virtual portfolio, market context, and researches current market data via web search
 3. **Review Proposal** — View concrete buy/sell proposals with reasoning
 4. **Confirm or Reject** — Proposal is only executed upon confirmation
 5. **Compare** — Performance chart shows Real Portfolio vs. AI Portfolio vs. Profit Portfolio
@@ -215,6 +221,12 @@ The AI considers available cash when creating trade proposals. Buys that would e
 ### Reset
 
 The "Reset" button resets the virtual portfolio to the current state of your real portfolio. Move history is preserved for comparison.
+
+---
+
+### Web Research
+
+The AI automatically uses Anthropic's **web search tool** to research current prices, news, and analyst opinions before each move. This ensures proposals are based not only on the provided snapshot data, but on **up-to-date market information**. Up to **3 web searches** per move (cost-efficient).
 
 ---
 
