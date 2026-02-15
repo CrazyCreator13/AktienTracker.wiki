@@ -82,7 +82,11 @@ Der Modus wird sofort angewendet — kein Neustart erforderlich.
 
 ---
 
-### Zuruecksetzen
+### Gefahrenzone
+
+In dieser Sektion finden Sie destruktive Aktionen, die mit Vorsicht verwendet werden sollten.
+
+#### Einstellungen zuruecksetzen
 
 Setzen Sie alle Einstellungen auf ihre Standardwerte zurueck. Dies betrifft:
 - Benachrichtigungs-Praeferenzen
@@ -90,7 +94,25 @@ Setzen Sie alle Einstellungen auf ihre Standardwerte zurueck. Dies betrifft:
 - Analyse-Daten und Absturzberichte
 - Erscheinungsbild
 
-> **Wichtig:** Der API-Key und Ihre Portfolio-Daten werden durch das Zuruecksetzen der Einstellungen **nicht** geloescht. Fuer das Loeschen von Portfolio-Daten siehe [[Benutzerprofil]].
+> **Hinweis:** Der API-Key und Ihre Portfolio-Daten werden durch das Zuruecksetzen der Einstellungen **nicht** geloescht.
+
+#### Portfolio zuruecksetzen
+
+Diese Option loescht **alle Assets und Transaktionen** aus Ihrem Portfolio. Ihr Benutzerkonto, Ihre Einstellungen und Ihre Community-Daten (Posts, Follower) bleiben erhalten.
+
+**Was wird geloescht?**
+- Alle Assets (Aktien, ETFs, Krypto)
+- Alle Transaktionen (Kaeufe, Verkaeufe, Dividenden, Boni)
+- Watchlist-Eintraege
+- Kursalarme
+
+**Was bleibt erhalten?**
+- Ihr Benutzerkonto
+- Einstellungen und Praeferenzen
+- Community-Beitraege und Follower
+- Abonnement-Status
+
+> **Warnung:** Diese Aktion kann nicht rueckgaengig gemacht werden. Erstellen Sie vorher ein [[Import-Export|JSON-Backup]].
 
 ---
 
@@ -205,7 +227,11 @@ The mode is applied immediately — no restart required.
 
 ---
 
-### Reset
+### Danger Zone
+
+This section contains destructive actions that should be used with caution.
+
+#### Reset Settings
 
 Reset all settings to their default values. This affects:
 - Notification preferences
@@ -213,7 +239,25 @@ Reset all settings to their default values. This affects:
 - Analytics data and crash reports
 - Appearance
 
-> **Important:** The API key and your portfolio data are **not** deleted when resetting settings. To delete portfolio data, see [[Benutzerprofil|User Profile]].
+> **Note:** The API key and your portfolio data are **not** deleted when resetting settings.
+
+#### Reset Portfolio
+
+This option deletes **all assets and transactions** from your portfolio. Your user account, settings, and community data (posts, followers) are preserved.
+
+**What is deleted?**
+- All assets (stocks, ETFs, crypto)
+- All transactions (buys, sells, dividends, bonuses)
+- Watchlist entries
+- Price alerts
+
+**What is preserved?**
+- Your user account
+- Settings and preferences
+- Community posts and followers
+- Subscription status
+
+> **Warning:** This action cannot be undone. Create a [[Import-Export|JSON backup]] first.
 
 ---
 

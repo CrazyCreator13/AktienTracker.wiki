@@ -59,23 +59,7 @@ Wenn Sie Ihr Passwort vergessen haben oder es aendern moechten:
 
 ---
 
-### Portfolio zuruecksetzen
-
-Diese Option loescht **alle Assets und Transaktionen** aus Ihrem Portfolio. Ihr Benutzerkonto, Ihre Einstellungen und Ihre Community-Daten (Posts, Follower) bleiben erhalten.
-
-**Was wird geloescht?**
-- Alle Assets (Aktien, ETFs, Krypto)
-- Alle Transaktionen (Kaeufe, Verkaeufe, Dividenden, Boni)
-- Watchlist-Eintraege
-- Kursalarme
-
-**Was bleibt erhalten?**
-- Ihr Benutzerkonto
-- Einstellungen und Praeferenzen
-- Community-Beitraege und Follower
-- Abonnement-Status
-
-> **Warnung:** Diese Aktion kann nicht rueckgaengig gemacht werden. Erstellen Sie vorher ein [[Import-Export|JSON-Backup]].
+> **Hinweis:** Die Funktion "Portfolio zuruecksetzen" befindet sich jetzt in den [[Einstellungen]] unter "Gefahrenzone".
 
 ---
 
@@ -209,23 +193,7 @@ If you have forgotten your password or want to change it:
 
 ---
 
-### Reset Portfolio
-
-This option deletes **all assets and transactions** from your portfolio. Your user account, settings, and community data (posts, followers) are preserved.
-
-**What is deleted?**
-- All assets (stocks, ETFs, crypto)
-- All transactions (buys, sells, dividends, bonuses)
-- Watchlist entries
-- Price alerts
-
-**What is preserved?**
-- Your user account
-- Settings and preferences
-- Community posts and followers
-- Subscription status
-
-> **Warning:** This action cannot be undone. Create a [[Import-Export|JSON backup]] first.
+> **Note:** The "Reset Portfolio" function has been moved to [[Einstellungen|Settings]] under "Danger Zone".
 
 ---
 
