@@ -69,6 +69,32 @@ Vorgeschlagene Trades koennen direkt als [[Transaktionen|Transaktion]] ausgefueh
 
 Die optimalen Sektorgewichte aus der [[Risiko-Analyse]] (Sektor-Rotation) koennen direkt als Rebalancing-Ziele uebernommen werden. Ueber den "Exportieren"-Button in der Sektor-Rotation werden die phasenoptimalen Gewichte als Soll-Allokation im Sektor-Modus gesetzt.
 
+### Automatische Rebalancing-Alerts
+
+Wenn sich Kurse aendern, verschiebt sich die Portfolio-Allokation. Die App kann Sie automatisch benachrichtigen, wenn die Abweichung einen Schwellwert ueberschreitet.
+
+**So aktivieren Sie Alerts:**
+
+1. Setzen Sie zuerst Ziel-Allokationen (siehe oben)
+2. Sobald Ziele gesetzt sind, erscheint in der Aktionsleiste ein **Abweichungsalert-Toggle** (Glocken-Symbol)
+3. Aktivieren Sie den Toggle — ein Alert wird fuer den aktuellen Modus (Sektor/Region/Asset-Typ) erstellt
+4. Waehlen Sie den **Schwellwert** ueber den Picker: ±5%, ±10%, ±15% oder ±20%
+
+**Wie funktioniert es?**
+
+| Aspekt | Details |
+|--------|---------|
+| **Pruefzeitpunkt** | Nach jedem Marktdaten-Refresh (automatisch bei App-Nutzung) |
+| **Berechnung** | Groesste absolute Abweichung zwischen Ist- und Soll-Allokation wird ermittelt |
+| **Schwellwert** | Abweichung muss den gewaehlten Wert (in Prozentpunkten) ueberschreiten |
+| **Benachrichtigung** | macOS System-Notification + In-App-Toast mit Details |
+| **Cooldown** | Maximal 1 Benachrichtigung pro 24 Stunden (verhindert Spam bei dauerhafter Drift) |
+| **Wiederholend** | Der Alert bleibt aktiv und prueft bei jedem Update erneut |
+
+**Beispiel-Benachrichtigung:** "Sektor: Technology +8.3% — Ziel: 25%, Aktuell: 33.3%"
+
+**Pro Modus ein Alert:** Sie koennen fuer Sektor, Region und Asset-Typ jeweils einen eigenen Alert mit individuellem Schwellwert setzen. Beim Wechsel des Modus zeigt der Toggle den Status des jeweiligen Alerts.
+
 ---
 
 ### Attribution -- Wer hat wie viel zum Gewinn beigetragen?
@@ -187,6 +213,32 @@ Suggested trades can be directly executed as [[Transaktionen|transactions]].
 #### Sector Rotation Export
 
 The optimal sector weights from [[Risiko-Analyse|Risk Analysis]] (Sector Rotation) can be directly imported as rebalancing targets. The "Export" button in Sector Rotation sets the phase-optimal weights as target allocation in sector mode.
+
+### Automatic Rebalancing Alerts
+
+When prices change, your portfolio allocation shifts. The app can automatically notify you when the deviation exceeds a threshold.
+
+**How to activate alerts:**
+
+1. First set target allocations (see above)
+2. Once targets are set, a **deviation alert toggle** (bell icon) appears in the action bar
+3. Activate the toggle — an alert is created for the current mode (sector/region/asset type)
+4. Choose the **threshold** via the picker: ±5%, ±10%, ±15%, or ±20%
+
+**How does it work?**
+
+| Aspect | Details |
+|--------|---------|
+| **Check timing** | After every market data refresh (automatic during app usage) |
+| **Calculation** | Largest absolute deviation between current and target allocation is determined |
+| **Threshold** | Deviation must exceed the chosen value (in percentage points) |
+| **Notification** | macOS system notification + in-app toast with details |
+| **Cooldown** | Maximum 1 notification per 24 hours (prevents spam during persistent drift) |
+| **Repeating** | The alert stays active and checks again on every update |
+
+**Example notification:** "Sector: Technology +8.3% — Target: 25%, Current: 33.3%"
+
+**One alert per mode:** You can set a separate alert with individual threshold for sector, region, and asset type. When switching modes, the toggle shows the status of the respective alert.
 
 ---
 
