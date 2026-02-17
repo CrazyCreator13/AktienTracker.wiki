@@ -2,7 +2,7 @@
 
 ## Deutsch
 
-Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie besteht aus fuenf Modulen: Monte-Carlo-Simulation, Risikobudget, Backtest, Sektor-Backtest und Sektor-Rotation. Alle sind **Premium-Features**.
+Die Risiko-Analyse ist die umfassendste Analyse-Suite in AktienTracker. Sie besteht aus sechs Modulen: Monte-Carlo-Simulation, Risikobudget, Backtest, Sektor-Backtest, Sektor-Rotation und Historische Risiko-Allokation. Alle sind **Premium-Features**.
 
 **Warum brauchen Sie Risiko-Analyse?** Viele Anleger schauen nur auf die Rendite: "Mein Portfolio hat 12% gemacht -- toll!" Aber das ist nur die halbe Wahrheit. Die andere Haelfte ist das Risiko: Wie wahrscheinlich ist es, dass Ihr Portfolio 20% oder mehr verliert? Koennte ein Crash Ihren Ruhestand gefaehrden? Die Risiko-Analyse beantwortet genau diese Fragen -- mit wissenschaftlichen Methoden, die auch professionelle Fondsmanager verwenden.
 
@@ -155,9 +155,30 @@ Der VIX (Volatility Index) misst die erwartete Marktschwankung der naechsten 30 
 
 ---
 
+### Historische Risiko-Allokation -- Wie hat sich Ihr Risikoprofil entwickelt?
+
+**Was ist die Historische Risiko-Allokation?** Die anderen Risiko-Module zeigen Ihnen eine Momentaufnahme -- wie Ihr Portfolio *jetzt* aussieht. Aber wie hat sich Ihre Risikoverteilung ueber die Zeit veraendert? Sind Sie schrittweise aggressiver geworden, ohne es zu merken? Oder haben Sie konsequent Ihr Ziel verfolgt? Die Historische Risiko-Allokation beantwortet diese Fragen.
+
+**Wie funktioniert es?** Bei jeder Risikobudget-Berechnung (Tab "Uebersicht") wird automatisch ein Snapshot gespeichert. Dieser enthaelt die prozentuale Verteilung Ihres Portfolios auf die drei Risikokategorien (Konservativ, Moderat, Aggressiv). Pro Tag wird maximal ein Snapshot gespeichert (spaetere Berechnungen am selben Tag ueberschreiben den vorherigen).
+
+**Multi-Line-Chart:** Das Herzwerk der Ansicht ist ein Liniendiagramm mit drei farbigen Linien:
+- **Gruen:** Anteil konservativer Positionen (z.B. Anleihen-ETFs, Gold)
+- **Gelb:** Anteil moderater Positionen (z.B. Blue-Chip-Aktien)
+- **Rot:** Anteil aggressiver Positionen (z.B. Krypto, Growth-Aktien)
+
+Zusaetzlich zeigen **gestrichelte Ziellinien** Ihre eingestellten Zielwerte fuer jede Kategorie. So sehen Sie sofort, ob Ihre tatsaechliche Verteilung vom Ziel abweicht und wie sich diese Abweichung ueber die Zeit entwickelt hat.
+
+**Zeitraum-Filter:** Waehlen Sie den gewuenschten Zeitraum: 4 Wochen, 3 Monate, 6 Monate, 1 Jahr oder Max (alle verfuegbaren Daten).
+
+**Zusammenfassungskarten:** Zwei KPI-Karten zeigen die Anzahl der gespeicherten Datenpunkte und das Datum des letzten Snapshots.
+
+**Praxisbeispiel:** Peter hat vor 6 Monaten sein Risikoprofil auf 40% Konservativ / 35% Moderat / 25% Aggressiv eingestellt. Die Historische Risiko-Allokation zeigt: Durch Kursgewinne bei seinen Krypto-Positionen ist der aggressive Anteil auf 38% gestiegen, waehrend der konservative Anteil auf 28% geschrumpft ist. Die gestrichelten Ziellinien machen die Abweichung deutlich sichtbar -- Zeit fuer ein [[Rebalancing-Attribution|Rebalancing]].
+
+---
+
 ## English
 
-The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It consists of five modules: Monte Carlo Simulation, Risk Budget, Backtest, Sector Backtest, and Sector Rotation. All are **Premium features**.
+The Risk Analysis is the most comprehensive analysis suite in AktienTracker. It consists of six modules: Monte Carlo Simulation, Risk Budget, Backtest, Sector Backtest, Sector Rotation, and Historical Risk Allocation. All are **Premium features**.
 
 **Why do you need Risk Analysis?** Many investors only look at returns: "My portfolio made 12% -- great!" But that is only half the story. The other half is risk: How likely is it that your portfolio loses 20% or more? Could a crash endanger your retirement? The Risk Analysis answers exactly these questions -- using scientific methods that professional fund managers also use.
 
@@ -303,6 +324,27 @@ The VIX (Volatility Index) measures expected market fluctuation for the next 30 
 - **VIX > 30:** Panic -- extreme fear in the market, strongly defensive positioning recommended
 
 **Allocation Comparison:** A table shows your current sector distribution directly alongside the optimal distribution for the current market phase. Deviations are color-coded: green = well positioned, red = significantly deviating. Use [[Rebalancing-Attribution|Rebalancing]] to adjust your portfolio to the optimal allocation.
+
+---
+
+### Historical Risk Allocation -- How Has Your Risk Profile Evolved?
+
+**What is the Historical Risk Allocation?** The other risk modules show you a snapshot -- what your portfolio looks like *right now*. But how has your risk distribution changed over time? Have you gradually become more aggressive without noticing? Or have you consistently pursued your target? The Historical Risk Allocation answers these questions.
+
+**How does it work?** Every time a risk budget calculation is performed (tab "Uebersicht"), a snapshot is automatically saved. It contains the percentage distribution of your portfolio across the three risk categories (Conservative, Moderate, Aggressive). Only one snapshot per day is stored (later calculations on the same day overwrite the previous one).
+
+**Multi-Line Chart:** The core of the view is a line chart with three colored lines:
+- **Green:** Share of conservative positions (e.g., bond ETFs, gold)
+- **Yellow:** Share of moderate positions (e.g., blue-chip stocks)
+- **Red:** Share of aggressive positions (e.g., crypto, growth stocks)
+
+Additionally, **dashed target lines** show your configured target values for each category. This lets you instantly see whether your actual distribution deviates from the target and how that deviation has developed over time.
+
+**Time Range Filter:** Select your desired time period: 4 weeks, 3 months, 6 months, 1 year, or Max (all available data).
+
+**Summary Cards:** Two KPI cards show the number of stored data points and the date of the last snapshot.
+
+**Practical Example:** Peter set his risk profile to 40% Conservative / 35% Moderate / 25% Aggressive six months ago. The Historical Risk Allocation shows: due to price gains in his crypto positions, the aggressive share has risen to 38%, while the conservative share has shrunk to 28%. The dashed target lines make the deviation clearly visible -- time for [[Rebalancing-Attribution|Rebalancing]].
 
 ---
 
