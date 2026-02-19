@@ -182,6 +182,8 @@ Das JSON-Backup sichert **alle** Ihre Daten in einem einzigen JSON-Dokument:
 
 Das Backup kann spaeter wieder in AktienTracker importiert werden — ideal fuer die Datensicherung oder den Umzug auf einen neuen Mac.
 
+**Hinweis:** Einstellungen wie API-Keys und Praeferenzen werden im Backup gespeichert und koennen ueber [[Einstellungen]] verwaltet werden.
+
 ---
 
 ### Verwandte Seiten
@@ -371,6 +373,8 @@ The JSON backup saves **all** your data in a single JSON document:
 - Notes and custom data
 
 The backup can later be re-imported into AktienTracker — ideal for data backup or migrating to a new Mac.
+
+**Note:** [[Einstellungen|Settings]] like API keys and preferences are saved in the backup and can be managed via Settings.
 
 ---
 

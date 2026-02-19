@@ -464,9 +464,9 @@ Aktueller Kurs: 185 EUR
 - **Realisierter G/V:** Basiert auf tatsaechlich durchgefuehrten Verkaeufen. Dieses Geld ist "sicher" auf Ihrem Konto.
 
 **Wo in der App:**
-- Portfolio-Uebersicht (G/V EUR und G/V % Spalten)
+- [[Portfolio|Portfolio-Uebersicht]] (G/V EUR und G/V % Spalten)
 - Asset-Details
-- Dashboard (Gesamtperformance)
+- [[Dashboard]] (Gesamtperformance)
 - [[Rebalancing-Attribution|Attribution]] (Gewinnbeitraege pro Asset/Sektor/Region)
 
 ---
