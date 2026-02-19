@@ -57,12 +57,6 @@ Wenn Sie Ihr Passwort vergessen haben oder es aendern moechten:
 
 > **Hinweis:** Der Zuruecksetzungslink ist zeitlich begrenzt gueltig. Pruefen Sie auch Ihren Spam-Ordner, falls die E-Mail nicht ankommt.
 
----
-
-> **Hinweis:** Die Funktion "Portfolio zuruecksetzen" befindet sich jetzt in den [[Einstellungen]] unter "Gefahrenzone".
-
----
-
 ### DSGVO-Funktionen
 
 AktienTracker ist vollstaendig DSGVO-konform und bietet Ihnen alle gesetzlich garantierten Rechte.
@@ -199,12 +193,6 @@ If you have forgotten your password or want to change it:
 4. Set a new password
 
 > **Note:** The reset link is valid for a limited time. Also check your spam folder if the email does not arrive.
-
----
-
-> **Note:** The "Reset Portfolio" function has been moved to [[Einstellungen|Settings]] under "Danger Zone".
-
----
 
 ### GDPR Functions
 
