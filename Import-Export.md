@@ -91,6 +91,9 @@ Der Trade Republic Import nutzt das Open-Source-Tool **pytr**, um Transaktionen 
 - **Klickbare Filter-Badges** auf den Summary-Cards (Importierbar, Duplikate, Uebersprungen, Kein Symbol) — Klick filtert die Tabelle
 - **Editierbare Zellen**: Symbol, Name, Stueck, Preis und Gebuehren koennen vor dem Import korrigiert werden
 - Symbol-Korrektur aendert den Status automatisch (Kein Symbol → Bereit) und speichert das ISIN-Mapping fuer zukuenftige Importe
+- **Symbol-Validierung**: Nur alphanumerische Zeichen, Punkte und Bindestriche erlaubt (max. 10 Zeichen) — ungueltige Eingaben werden abgelehnt
+- **0-Shares-Schutz**: Kauf/Verkauf mit 0 Anteilen werden beim Import automatisch uebersprungen
+- **Negativ-Schutz**: Negative Werte in editierbaren Zellen (Stueck, Preis, Gebuehren) werden auf 0 korrigiert
 - **Zurueck-Button** zur Aktionsauswahl ohne erneuten Login
 
 **CSV-Format (pytr):**
@@ -226,6 +229,9 @@ The Trade Republic Import uses the open-source tool **pytr** to export transacti
 - **Clickable filter badges** on summary cards (Importable, Duplicates, Skipped, No Symbol) — click to filter the table
 - **Editable cells**: Symbol, Name, Shares, Price, and Fees can be corrected before import
 - Symbol correction automatically changes status (No Symbol → Ready) and saves the ISIN mapping for future imports
+- **Symbol validation**: Only alphanumeric characters, dots, and hyphens allowed (max 10 characters) — invalid input is rejected
+- **Zero-shares protection**: Buy/sell transactions with 0 shares are automatically skipped during import
+- **Negative value protection**: Negative values in editable cells (shares, price, fees) are corrected to 0
 - **Back button** to return to action selection without re-login
 
 **CSV format (pytr):**
