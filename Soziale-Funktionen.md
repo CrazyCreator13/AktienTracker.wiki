@@ -31,7 +31,7 @@ Die Timeline ist das Herzstück der sozialen Funktionen. Hier sehen Sie Beitraeg
 
 **Moderation-Workflow:**
 1. **Report**: Nutzer melden einen Beitrag oder Kommentar ueber das Melde-System
-2. **Review**: Moderator oder Admin prueft die Meldung in der Moderation-View
+2. **Review**: Moderator oder Admin prueft die Meldung in der [[Admin-Moderation|Moderation-View]]
 3. **Action**: Entscheidung treffen — Inhalt loeschen, Nutzer warnen, oder Nutzer bannen
 4. **Log**: Jede Aktion wird in Firestore `moderationLog` Collection protokolliert mit Timestamp, Moderator-ID, Aktion und Begruendung
 
@@ -124,7 +124,7 @@ The timeline is the heart of the social features. Here you see posts from users 
 
 **Moderation workflow:**
 1. **Report**: Users report a post or comment via the reporting system
-2. **Review**: Moderator or admin reviews the report in the Moderation view
+2. **Review**: Moderator or admin reviews the report in the [[Admin-Moderation|Moderation view]]
 3. **Action**: Make a decision — delete content, warn user, or ban user
 4. **Log**: Every action is logged in Firestore `moderationLog` collection with timestamp, moderator ID, action, and reasoning
 

@@ -231,7 +231,7 @@ Die KI nutzt automatisch das Anthropic **Web-Search-Tool**, um vor jedem Zug akt
 
 ### Voraussetzungen
 
-- **Anthropic API-Key** muss in den Einstellungen hinterlegt sein
+- **Anthropic API-Key** muss in den [[Einstellungen]] hinterlegt sein
 - **Mindestens ein Asset** im echten Portfolio
 
 ---
@@ -450,5 +450,5 @@ The AI automatically uses Anthropic's **web search tool** to research current pr
 
 ### Prerequisites
 
-- **Anthropic API Key** must be configured in Settings
+- **Anthropic API Key** must be configured in [[Einstellungen|Settings]]
 - **At least one asset** in your real portfolio

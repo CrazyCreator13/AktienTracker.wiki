@@ -127,7 +127,7 @@ Beim Oeffnen einer Transaktion im Bearbeitungsformular wird ein gelber Banner an
 - **Bearbeiten:** Klicken Sie auf eine bestehende Transaktion, um alle Felder zu aendern.
 - **Loeschen:** Entfernen Sie eine Transaktion dauerhaft (mit Bestaetigungsdialog).
 - **Export:** Exportieren Sie alle Transaktionsdaten.
-- **PDF-Import:** Importieren Sie Transaktionen aus Broker-Abrechnungen im PDF-Format.
+- **[[Import-Export|PDF-Import]]:** Importieren Sie Transaktionen aus Broker-Abrechnungen im PDF-Format.
 
 ### Beispiel: Einen Kauf eintragen
 
@@ -272,7 +272,7 @@ When opening a transaction in the edit form, a yellow banner is displayed if you
 - **Edit:** Click an existing transaction to change all fields.
 - **Delete:** Permanently remove a transaction (with confirmation dialog).
 - **Export:** Export all transaction data.
-- **PDF Import:** Import transactions from broker statements in PDF format.
+- **[[Import-Export|PDF Import]]:** Import transactions from broker statements in PDF format.
 
 ### Example: Entering a Purchase
 

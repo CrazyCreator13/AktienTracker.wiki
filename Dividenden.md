@@ -158,4 +158,4 @@ The reinvestment planner shows:
 
 ---
 
-*Dieses Feature ist Teil des Premium-Abonnements. / This feature is part of the Premium subscription.*
+*Dieses Feature ist Teil des [[Subscription|Premium-Abonnements]]. / This feature is part of the [[Subscription|Premium subscription]].*

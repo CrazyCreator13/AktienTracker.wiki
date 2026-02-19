@@ -103,23 +103,23 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Soziale Funktionen](Soziale-Funktionen)** -- Community-Timeline mit 5 Post-Typen, Direktnachrichten, oeffentliche Profile, Follow-System und Melde-System
 
 ### Admin & Moderation
-- **Admin Panel** -- Nutzer-Verwaltung (Rollen, Ban/Unban), Datenbank-Management, PayPal-Konfiguration, Abo-Verwaltung
-- **Moderation** -- Gemeldete Inhalte verwalten (Posts/Kommentare/Nachrichten), Nutzer warnen/bannen, Moderations-Log
+- **[[Admin-Moderation|Admin Panel]]** -- Nutzer-Verwaltung (Rollen, Ban/Unban), Datenbank-Management, PayPal-Konfiguration, Abo-Verwaltung
+- **[[Admin-Moderation|Moderation]]** -- Gemeldete Inhalte verwalten (Posts/Kommentare/Nachrichten), Nutzer warnen/bannen, Moderations-Log
 
 ### Hintergrund-Dienst & Automatisierung
-- **Menueleisten-App** -- Laeuft im Hintergrund, zeigt Tagesperformance + letzter Lauf
-- **Wake-Events** -- Bis zu 5 konfigurierbare Zeiten fuer automatische Mac-Wake-ups (IOKit)
-- **Hintergrund-Aufgaben** -- Marktdaten-Updates, Rebalancing-Alerts, Risiko-Snapshots, Planspiel-Performance
-- **Auto-Play** -- Automatische KI-Trade-Ausfuehrung zu konfigurierten Zeiten (60s Countdown-Overlay)
+- **[[Hintergrund-Dienst|Menueleisten-App]]** -- Laeuft im Hintergrund, zeigt Tagesperformance + letzter Lauf
+- **[[Hintergrund-Dienst|Wake-Events]]** -- Bis zu 5 konfigurierbare Zeiten fuer automatische Mac-Wake-ups (IOKit)
+- **[[Hintergrund-Dienst|Hintergrund-Aufgaben]]** -- Marktdaten-Updates, Rebalancing-Alerts, Risiko-Snapshots, Planspiel-Performance
+- **[[Hintergrund-Dienst|Auto-Play]]** -- Automatische KI-Trade-Ausfuehrung zu konfigurierten Zeiten (60s Countdown-Overlay)
 
 ### Konto
 - **[Benutzerprofil](Benutzerprofil)** -- Profil- und Avatar-Verwaltung, Abo-Tiers, DSGVO-konformer Datenexport und Kontoloeschung
 - **[Einstellungen](Einstellungen)** -- Benachrichtigungen, Erscheinungsbild, KI-Konfiguration (API-Key), Session-Timeout, Hintergrund-Dienste
 
 ### Authentifizierung & Sicherheit
-- **5-Tier-Rollen-System** -- user / plus / premium / moderator / admin
-- **Session-Timeout** -- Automatische Abmeldung nach Inaktivitaet (konfigurierbar: 15-180 Min)
-- **Subscription-System** -- 4 Abo-Plaene (Plus/Premium monatlich/jaehrlich), PayPal-Integration
+- **[[Login-Authentifizierung|5-Tier-Rollen-System]]** -- user / plus / premium / moderator / admin
+- **[[Login-Authentifizierung|Session-Timeout]]** -- Automatische Abmeldung nach Inaktivitaet (konfigurierbar: 15-180 Min)
+- **[[Subscription]]** -- 4 Abo-Plaene (Plus/Premium monatlich/jaehrlich), PayPal-Integration
 
 ### Referenz
 - **[Berechnungsformeln](Berechnungsformeln)** -- Alle 20 mathematischen Formeln ausfuehrlich erklaert mit Beispielen
@@ -157,23 +157,23 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Social Features](Soziale-Funktionen)** -- Community timeline with 5 post types, direct messages, public profiles, follow system, and reporting system
 
 ### Admin & Moderation
-- **Admin Panel** -- User management (roles, ban/unban), database management, PayPal configuration, subscription management
-- **Moderation** -- Manage reported content (posts/comments/messages), warn/ban users, moderation log
+- **[[Admin-Moderation|Admin Panel]]** -- User management (roles, ban/unban), database management, PayPal configuration, subscription management
+- **[[Admin-Moderation|Moderation]]** -- Manage reported content (posts/comments/messages), warn/ban users, moderation log
 
 ### Background Service & Automation
-- **Menu Bar App** -- Runs in background, shows daily performance + last run timestamp
-- **Wake Events** -- Up to 5 configurable times for automatic Mac wake-ups (IOKit)
-- **Background Tasks** -- Market data updates, rebalancing alerts, risk snapshots, simulation performance
-- **Auto-Play** -- Automatic AI trade execution at configured times (60s countdown overlay)
+- **[[Hintergrund-Dienst|Menu Bar App]]** -- Runs in background, shows daily performance + last run timestamp
+- **[[Hintergrund-Dienst|Wake Events]]** -- Up to 5 configurable times for automatic Mac wake-ups (IOKit)
+- **[[Hintergrund-Dienst|Background Tasks]]** -- Market data updates, rebalancing alerts, risk snapshots, simulation performance
+- **[[Hintergrund-Dienst|Auto-Play]]** -- Automatic AI trade execution at configured times (60s countdown overlay)
 
 ### Account
 - **[User Profile](Benutzerprofil)** -- Profile and avatar management, subscription tiers, GDPR-compliant data export and account deletion
 - **[Settings](Einstellungen)** -- Notifications, appearance, AI configuration (API key), session timeout, background services
 
 ### Authentication & Security
-- **5-Tier Role System** -- user / plus / premium / moderator / admin
-- **Session Timeout** -- Automatic logout after inactivity (configurable: 15-180 min)
-- **Subscription System** -- 4 subscription plans (Plus/Premium monthly/yearly), PayPal integration
+- **[[Login-Authentifizierung|5-Tier Role System]]** -- user / plus / premium / moderator / admin
+- **[[Login-Authentifizierung|Session Timeout]]** -- Automatic logout after inactivity (configurable: 15-180 min)
+- **[[Subscription]]** -- 4 subscription plans (Plus/Premium monthly/yearly), PayPal integration
 
 ### Reference
 - **[Calculation Formulas](Berechnungsformeln)** -- All 20 mathematical formulas explained in detail with examples

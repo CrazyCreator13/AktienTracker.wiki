@@ -40,7 +40,7 @@ Nutzt Anthropics **Opus 4.6** Modell fuer eine vollstaendige Analyse. Das Modell
 
 Das KI-Modell wird explizit angewiesen, **konkrete Ticker-Empfehlungen** mit Begruendung zu liefern — mindestens 1 Buy- und 1 Sell-Empfehlung, sortiert nach Dringlichkeit.
 
-**Benötigt:** Anthropic API-Key (sicher im macOS-Schlüsselbund gespeichert, konfigurierbar in den [Einstellungen](#api-key--einstellungen))
+**Benötigt:** Anthropic API-Key (sicher im macOS-Schlüsselbund gespeichert, konfigurierbar in den [[Einstellungen]])
 
 #### Hybrid (Algorithmisch + KI)
 
@@ -148,8 +148,8 @@ Frisch berechnet aus 3-Monats-Daten (Top 10 Assets):
 ### API-Key & Einstellungen
 
 - Der **API-Key** wird im macOS-Schlüsselbund (Keychain) gespeichert — **niemals** in Dateien oder Git
-- Konfiguration ueber **Einstellungen → KI-Einstellungen** (SecureField mit Speichern/Loeschen)
-- Bei fehlendem Key zeigt die View einen Hinweis mit direktem **"Einstellungen oeffnen"**-Button
+- Konfiguration ueber **[[Einstellungen]] → KI-Einstellungen** (SecureField mit Speichern/Loeschen)
+- Bei fehlendem Key zeigt die View einen Hinweis mit direktem **"[[Einstellungen]] oeffnen"**-Button
 - Status-Anzeige: Gruenes Schild-Icon wenn Key hinterlegt
 
 ### Caching & Kosten
@@ -211,7 +211,7 @@ Uses Anthropic's **Opus 4.6** model for a comprehensive analysis. The model rece
 
 The AI model is explicitly instructed to deliver **concrete ticker-level recommendations** with reasoning — at least 1 buy and 1 sell recommendation, sorted by urgency.
 
-**Requires:** Anthropic API key (securely stored in macOS Keychain, configurable in [Settings](#api-key--settings))
+**Requires:** Anthropic API key (securely stored in macOS Keychain, configurable in [[Einstellungen|Settings]])
 
 #### Hybrid (Algorithmic + AI)
 
@@ -319,8 +319,8 @@ Freshly computed from 3-month data (top 10 assets):
 ### API Key & Settings
 
 - The **API key** is stored in the macOS Keychain — **never** in files or Git
-- Configuration via **Settings → AI Settings** (SecureField with save/delete)
-- When no key is present, the view shows a hint with a direct **"Open Settings"** button
+- Configuration via **[[Einstellungen|Settings]] → AI Settings** (SecureField with save/delete)
+- When no key is present, the view shows a hint with a direct **"Open [[Einstellungen|Settings]]"** button
 - Status display: green shield icon when key is stored
 
 ### Caching & Costs
