@@ -75,6 +75,31 @@ Das erwartete Format:
 
 ---
 
+### Trade Republic Import (pytr) — Admin
+
+Der Trade Republic Import nutzt das Open-Source-Tool **pytr**, um Transaktionen direkt aus Ihrem Trade Republic Konto zu exportieren und in AktienTracker zu importieren. Alternativ koennen Sie eine bereits exportierte CSV-Datei manuell laden.
+
+**Wizard-Ablauf:**
+1. **pytr installieren** — Automatische Pruefung und Installation via pip
+2. **Login** — Telefonnummer + PIN eingeben
+3. **2FA** — Bestaetigungscode aus der Trade Republic App
+4. **Aktion waehlen** — Transaktionen exportieren, Dokumente herunterladen oder Portfolio abfragen
+5. **Vorschau & Import** — Transaktionen pruefen und importieren
+
+**Vorschau-Tabelle:**
+- Farbkodierte Zeilen: Gruen = Bereit, Gelb = Kein Symbol, Grau = Duplikat
+- **Klickbare Filter-Badges** auf den Summary-Cards (Importierbar, Duplikate, Uebersprungen, Kein Symbol) — Klick filtert die Tabelle
+- **Editierbare Zellen**: Symbol, Name, Stueck, Preis und Gebuehren koennen vor dem Import korrigiert werden
+- Symbol-Korrektur aendert den Status automatisch (Kein Symbol → Bereit) und speichert das ISIN-Mapping fuer zukuenftige Importe
+- **Zurueck-Button** zur Aktionsauswahl ohne erneuten Login
+
+**CSV-Format (pytr):**
+- Semikolon-getrennt, 8 Spalten: Datum;Typ;Betrag;Name;ISIN;Anteile;Steuern;Gebuehren
+- Unterstuetzte Typen: BUY, SELL, Dividend, Saveback, RoundUp
+- Uebersprungen: Interest, CashIn, CashOut, Deposit, Removal
+
+---
+
 ### CSV-Export
 
 Exportieren Sie Ihre Portfolio-Daten als CSV-Datei fuer die Weiterverarbeitung in **Excel**, **Numbers** oder anderen Tabellenkalkulationsprogrammen.
@@ -182,6 +207,31 @@ Expected format:
 - Columns: Date, Symbol, Type (Buy/Sell), Quantity, Price, Fees
 - Date format: DD.MM.YYYY or YYYY-MM-DD
 - Decimal separator: comma or period
+
+---
+
+### Trade Republic Import (pytr) — Admin
+
+The Trade Republic Import uses the open-source tool **pytr** to export transactions directly from your Trade Republic account and import them into AktienTracker. Alternatively, you can manually load a previously exported CSV file.
+
+**Wizard flow:**
+1. **Install pytr** — Automatic check and installation via pip
+2. **Login** — Enter phone number + PIN
+3. **2FA** — Enter confirmation code from the Trade Republic app
+4. **Choose action** — Export transactions, download documents, or query portfolio
+5. **Preview & Import** — Review and import transactions
+
+**Preview table:**
+- Color-coded rows: Green = Ready, Yellow = No Symbol, Gray = Duplicate
+- **Clickable filter badges** on summary cards (Importable, Duplicates, Skipped, No Symbol) — click to filter the table
+- **Editable cells**: Symbol, Name, Shares, Price, and Fees can be corrected before import
+- Symbol correction automatically changes status (No Symbol → Ready) and saves the ISIN mapping for future imports
+- **Back button** to return to action selection without re-login
+
+**CSV format (pytr):**
+- Semicolon-separated, 8 columns: Date;Type;Amount;Name;ISIN;Shares;Taxes;Fees
+- Supported types: BUY, SELL, Dividend, Saveback, RoundUp
+- Skipped: Interest, CashIn, CashOut, Deposit, Removal
 
 ---
 
