@@ -224,7 +224,7 @@ match /usernames/{username} {
 - Sobald Netzwerk zurück: Automatische Sync
 
 **Wie loggt man sich aus?**
-- Sidebar → "Einstellungen" → "Abmelden" Button
+- Sidebar → "[[Einstellungen]]" → "Abmelden" Button
 - `FirebaseAuthService.shared.signOut()` wird aufgerufen
 - Lokaler Cache wird gelöscht
 - App navigiert zurück zur Login-View
@@ -455,7 +455,7 @@ match /usernames/{username} {
 - Once network returns: Automatic sync
 
 **How to log out?**
-- Sidebar → "Settings" → "Sign Out" button
+- Sidebar → "[[Einstellungen|Settings]]" → "Sign Out" button
 - `FirebaseAuthService.shared.signOut()` is called
 - Local cache is cleared
 - App navigates back to login view
