@@ -86,20 +86,72 @@ Der Trade Republic Import nutzt das Open-Source-Tool **pytr**, um Transaktionen 
 4. **Aktion waehlen** — Transaktionen exportieren, Dokumente herunterladen oder Portfolio abfragen
 5. **Vorschau & Import** — Transaktionen pruefen und importieren
 
-**Vorschau-Tabelle:**
-- Farbkodierte Zeilen: Gruen = Bereit, Gelb = Kein Symbol, Grau = Duplikat
-- **Klickbare Filter-Badges** auf den Summary-Cards (Importierbar, Duplikate, Uebersprungen, Kein Symbol) — Klick filtert die Tabelle
-- **Editierbare Zellen**: Symbol, Name, Stueck, Preis und Gebuehren koennen vor dem Import korrigiert werden
-- Symbol-Korrektur aendert den Status automatisch (Kein Symbol → Bereit) und speichert das ISIN-Mapping fuer zukuenftige Importe
-- **Symbol-Validierung**: Nur alphanumerische Zeichen, Punkte und Bindestriche erlaubt (max. 10 Zeichen) — ungueltige Eingaben werden abgelehnt
-- **0-Shares-Schutz**: Kauf/Verkauf mit 0 Anteilen werden beim Import automatisch uebersprungen
-- **Negativ-Schutz**: Negative Werte in editierbaren Zellen (Stueck, Preis, Gebuehren) werden auf 0 korrigiert
-- **Zurueck-Button** zur Aktionsauswahl ohne erneuten Login
+#### Editierbare Tabelle (Ready-Zustand)
+
+Die Vorschau-Tabelle ist im Ready-Zustand vollstaendig editierbar:
+
+**Editierbare Felder:**
+- **Symbol**: Klick oeffnet Eingabefeld, Aenderung loest Status-Transition aus
+- **Name**: Freitextfeld
+- **Stueck**: Numerisches Feld
+- **Preis**: Numerisches Feld (EUR)
+- **Gebuehren**: Numerisches Feld (EUR)
+
+**Symbol-Edit-Logik:**
+- Bei Aenderung wird der neue Wert gegen Yahoo API validiert
+- **Status-Transition**: `noSymbol` ↔ `resolved` (automatisch)
+- **ISIN-Mapping**: Das neue Symbol wird persistent fuer die ISIN gespeichert
+- Zukuenftige Importe mit derselben ISIN nutzen das gespeicherte Symbol automatisch
+
+**Symbol-Validierung:**
+- Nur alphanumerisch + Punkt + Bindestrich
+- Max. 10 Zeichen
+- Beispiele: `AAPL`, `BRK.B`, `SAP`
+- Ungueltige Eingaben werden sofort abgelehnt (z.B. Leerzeichen, Sonderzeichen)
+
+**0-Shares-Schutz:**
+- Buy/Sell-Transaktionen mit 0 Anteilen werden automatisch uebersprungen
+- Status wird auf `skipped` gesetzt
+- Warnung in der UI: "Transaktion uebersprungen (0 Anteile)"
+
+**Negativ-Clamping:**
+- Negative Werte in `Stueck`, `Preis` oder `Gebuehren` werden auf 0 korrigiert
+- Automatische Korrektur beim Verlassen des Eingabefelds
+
+#### Klickbare Filter-Badges
+
+Die Summary-Cards oberhalb der Tabelle sind klickbar und filtern die Tabelle:
+
+| Badge | Farbe | Klick-Effekt |
+|-------|-------|--------------|
+| **Importierbar** | Gruen | Zeigt nur Zeilen im `resolved`-Status |
+| **Duplikate** | Grau | Zeigt nur Zeilen im `duplicate`-Status |
+| **Uebersprungen** | Durchgestrichen | Zeigt nur Zeilen im `skipped`-Status |
+| **Kein Symbol** | Gelb | Zeigt nur Zeilen im `noSymbol`-Status |
+
+Mehrfach-Klick hebt den Filter auf (zeigt wieder alle Zeilen).
+
+#### Farbkodierte Zeilen
+
+| Farbe | Status | Bedeutung |
+|-------|--------|----------|
+| **Gruen** | `resolved` | Bereit zum Import |
+| **Gelb** | `noSymbol` | Symbol konnte nicht aufgeloest werden |
+| **Grau** | `duplicate` | Bereits importiert (Hash-Match) |
+| **Durchgestrichen** | `skipped` | Wird uebersprungen (Type nicht unterstuetzt oder 0 Shares) |
+
+#### Zurueck-Navigation
+
+Der "Zurueck"-Button ist immer sichtbar (oben links) und fuehrt zur Aktionsauswahl zurueck:
+- **Kein Re-Login**: Die pytr-Session bleibt bestehen
+- **Tabelle bleibt erhalten**: Beim Zurueck-Navigieren bleiben alle Editierungen erhalten
 
 **CSV-Format (pytr):**
-- Semikolon-getrennt, 8 Spalten: Datum;Typ;Betrag;Name;ISIN;Anteile;Steuern;Gebuehren
-- Unterstuetzte Typen: BUY, SELL, Dividend, Saveback, RoundUp
-- Uebersprungen: Interest, CashIn, CashOut, Deposit, Removal
+- **2 Formate**: `export_transactions.csv` (mit Header) und `account_transactions.csv` (ohne Header)
+- Semikolon-getrennt, 8 Spalten: `Datum;Typ;Betrag;Name;ISIN;Anteile;Steuern;Gebuehren`
+- Unterstuetzte Typen: `BUY`, `SELL`, `Dividend`, `Saveback`, `RoundUp`
+- Uebersprungen: `Interest`, `CashIn`, `CashOut`, `Deposit`, `Removal`
+- **Type-Mapping**: BUY→Kauf, SELL→Verkauf, Dividend→Dividende, Saveback/RoundUp→Bonus
 
 ---
 
@@ -224,20 +276,72 @@ The Trade Republic Import uses the open-source tool **pytr** to export transacti
 4. **Choose action** — Export transactions, download documents, or query portfolio
 5. **Preview & Import** — Review and import transactions
 
-**Preview table:**
-- Color-coded rows: Green = Ready, Yellow = No Symbol, Gray = Duplicate
-- **Clickable filter badges** on summary cards (Importable, Duplicates, Skipped, No Symbol) — click to filter the table
-- **Editable cells**: Symbol, Name, Shares, Price, and Fees can be corrected before import
-- Symbol correction automatically changes status (No Symbol → Ready) and saves the ISIN mapping for future imports
-- **Symbol validation**: Only alphanumeric characters, dots, and hyphens allowed (max 10 characters) — invalid input is rejected
-- **Zero-shares protection**: Buy/sell transactions with 0 shares are automatically skipped during import
-- **Negative value protection**: Negative values in editable cells (shares, price, fees) are corrected to 0
-- **Back button** to return to action selection without re-login
+#### Editable Table (Ready State)
 
-**CSV format (pytr):**
-- Semicolon-separated, 8 columns: Date;Type;Amount;Name;ISIN;Shares;Taxes;Fees
-- Supported types: BUY, SELL, Dividend, Saveback, RoundUp
-- Skipped: Interest, CashIn, CashOut, Deposit, Removal
+The preview table is fully editable in the Ready state:
+
+**Editable Fields:**
+- **Symbol**: Click opens input field, changes trigger status transitions
+- **Name**: Free text field
+- **Shares**: Numeric field
+- **Price**: Numeric field (EUR)
+- **Fees**: Numeric field (EUR)
+
+**Symbol Edit Logic:**
+- On change, the new value is validated against Yahoo API
+- **Status Transition**: `noSymbol` ↔ `resolved` (automatic)
+- **ISIN Mapping**: The new symbol is persistently saved for the ISIN
+- Future imports with the same ISIN automatically use the saved symbol
+
+**Symbol Validation:**
+- Only alphanumeric + dot + hyphen
+- Max 10 characters
+- Examples: `AAPL`, `BRK.B`, `SAP`
+- Invalid input is immediately rejected (e.g. spaces, special characters)
+
+**Zero-Shares Protection:**
+- Buy/Sell transactions with 0 shares are automatically skipped
+- Status is set to `skipped`
+- UI warning: "Transaction skipped (0 shares)"
+
+**Negative Value Clamping:**
+- Negative values in `Shares`, `Price`, or `Fees` are corrected to 0
+- Automatic correction when leaving the input field
+
+#### Clickable Filter Badges
+
+The summary cards above the table are clickable and filter the table:
+
+| Badge | Color | Click Effect |
+|-------|-------|--------------|
+| **Importable** | Green | Shows only rows in `resolved` status |
+| **Duplicates** | Gray | Shows only rows in `duplicate` status |
+| **Skipped** | Strikethrough | Shows only rows in `skipped` status |
+| **No Symbol** | Yellow | Shows only rows in `noSymbol` status |
+
+Multiple clicks remove the filter (shows all rows again).
+
+#### Color-Coded Rows
+
+| Color | Status | Meaning |
+|-------|--------|---------|
+| **Green** | `resolved` | Ready for import |
+| **Yellow** | `noSymbol` | Symbol could not be resolved |
+| **Gray** | `duplicate` | Already imported (hash match) |
+| **Strikethrough** | `skipped` | Will be skipped (type not supported or 0 shares) |
+
+#### Back Navigation
+
+The "Back" button is always visible (top left) and returns to action selection:
+- **No re-login**: The pytr session persists
+- **Table preserved**: All edits are retained when navigating back
+
+**CSV Format (pytr):**
+- **2 formats**: `export_transactions.csv` (with header) and `account_transactions.csv` (without header)
+- Semicolon-separated, 8 columns: `Date;Type;Amount;Name;ISIN;Shares;Taxes;Fees`
+- Supported types: `BUY`, `SELL`, `Dividend`, `Saveback`, `RoundUp`
+- Skipped: `Interest`, `CashIn`, `CashOut`, `Deposit`, `Removal`
+- **Type mapping**: BUY→Buy, SELL→Sell, Dividend→Dividend, Saveback/RoundUp→Bonus
 
 ---
 

@@ -161,16 +161,37 @@ Preis-Alarme benachrichtigen Sie automatisch, wenn bestimmte Bedingungen erfuell
 1. Als **macOS-System-Benachrichtigung** (erscheint oben rechts auf Ihrem Bildschirm, auch wenn die App im Hintergrund laeuft)
 2. Als **In-App-Toast** (eine animierte Benachrichtigung innerhalb der App)
 
-**Die 6 Alarm-Typen:**
+**Die 7 Alarm-Typen:**
 
-| Typ | Was passiert? | Eingabe | Beispiel |
-|-----|-------------|---------|----------|
-| **Kurs ueber X** | Alarm wenn der Kurs ueber Ihren Zielwert steigt | EUR-Betrag | "Benachrichtige mich wenn Apple ueber 200 EUR steigt" -- z.B. weil Sie bei diesem Kurs verkaufen moechten |
-| **Kurs unter X** | Alarm wenn der Kurs unter Ihren Zielwert faellt | EUR-Betrag | "Benachrichtige mich wenn Apple unter 160 EUR faellt" -- z.B. weil das eine Kaufgelegenheit waere |
-| **Portfolio-Verlust >X%** | Alarm wenn Ihr Gesamtportfolio zu stark faellt | Prozent | "Warnung wenn mein Portfolio mehr als 10% im Minus ist" -- Schutz vor grossen Verlusten |
-| **Portfolio-Gewinn >X%** | Alarm wenn Ihr Portfolio ein Gewinnziel erreicht | Prozent | "Benachrichtigung wenn mein Portfolio 20% im Plus ist" -- Zeit, Gewinne mitzunehmen? |
-| **Earnings-Erinnerung** | Erinnerung vor dem Quartalsbericht eines Unternehmens | Tage vorher | "Erinnere mich 3 Tage vor den Apple-Earnings" -- damit Sie vorbereitet sind |
-| **[[Dividenden|Dividenden]]-Erinnerung** | Erinnerung vor dem Dividenden-Ex-Tag | Tage vorher | "Erinnere mich 1 Tag vor dem Ex-Dividenden-Datum von Allianz" -- letzte Chance zum Kauf mit Dividendenanspruch |
+| Typ | Icon | Was passiert? | Eingabe | Beispiel |
+|-----|------|-------------|---------|----------|
+| **Kurs ueber X** | arrow.up.circle | Alarm wenn der Kurs ueber Ihren Zielwert steigt | EUR-Betrag | "Benachrichtige mich wenn Apple ueber 200 EUR steigt" -- z.B. weil Sie bei diesem Kurs verkaufen moechten |
+| **Kurs unter X** | arrow.down.circle | Alarm wenn der Kurs unter Ihren Zielwert faellt | EUR-Betrag | "Benachrichtige mich wenn Apple unter 160 EUR faellt" -- z.B. weil das eine Kaufgelegenheit waere |
+| **Portfolio-Verlust >X%** | exclamationmark.triangle | Alarm wenn Ihr Gesamtportfolio zu stark faellt | Prozent | "Warnung wenn mein Portfolio mehr als 10% im Minus ist" -- Schutz vor grossen Verlusten |
+| **Portfolio-Gewinn >X%** | chart.line.uptrend.xyaxis | Alarm wenn Ihr Portfolio ein Gewinnziel erreicht | Prozent | "Benachrichtigung wenn mein Portfolio 20% im Plus ist" -- Zeit, Gewinne mitzunehmen? |
+| **Earnings-Erinnerung** | calendar | Erinnerung vor dem Quartalsbericht eines Unternehmens | Tage vorher | "Erinnere mich 3 Tage vor den Apple-Earnings" -- damit Sie vorbereitet sind |
+| **[[Dividenden|Dividenden]]-Erinnerung** | banknote | Erinnerung vor dem Dividenden-Ex-Tag | Tage vorher | "Erinnere mich 1 Tag vor dem Ex-Dividenden-Datum von Allianz" -- letzte Chance zum Kauf mit Dividendenanspruch |
+| **Allokations-Abweichung** | slider.horizontal.3 | Alarm wenn Portfolio-Drift eine Schwelle ueberschreitet | Prozent | "Benachrichtige mich wenn meine Sektor-Allokation um ±10% vom Ziel abweicht" |
+
+#### Allokations-Abweichungs-Alarm (Rebalancing-Integration)
+
+Der **Allocation Deviation Alert** ist ein automatischer Alarm-Typ, der Portfolio-Drift ueberwacht. Er wird direkt in der [[Rebalancing-Attribution|Rebalancing]]-View konfiguriert.
+
+**Wie funktioniert es?**
+- **Allokations-Modi:** Sektor, Region oder Asset-Typ
+- **Schwellen:** ±5%, ±10%, ±15%, ±20% vom Zielwert
+- **Trigger:** Nach jedem Marktdaten-Refresh
+- **Wiederholend:** 24h Cooldown zwischen Auslösungen
+- **Benachrichtigung:** System-Benachrichtigung + In-App-Toast mit Details
+
+**Beispiel-Benachrichtigung:**
+> "Allokations-Abweichung: Technologie +8.3%
+> Ziel: 25%, Aktuell: 33.3%
+> [[Rebalancing-Attribution|Rebalancing empfohlen]]"
+
+**Symbol-Feld:** Der Alert speichert den gewaehlten AllocationMode als `symbol`-Feld (z.B. "sector", "region", "assetType").
+
+**Integration:** Toggle-Switch + Schwellen-Picker in der Rebalancing-View, direkt neben dem "Trade-Vorschlaege"-Button. So verbinden Sie automatische Ueberwachung mit manuellen Rebalancing-Aktionen.
 
 **Was ist der Ex-Tag?** Der Ex-Dividenden-Tag ist der Tag, ab dem eine Aktie "ohne" (ex) Dividendenanspruch gehandelt wird. Wenn Sie die Aktie VOR dem Ex-Tag besitzen, erhalten Sie die Dividende. Wenn Sie sie am Ex-Tag oder danach kaufen, erhalten Sie die naechste Dividende NICHT.
 
@@ -328,16 +349,37 @@ Price Alerts notify you automatically when certain conditions are met. You do no
 1. As a **macOS system notification** (appears in the top-right corner, even when the app is in the background)
 2. As an **in-app toast** (an animated notification within the app)
 
-**The 6 Alert Types:**
+**The 7 Alert Types:**
 
-| Type | What happens? | Input | Example |
-|------|-------------|-------|---------|
-| **Price Above X** | Alert when price rises above your target | EUR amount | "Notify me when Apple rises above 200 EUR" -- e.g., because you want to sell at that price |
-| **Price Below X** | Alert when price falls below your target | EUR amount | "Notify me when Apple falls below 160 EUR" -- e.g., because that would be a buying opportunity |
-| **Portfolio Loss >X%** | Alert when your total portfolio falls too much | Percent | "Warning when my portfolio is more than 10% in the red" -- protection against large losses |
-| **Portfolio Gain >X%** | Alert when your portfolio reaches a profit target | Percent | "Notify me when my portfolio is 20% in profit" -- time to take some gains? |
-| **Earnings Reminder** | Reminder before a company's quarterly report | Days before | "Remind me 3 days before Apple's earnings" -- so you are prepared |
-| **[[Dividenden|Dividend]] Reminder** | Reminder before the dividend ex-date | Days before | "Remind me 1 day before Allianz's ex-dividend date" -- last chance to buy with dividend entitlement |
+| Type | Icon | What happens? | Input | Example |
+|------|------|-------------|-------|---------|
+| **Price Above X** | arrow.up.circle | Alert when price rises above your target | EUR amount | "Notify me when Apple rises above 200 EUR" -- e.g., because you want to sell at that price |
+| **Price Below X** | arrow.down.circle | Alert when price falls below your target | EUR amount | "Notify me when Apple falls below 160 EUR" -- e.g., because that would be a buying opportunity |
+| **Portfolio Loss >X%** | exclamationmark.triangle | Alert when your total portfolio falls too much | Percent | "Warning when my portfolio is more than 10% in the red" -- protection against large losses |
+| **Portfolio Gain >X%** | chart.line.uptrend.xyaxis | Alert when your portfolio reaches a profit target | Percent | "Notify me when my portfolio is 20% in profit" -- time to take some gains? |
+| **Earnings Reminder** | calendar | Reminder before a company's quarterly report | Days before | "Remind me 3 days before Apple's earnings" -- so you are prepared |
+| **[[Dividenden|Dividend]] Reminder** | banknote | Reminder before the dividend ex-date | Days before | "Remind me 1 day before Allianz's ex-dividend date" -- last chance to buy with dividend entitlement |
+| **Allocation Deviation** | slider.horizontal.3 | Alert when portfolio drift exceeds a threshold | Percent | "Notify me when my sector allocation deviates ±10% from target" |
+
+#### Allocation Deviation Alert (Rebalancing Integration)
+
+The **Allocation Deviation Alert** is an automatic alert type that monitors portfolio drift. It is configured directly in the [[Rebalancing-Attribution|Rebalancing]] view.
+
+**How does it work?**
+- **Allocation modes:** Sector, Region, or Asset Type
+- **Thresholds:** ±5%, ±10%, ±15%, ±20% from target
+- **Trigger:** After every market data refresh
+- **Repeating:** 24h cooldown between triggers
+- **Notification:** System notification + in-app toast with details
+
+**Example notification:**
+> "Allocation Deviation: Technology +8.3%
+> Target: 25%, Current: 33.3%
+> [[Rebalancing-Attribution|Rebalancing recommended]]"
+
+**Symbol field:** The alert stores the selected AllocationMode as the `symbol` field (e.g., "sector", "region", "assetType").
+
+**Integration:** Toggle switch + threshold picker in the Rebalancing view, right next to the "Trade Suggestions" button. This connects automatic monitoring with manual rebalancing actions.
 
 **What is the ex-date?** The ex-dividend date is the day from which a stock trades "without" (ex) the dividend entitlement. If you own the stock BEFORE the ex-date, you receive the dividend. If you buy on or after the ex-date, you do NOT receive the next dividend.
 

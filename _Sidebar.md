@@ -30,7 +30,14 @@
 
 ### Konto / Account
 - [Benutzerprofil / User Profile](Benutzerprofil)
+- [Login & Authentifizierung / Login & Auth](Login-Authentifizierung)
+- [Subscription / Abonnement](Subscription)
 - [Einstellungen / Settings](Einstellungen)
+- [Hintergrund-Dienst / Background Service](Hintergrund-Dienst)
+
+### Administration
+- [Admin & Moderation](Admin-Moderation)
 
 ### Referenz / Reference
 - [Berechnungsformeln / Formulas](Berechnungsformeln)
+- [Technische Infrastruktur / Technical Infrastructure](Technische-Infrastruktur)

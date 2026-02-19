@@ -63,31 +63,13 @@ Wenn Sie Ihr Passwort vergessen haben oder es aendern moechten:
 
 ---
 
-### Konto loeschen
+### DSGVO-Funktionen
 
-Die **permanente Loeschung** Ihres gesamten Kontos — konform mit **DSGVO Art. 17** (Recht auf Loeschung).
+AktienTracker ist vollstaendig DSGVO-konform und bietet Ihnen alle gesetzlich garantierten Rechte.
 
-**Was wird geloescht?**
-- Alle persoenlichen Daten (Name, E-Mail, Avatar)
-- Alle Portfolio-Daten (Assets, Transaktionen, Watchlist)
-- Alle Community-Daten (Posts, Kommentare, Likes, Follower)
-- Alle Nachrichten und Konversationen
-- Alle Einstellungen und Praeferenzen
-- Der API-Key aus dem macOS Keychain
+#### Recht auf Auskunft (Art. 15 DSGVO) — Datenexport
 
-**Ablauf:**
-1. Bestaetigen Sie die Loeschung mit Ihrem Passwort
-2. Die Loeschung wird sofort durchgefuehrt
-3. Sie werden automatisch abgemeldet
-4. Eine Wiederherstellung ist **nicht moeglich**
-
-> **Wichtig:** Erstellen Sie vor der Kontoloeschung einen Datenexport, wenn Sie Ihre Daten aufbewahren moechten.
-
----
-
-### Datenexport (DSGVO Art. 15)
-
-Konform mit **DSGVO Art. 15** (Recht auf Auskunft) koennen Sie eine vollstaendige Kopie aller Ihrer gespeicherten Daten anfordern.
+Sie haben jederzeit das Recht auf eine vollstaendige Kopie aller Ihrer gespeicherten Daten.
 
 **Der Export enthaelt:**
 - Persoenliche Daten (Profil, E-Mail)
@@ -98,6 +80,33 @@ Konform mit **DSGVO Art. 15** (Recht auf Auskunft) koennen Sie eine vollstaendig
 - Einstellungen
 
 Die Daten werden als JSON-Datei exportiert und koennen auf Ihrem Mac gespeichert werden.
+
+**Datenschutzerklaerung:** [Link zur Datenschutzerklaerung]
+**Nutzungsbedingungen:** [Link zu den Nutzungsbedingungen]
+
+#### Recht auf Loeschung (Art. 17 DSGVO) — Konto loeschen
+
+Die **permanente Loeschung** Ihres gesamten Kontos.
+
+**Was wird geloescht?**
+- Alle persoenlichen Daten (Name, E-Mail, Avatar)
+- Alle Portfolio-Daten (Assets, Transaktionen, Watchlist)
+- Alle Preis-Alarme und Benachrichtigungen
+- Alle Community-Daten (Posts, Kommentare, Likes, Follower)
+- Alle Nachrichten und Konversationen
+- Alle Einstellungen und Praeferenzen
+- Abonnement-Daten (wenn vorhanden)
+- Der API-Key aus dem macOS Keychain
+
+**Ablauf:**
+1. Bestaetigen Sie die Loeschung mit Ihrem Passwort
+2. Die Loeschung wird sofort durchgefuehrt
+3. Sie werden automatisch abgemeldet
+4. Eine Wiederherstellung ist **nicht moeglich**
+
+> **Wichtig:** Erstellen Sie vor der Kontoloeschung einen Datenexport, wenn Sie Ihre Daten aufbewahren moechten.
+
+> **Hinweis:** Die Funktion "Portfolio zuruecksetzen" (loescht nur Assets/Transaktionen, nicht das Konto) wurde in die [[Einstellungen]] unter "Gefahrenzone" verschoben.
 
 ---
 
@@ -197,31 +206,13 @@ If you have forgotten your password or want to change it:
 
 ---
 
-### Delete Account
+### GDPR Functions
 
-The **permanent deletion** of your entire account — compliant with **GDPR Art. 17** (Right to Erasure).
+AktienTracker is fully GDPR-compliant and provides you with all legally guaranteed rights.
 
-**What is deleted?**
-- All personal data (name, email, avatar)
-- All portfolio data (assets, transactions, watchlist)
-- All community data (posts, comments, likes, followers)
-- All messages and conversations
-- All settings and preferences
-- The API key from macOS Keychain
+#### Right of Access (Art. 15 GDPR) — Data Export
 
-**Process:**
-1. Confirm deletion with your password
-2. Deletion is executed immediately
-3. You are automatically logged out
-4. Recovery is **not possible**
-
-> **Important:** Create a data export before deleting your account if you want to keep your data.
-
----
-
-### Data Export (GDPR Art. 15)
-
-Compliant with **GDPR Art. 15** (Right of Access), you can request a complete copy of all your stored data.
+You have the right to a complete copy of all your stored data at any time.
 
 **The export includes:**
 - Personal data (profile, email)
@@ -232,6 +223,33 @@ Compliant with **GDPR Art. 15** (Right of Access), you can request a complete co
 - Settings
 
 Data is exported as a JSON file and can be saved to your Mac.
+
+**Privacy Policy:** [Link to Privacy Policy]
+**Terms of Use:** [Link to Terms of Use]
+
+#### Right to Erasure (Art. 17 GDPR) — Delete Account
+
+The **permanent deletion** of your entire account.
+
+**What is deleted?**
+- All personal data (name, email, avatar)
+- All portfolio data (assets, transactions, watchlist)
+- All price alerts and notifications
+- All community data (posts, comments, likes, followers)
+- All messages and conversations
+- All settings and preferences
+- Subscription data (if any)
+- The API key from macOS Keychain
+
+**Process:**
+1. Confirm deletion with your password
+2. Deletion is executed immediately
+3. You are automatically logged out
+4. Recovery is **not possible**
+
+> **Important:** Create a data export before deleting your account if you want to keep your data.
+
+> **Note:** The "Reset Portfolio" function (deletes only assets/transactions, not the account) has been moved to [[Einstellungen|Settings]] under "Danger Zone".
 
 ---
 

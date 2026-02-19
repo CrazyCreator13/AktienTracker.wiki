@@ -97,6 +97,115 @@ Ueber den "Zuruecksetzen"-Button wird das virtuelle Portfolio auf den aktuellen 
 
 ---
 
+### Performance-Vergleich
+
+Im oberen Bereich der Ansicht sehen Sie drei Mini-Performance-Cards nebeneinander:
+
+| Card | Inhalt | Details |
+|------|--------|---------|
+| **Real-Portfolio** | Tagesperformance + Gesamt-Performance seit Start | EUR + % |
+| **KI-Modus** | Virtuelles Portfolio Performance (aggressiv) | EUR + % |
+| **Gewinn-Modus** | Virtuelles Portfolio Performance (konservativ) | EUR + % |
+
+Jede Card zeigt zwei Zeilen:
+- **Heute**: Aenderung EUR + Prozent
+- **Gesamt**: Gesamtaenderung seit Planspiel-Start
+
+---
+
+### Move-History (Positionen / Handelshistorie)
+
+Unterhalb der Performance-Cards gibt es einen Toggle zwischen zwei Ansichten:
+
+**Positionen-Ansicht:**
+- Zeigt die aktuellen virtuellen Holdings
+- Spalten: Symbol, Anteile, Durchschnittspreis, Aktueller Wert, G/V
+- **Real → Planspiel Delta-Spalte**: Zeigt den Unterschied zwischen echtem und virtuellem Portfolio (Anzahl Anteile)
+
+**Handelshistorie-Ansicht:**
+- Zeigt alle ausgefuehrten Trades chronologisch
+- Spalten: Datum, Symbol, Aktion (Kauf/Verkauf), Anteile, Preis, Typ (M/A)
+- **Execution Type Badge**: Manuell ("M", grau) vs. Automatisch ("A", blau)
+
+---
+
+### Ausfuehrungstypen (Execution Types)
+
+Jeder Trade im Planspiel wird mit einem Execution Type markiert:
+
+| Typ | Badge | Farbe | Bedeutung |
+|-----|-------|-------|----------|
+| **Manual (.manual)** | "M" | Grau | Manuell vom User bestaetigt |
+| **Automatic (.automatic)** | "A" | Blau | Automatisch via Auto-Play ausgefuehrt |
+
+Der Execution Type wird in der `PlanspielMove` Firestore-Struktur als `String` gespeichert (default: "manual" fuer Abwaertskompatibilitaet).
+
+---
+
+### Auto-Play (Automatische Ausfuehrung)
+
+Das Planspiel kann zu konfigurierten Zeiten automatisch Trades ausfuehren (siehe [[Einstellungen#Hintergrund-Dienste]]).
+
+**Ablauf:**
+1. Zu einer konfigurierten Auto-Play-Zeit wird ein 60-Sekunden-Countdown gestartet
+2. **Countdown-Overlay** (Banner oben rechts, im Stil des PDF-Import-Overlays):
+   - Zeigt verbleibende Sekunden
+   - "Ueberspringen" Button (bricht ab, kein Trade)
+   - "Jetzt ausfuehren" Button (fuehrt sofort aus)
+3. Bei 0 Sekunden: Automatische Ausfuehrung
+   - KI generiert Vorschlag
+   - Alle Trades werden automatisch selektiert
+   - Ausfuehrung mit `.automatic` Execution Type
+
+**Voraussetzungen:**
+- Auto-Play muss in den Einstellungen aktiviert sein (KI/Gewinn separat)
+- Mindestens ein Zeitslot konfiguriert
+- Anthropic API-Key hinterlegt
+- Rate-Limit nicht ueberschritten (3/Tag)
+
+---
+
+### Multi-Linien-Performance-Chart
+
+Unterhalb der Move-History zeigt ein grosser Chart die Performance-Entwicklung aller drei Portfolios:
+
+**3 Linien:**
+- **Real-Portfolio** (gruen): Ihr echtes Depot
+- **KI-Modus** (blau): Virtuelles aggressives Portfolio
+- **Gewinn-Modus** (gelb): Virtuelles konservatives Portfolio
+
+**X-Achse**: Datum (taegliche Snapshots)
+**Y-Achse**: Portfolio-Wert in EUR
+
+**Hover-Tooltips**: Zeigt alle 3 Werte fuer den entsprechenden Tag
+
+---
+
+### Stale-Symbol-Erkennung
+
+Wenn ein Asset im virtuellen Portfolio einen Kurs von 0 EUR hat (`currentPriceEUR == 0`), wird eine orange Warnung angezeigt:
+
+> **Warnung**: [Symbol] hat keinen aktuellen Kurs. Bitte pruefen Sie die Datenquelle.
+
+Dies verhindert fehlerhafte Berechnungen durch veraltete oder fehlende Kursdaten.
+
+---
+
+### Real → Planspiel Delta-Spalte
+
+In der Positionen-Ansicht zeigt die Delta-Spalte den Unterschied zwischen echtem und virtuellem Portfolio:
+
+**Format:** `+5` (Planspiel hat 5 Anteile mehr) oder `-3` (Planspiel hat 3 Anteile weniger) oder `=` (identisch)
+
+**Farbe:**
+- Gruen: Planspiel hat mehr Anteile
+- Rot: Planspiel hat weniger Anteile
+- Grau: Gleiche Anzahl
+
+Dies hilft beim schnellen Vergleich, wo die KI anders investiert hat als Sie.
+
+---
+
 ### Firestore-Struktur
 
 ```
@@ -221,6 +330,115 @@ The AI considers available cash when creating trade proposals. Buys that would e
 ### Reset
 
 The "Reset" button resets the virtual portfolio to the current state of your real portfolio. Move history is preserved for comparison.
+
+---
+
+### Performance Comparison
+
+At the top of the view you see three mini-performance cards side by side:
+
+| Card | Content | Details |
+|------|---------|---------|
+| **Real Portfolio** | Daily performance + Total performance since start | EUR + % |
+| **AI Mode** | Virtual portfolio performance (aggressive) | EUR + % |
+| **Profit Mode** | Virtual portfolio performance (conservative) | EUR + % |
+
+Each card shows two rows:
+- **Today**: Change EUR + Percent
+- **Total**: Total change since simulation start
+
+---
+
+### Move History (Positions / Trade History)
+
+Below the performance cards there is a toggle between two views:
+
+**Positions View:**
+- Shows current virtual holdings
+- Columns: Symbol, Shares, Average Price, Current Value, P&L
+- **Real → Planspiel Delta Column**: Shows the difference between real and virtual portfolio (share count)
+
+**Trade History View:**
+- Shows all executed trades chronologically
+- Columns: Date, Symbol, Action (Buy/Sell), Shares, Price, Type (M/A)
+- **Execution Type Badge**: Manual ("M", gray) vs. Automatic ("A", blue)
+
+---
+
+### Execution Types
+
+Each trade in the simulation is marked with an execution type:
+
+| Type | Badge | Color | Meaning |
+|------|-------|-------|---------|
+| **Manual (.manual)** | "M" | Gray | Manually confirmed by user |
+| **Automatic (.automatic)** | "A" | Blue | Automatically executed via auto-play |
+
+The execution type is stored in the `PlanspielMove` Firestore structure as a `String` (default: "manual" for backward compatibility).
+
+---
+
+### Auto-Play (Automatic Execution)
+
+The simulation can automatically execute trades at configured times (see [[Einstellungen#Background-Services|Settings#Background Services]]).
+
+**Flow:**
+1. At a configured auto-play time, a 60-second countdown is started
+2. **Countdown Overlay** (banner in top-right, styled like PDF import overlay):
+   - Shows remaining seconds
+   - "Skip" button (cancels, no trade)
+   - "Execute Now" button (executes immediately)
+3. At 0 seconds: Automatic execution
+   - AI generates proposal
+   - All trades are automatically selected
+   - Execution with `.automatic` Execution Type
+
+**Requirements:**
+- Auto-play must be enabled in Settings (AI/Profit separately)
+- At least one time slot configured
+- Anthropic API key configured
+- Rate limit not exceeded (3/day)
+
+---
+
+### Multi-Line Performance Chart
+
+Below the move history, a large chart shows the performance development of all three portfolios:
+
+**3 Lines:**
+- **Real Portfolio** (green): Your actual portfolio
+- **AI Mode** (blue): Virtual aggressive portfolio
+- **Profit Mode** (yellow): Virtual conservative portfolio
+
+**X-Axis**: Date (daily snapshots)
+**Y-Axis**: Portfolio value in EUR
+
+**Hover Tooltips**: Shows all 3 values for the corresponding day
+
+---
+
+### Stale Symbol Detection
+
+If an asset in the virtual portfolio has a price of 0 EUR (`currentPriceEUR == 0`), an orange warning is displayed:
+
+> **Warning**: [Symbol] has no current price. Please check the data source.
+
+This prevents erroneous calculations from outdated or missing price data.
+
+---
+
+### Real → Planspiel Delta Column
+
+In the positions view, the delta column shows the difference between real and virtual portfolio:
+
+**Format:** `+5` (simulation has 5 more shares) or `-3` (simulation has 3 fewer shares) or `=` (identical)
+
+**Color:**
+- Green: Simulation has more shares
+- Red: Simulation has fewer shares
+- Gray: Same count
+
+This helps quickly compare where the AI invested differently than you.
 
 ---
 

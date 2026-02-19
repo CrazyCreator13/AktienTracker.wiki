@@ -82,8 +82,39 @@ Ist ein API-Key vorhanden, ergaenzt die KI den Score mit detaillierter Begruendu
 5. **Portfolio-Gesundheit** — Score 0-100, Note A+..F, Staerken und Schwaechen
 6. **Risikowarnungen** — Kritisch/Hoch/Mittel/Niedrig mit Beschreibung
 7. **Chancen** — Titel, Beschreibung, Zeitrahmen (kurzfristig/mittelfristig/langfristig)
-8. **Makro & Geopolitik** — Makro-Einschaetzung, Nachrichten-Highlights
-9. **Disclaimer** — Hinweis, dass dies keine Anlageberatung ist
+8. **Realisierte Gewinne** — Integration der [[Rebalancing-Attribution|Reinvestment]]-Strategie mit 3 KPI-Cards
+9. **Makro & Geopolitik** — Makro-Einschaetzung, Nachrichten-Highlights
+10. **Disclaimer** — Hinweis, dass dies keine Anlageberatung ist
+
+#### Realisierte Gewinne im KI-Report
+
+Der KI-Report enthaelt jetzt eine Sektion **"Realisierte Gewinne"**, die Ihre Verkaufs-Performance und Reinvestment-Strategie analysiert.
+
+**3 neue Felder im PortfolioSnapshot:**
+- `totalRealizedGains`: Gesamt-Gewinne aus allen Verkaeufen (EUR)
+- `netRealizedGain`: Netto-Gewinn nach Abzug von Verlusten (EUR)
+- `reinvestmentCategory`: Gewaehlte Risikokategorie (Konservativ/Moderat/Aggressiv)
+
+**AI-Prompt Integration:**
+Die Sektion "REALISIERTE GEWINNE" wird dem AI-Modell mitgegeben:
+```
+REALISIERTE GEWINNE:
+- Netto-Gewinn: +5.234,50 EUR
+- Gesamt-Gewinne: 7.890,00 EUR
+- Gesamt-Verluste: -2.655,50 EUR
+- Reinvestment-Strategie: Moderat
+```
+
+**KI-Empfehlungen:**
+Das AI-Modell gibt spezifische Empfehlungen basierend auf:
+- Hoehe der realisierten Gewinne
+- Gewaehlte Reinvestment-Strategie (defensiv/ausgewogen/aggressiv)
+- Aktuelle Marktlage
+- Portfolio-Allokation
+
+**Beispiel-Empfehlung:**
+> "Mit 5.234 EUR realisierten Gewinnen und Ihrer moderaten Risikostrategie empfehle ich:
+> 60% in diversifizierte ETFs (MSCI World, EM), 30% in qualitativ hochwertige Einzelwerte mit stabilen Dividenden (z.B. SAP, Allianz), 10% Cash-Reserve fuer Opportunitaeten."
 
 ---
 
@@ -222,8 +253,39 @@ If an API key is available, the AI enhances the score with detailed reasoning. W
 5. **Portfolio Health** — Score 0-100, grade A+..F, strengths and weaknesses
 6. **Risk Warnings** — Critical/High/Medium/Low with description
 7. **Opportunities** — Title, description, timeframe (short/medium/long-term)
-8. **Macro & Geopolitics** — Macro assessment, news highlights
-9. **Disclaimer** — Note that this is not investment advice
+8. **Realized Gains** — Integration of [[Rebalancing-Attribution|reinvestment]] strategy with 3 KPI cards
+9. **Macro & Geopolitics** — Macro assessment, news highlights
+10. **Disclaimer** — Note that this is not investment advice
+
+#### Realized Gains in the AI Report
+
+The AI Report now includes a **"Realized Gains"** section that analyzes your selling performance and reinvestment strategy.
+
+**3 new fields in PortfolioSnapshot:**
+- `totalRealizedGains`: Total gains from all sales (EUR)
+- `netRealizedGain`: Net profit after deducting losses (EUR)
+- `reinvestmentCategory`: Selected risk category (Conservative/Moderate/Aggressive)
+
+**AI Prompt Integration:**
+The "REALIZED GAINS" section is provided to the AI model:
+```
+REALIZED GAINS:
+- Net Profit: +5,234.50 EUR
+- Total Gains: 7,890.00 EUR
+- Total Losses: -2,655.50 EUR
+- Reinvestment Strategy: Moderate
+```
+
+**AI Recommendations:**
+The AI model provides specific recommendations based on:
+- Amount of realized gains
+- Selected reinvestment strategy (defensive/balanced/aggressive)
+- Current market conditions
+- Portfolio allocation
+
+**Example recommendation:**
+> "With 5,234 EUR in realized gains and your moderate risk strategy, I recommend:
+> 60% in diversified ETFs (MSCI World, EM), 30% in high-quality individual stocks with stable dividends (e.g., SAP, Allianz), 10% cash reserve for opportunities."
 
 ---
 

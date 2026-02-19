@@ -22,12 +22,18 @@ Die Timeline ist das Herzstück der sozialen Funktionen. Hier sehen Sie Beitraeg
 
 #### Funktionen
 
-- **Asset-Referenz** (optional): Posts koennen ein Wertpapier verlinken — Leser sehen dann direkt den aktuellen Kurs
+- **Asset-Referenz** (optional): Posts koennen ein Wertpapier verlinken — Leser sehen dann direkt den aktuellen Kurs. Das Symbol wird als klickbarer Link dargestellt, der zum Asset-Detail navigiert.
 - **Like**: Beitraege mit einem Herz markieren
-- **Kommentar**: Unter jedem Beitrag koennen Kommentare verfasst werden
+- **Kommentar**: Unter jedem Beitrag koennen Kommentare verfasst werden (max. 2000 Zeichen)
 - **Follow-System**: Folgen Sie interessanten Nutzern, um deren Beitraege in Ihrer Timeline zu sehen
-- **Pinning**: Admins koennen wichtige Beitraege oben anpinnen
-- **Soft-Delete**: Geloeschte Beitraege werden als "geloescht" markiert, nicht physisch entfernt (fuer Moderations-Nachvollziehbarkeit)
+- **Pinning**: Admins koennen wichtige Beitraege oben anpinnen (z.B. Ankuendigungen, wichtige Analysen)
+- **Soft-Delete**: Geloeschte Beitraege und Kommentare werden mit `isDeleted: true` markiert, nicht physisch entfernt. Sie werden als "GELÖSCHT"-Badge angezeigt. Dies ermoeglicht Moderations-Nachvollziehbarkeit und verhindert Thread-Luecken.
+
+**Moderation-Workflow:**
+1. **Report**: Nutzer melden einen Beitrag oder Kommentar ueber das Melde-System
+2. **Review**: Moderator oder Admin prueft die Meldung in der Moderation-View
+3. **Action**: Entscheidung treffen — Inhalt loeschen, Nutzer warnen, oder Nutzer bannen
+4. **Log**: Jede Aktion wird in Firestore `moderationLog` Collection protokolliert mit Timestamp, Moderator-ID, Aktion und Begruendung
 
 ---
 
@@ -109,12 +115,18 @@ The timeline is the heart of the social features. Here you see posts from users 
 
 #### Features
 
-- **Asset reference** (optional): Posts can link a security — readers then see the current price directly
+- **Asset reference** (optional): Posts can link a security — readers then see the current price directly. The symbol is displayed as a clickable link that navigates to the asset detail.
 - **Like**: Mark posts with a heart
-- **Comment**: Comments can be written under every post
+- **Comment**: Comments can be written under every post (max. 2000 characters)
 - **Follow system**: Follow interesting users to see their posts in your timeline
-- **Pinning**: Admins can pin important posts to the top
-- **Soft-delete**: Deleted posts are marked as "deleted", not physically removed (for moderation traceability)
+- **Pinning**: Admins can pin important posts to the top (e.g., announcements, important analyses)
+- **Soft-delete**: Deleted posts and comments are marked with `isDeleted: true`, not physically removed. They are displayed with a "DELETED" badge. This enables moderation traceability and prevents thread gaps.
+
+**Moderation workflow:**
+1. **Report**: Users report a post or comment via the reporting system
+2. **Review**: Moderator or admin reviews the report in the Moderation view
+3. **Action**: Make a decision — delete content, warn user, or ban user
+4. **Log**: Every action is logged in Firestore `moderationLog` collection with timestamp, moderator ID, action, and reasoning
 
 ---
 

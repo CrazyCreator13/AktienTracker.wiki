@@ -93,6 +93,44 @@ Klicken Sie auf das Detail-Icon (Chevron) in der Tabelle, um das Detail-Sheet zu
 
 ---
 
+### Advanced Charts (Premium-Feature)
+
+Premium-Nutzer koennen detaillierte Charts mit technischen Indikatoren in einer erweiterten Ansicht oeffnen.
+
+**Wie oeffnen Sie Advanced Charts?**
+- **Doppelklick** auf ein Asset in der Portfolio-Tabelle
+- Klick auf das **Chart-Icon** rechts neben dem Asset-Namen
+
+**Sheet-Ansicht (1000×650px):**
+- **Asset-Header:** Zeigt Icon, Name, Symbol und aktuellen Kurs
+- **Candlestick-Chart:** OHLC-Daten (Open, High, Low, Close) als gruene/rote Kerzen
+- **Zeitraeume:** 1D, 1W, 1M, 3M, 6M, 1Y, 5Y, Max
+- **Volumen-Balken:** Unterhalb des Haupt-Charts
+
+**5 Technische Indikatoren (einzeln ein-/ausschaltbar):**
+
+| Indikator | Beschreibung | Darstellung |
+|-----------|-------------|------------|
+| **SMA** | Simple Moving Average | Gelbe Linie im Haupt-Chart |
+| **EMA** | Exponential Moving Average | Hellgelbe Linie im Haupt-Chart |
+| **RSI** | Relative Strength Index | Separates Panel unterhalb des Haupt-Charts (0-100 Skala) |
+| **MACD** | Moving Average Convergence Divergence | Separates Panel unterhalb des Haupt-Charts (MACD-Linie + Signal-Linie + Histogramm) |
+| **Bollinger** | Bollinger-Baender | Zwei farbige Baender um den SMA im Haupt-Chart |
+
+**Hover-Tooltips:**
+- Bewegen Sie die Maus ueber den Chart, um fuer jeden Zeitpunkt zu sehen:
+  - Datum und Uhrzeit
+  - Open, High, Low, Close (OHLC)
+  - Handelsvolumen
+  - Indikator-Werte (wenn aktiviert)
+
+**Indikator-Panels:**
+- RSI und MACD werden in separaten Panels **unter** dem Haupt-Chart angezeigt
+- Jedes Panel hat seine eigene Y-Achse mit passender Skalierung
+- Standardlinien: RSI zeigt 30 (ueberverkauft) und 70 (ueberkauft) als gestrichelte Linien
+
+---
+
 ## English
 
 The Portfolio view is the heart of AktienTracker. Here you can see all your securities in a clear table, analyze detailed charts with technical indicators, and receive AI-based ratings for each asset.
@@ -183,3 +221,41 @@ Click the detail icon (chevron) in the table to open the detail sheet. All [[Tra
   - Each transaction shows: type icon, date, quantity x price, fees, total
   - Click a transaction to load it into the edit form
   - Each transaction has a delete button with confirmation dialog
+
+---
+
+### Advanced Charts (Premium Feature)
+
+Premium users can open detailed charts with technical indicators in an extended view.
+
+**How to open Advanced Charts?**
+- **Double-click** an asset in the Portfolio table
+- Click the **chart icon** to the right of the asset name
+
+**Sheet view (1000×650px):**
+- **Asset header:** Shows icon, name, symbol, and current price
+- **Candlestick chart:** OHLC data (Open, High, Low, Close) as green/red candles
+- **Time ranges:** 1D, 1W, 1M, 3M, 6M, 1Y, 5Y, Max
+- **Volume bars:** Below the main chart
+
+**5 Technical Indicators (individually toggleable):**
+
+| Indicator | Description | Representation |
+|-----------|------------|---------------|
+| **SMA** | Simple Moving Average | Yellow line in main chart |
+| **EMA** | Exponential Moving Average | Light yellow line in main chart |
+| **RSI** | Relative Strength Index | Separate panel below main chart (0-100 scale) |
+| **MACD** | Moving Average Convergence Divergence | Separate panel below main chart (MACD line + signal line + histogram) |
+| **Bollinger** | Bollinger Bands | Two colored bands around the SMA in main chart |
+
+**Hover tooltips:**
+- Move your mouse over the chart to see for each time point:
+  - Date and time
+  - Open, High, Low, Close (OHLC)
+  - Trading volume
+  - Indicator values (if enabled)
+
+**Indicator panels:**
+- RSI and MACD are displayed in separate panels **below** the main chart
+- Each panel has its own Y-axis with appropriate scaling
+- Reference lines: RSI shows 30 (oversold) and 70 (overbought) as dashed lines

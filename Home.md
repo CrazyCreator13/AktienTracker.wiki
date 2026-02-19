@@ -19,12 +19,15 @@ AktienTracker richtet sich an alle, die ihr Geld in Wertpapiere investieren und 
 
 **Was kann AktienTracker fuer Sie tun?**
 - Alle Ihre Kaeufe, Verkaeufe und Dividenden an einem Ort verwalten
-- Ihren Portfoliowert in Echtzeit verfolgen
+- Ihren Portfoliowert in Echtzeit verfolgen (auch im Hintergrund als Menueleisten-App)
 - Gewinn und Verlust automatisch berechnen
-- Charts und technische Analyse-Tools nutzen
+- Charts und technische Analyse-Tools nutzen (9 Super-Badges mit 18 Analyse-Modulen)
 - Professionelle Risiko- und Korrelationsanalysen durchfuehren
 - Dividenden-Einkommen planen und optimieren
 - Optimale Positionsgroessen fuer neue Trades berechnen
+- KI-gesteuerte Investment-Simulation (Planspiel: Real vs. KI vs. Gewinn)
+- Automatische Portfolio-Updates im Hintergrund (Wake-Events, Auto-Play)
+- Admin/Moderation Tools fuer Community-Verwaltung
 
 ### Who is this app for?
 
@@ -37,12 +40,15 @@ AktienTracker is designed for anyone who invests money in securities and wants t
 
 **What can AktienTracker do for you?**
 - Manage all your purchases, sales, and dividends in one place
-- Track your portfolio value in real-time
+- Track your portfolio value in real-time (including background mode as menu bar app)
 - Automatically calculate profit and loss
-- Use charts and technical analysis tools
+- Use charts and technical analysis tools (9 super badges with 18 analysis modules)
 - Perform professional risk and correlation analyses
 - Plan and optimize dividend income
 - Calculate optimal position sizes for new trades
+- AI-powered investment simulation (Planspiel: Real vs. AI vs. Profit)
+- Automatic portfolio updates in the background (wake events, auto-play)
+- Admin/moderation tools for community management
 
 ---
 
@@ -80,14 +86,15 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Rebalancing & Attribution](Rebalancing-Attribution)** -- Ist/Soll-Vergleich der Allokation, automatische Trade-Vorschlaege, detaillierte Gewinn/Verlust-Analyse nach Asset, Sektor und Region
 - **[Korrelation](Korrelation)** -- Pearson-Korrelationsmatrix, Diversifikations-Score, Sektor-Korrelation (11x11) und historische Rolling-Korrelation
 - **[Position Sizing](Position-Sizing)** -- Optimale Positionsgroessen mit Kelly-Kriterium, Volatilitaets-Methode und Max-Risk. Stop-Loss-Vorschlaege und What-If-Szenarien
+- **9 Super-Badges** -- Markt & Kalender, Portfoliostruktur, Performance, Risiko-Center, Asset-Bewertung, Handels-Assistent, Kursziele & Alarme, Backtesting, KI-Analyse
 
 ### Risiko-Management (Premium)
-- **[Risiko-Analyse](Risiko-Analyse)** -- Monte-Carlo-Simulation (1.000 Szenarien), Risk Budget mit 3 Methoden, Backtest, Sektor-Rotation mit Marktphasen-Erkennung
+- **[Risiko-Analyse](Risiko-Analyse)** -- Monte-Carlo-Simulation (1.000 Szenarien), Risk Budget mit 4 Methoden (Risk Parity, Inverse Vol, Max Diversification, Risikoprofil), Backtest, Sektor-Rotation mit Marktphasen-Erkennung
 
 ### KI-Analyse (Premium)
 - **[KI-Assistent](KI-Assistent)** -- Chat-Interface mit KI: Portfolio-Fragen, personalisierte Empfehlungen, umfassende Analyse mit Score und Risiko-Bewertung
 - **[KI-Investment-Report](KI-Investment-Report)** -- Taeglicher KI-gestuetzter Report: aggregiert alle 17 Analyse-Module, Risikokennzahlen, Nachrichten und Marktdaten. Zwei Modi: reine KI-Analyse (Opus 4.6) oder Hybrid (algorithmischer Score + KI)
-- **[Planspiel](Planspiel)** -- KI-gesteuerte Investment-Simulation: zwei virtuelle Portfolios (aggressiv/konservativ) treten gegen Ihr echtes Depot an
+- **[Planspiel](Planspiel)** -- KI-gesteuerte Investment-Simulation: zwei virtuelle Portfolios (aggressiv/konservativ) treten gegen Ihr echtes Depot an. Performance-Vergleich mit Multi-Linien-Chart, Auto-Play-Modus
 
 ### Bewertung (Premium)
 - **[Asset Score & Ratings](Asset-Score-Ratings)** -- AI-basiertes 5-Kategorien-Scoring (0-100 Punkte), Analysten-Ratings, 6 verschiedene Preis-Alarm-Typen
@@ -95,9 +102,24 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 ### Community
 - **[Soziale Funktionen](Soziale-Funktionen)** -- Community-Timeline mit 5 Post-Typen, Direktnachrichten, oeffentliche Profile, Follow-System und Melde-System
 
+### Admin & Moderation
+- **Admin Panel** -- Nutzer-Verwaltung (Rollen, Ban/Unban), Datenbank-Management, PayPal-Konfiguration, Abo-Verwaltung
+- **Moderation** -- Gemeldete Inhalte verwalten (Posts/Kommentare/Nachrichten), Nutzer warnen/bannen, Moderations-Log
+
+### Hintergrund-Dienst & Automatisierung
+- **Menueleisten-App** -- Laeuft im Hintergrund, zeigt Tagesperformance + letzter Lauf
+- **Wake-Events** -- Bis zu 5 konfigurierbare Zeiten fuer automatische Mac-Wake-ups (IOKit)
+- **Hintergrund-Aufgaben** -- Marktdaten-Updates, Rebalancing-Alerts, Risiko-Snapshots, Planspiel-Performance
+- **Auto-Play** -- Automatische KI-Trade-Ausfuehrung zu konfigurierten Zeiten (60s Countdown-Overlay)
+
 ### Konto
 - **[Benutzerprofil](Benutzerprofil)** -- Profil- und Avatar-Verwaltung, Abo-Tiers, DSGVO-konformer Datenexport und Kontoloeschung
-- **[Einstellungen](Einstellungen)** -- Benachrichtigungen, Erscheinungsbild, KI-Konfiguration (API-Key) und Session-Timeout
+- **[Einstellungen](Einstellungen)** -- Benachrichtigungen, Erscheinungsbild, KI-Konfiguration (API-Key), Session-Timeout, Hintergrund-Dienste
+
+### Authentifizierung & Sicherheit
+- **5-Tier-Rollen-System** -- user / plus / premium / moderator / admin
+- **Session-Timeout** -- Automatische Abmeldung nach Inaktivitaet (konfigurierbar: 15-180 Min)
+- **Subscription-System** -- 4 Abo-Plaene (Plus/Premium monatlich/jaehrlich), PayPal-Integration
 
 ### Referenz
 - **[Berechnungsformeln](Berechnungsformeln)** -- Alle 20 mathematischen Formeln ausfuehrlich erklaert mit Beispielen
@@ -118,14 +140,15 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 - **[Rebalancing & Attribution](Rebalancing-Attribution)** -- Current vs. target allocation comparison, automatic trade suggestions, detailed P&L analysis by asset, sector, and region
 - **[Correlation](Korrelation)** -- Pearson correlation matrix, diversification score, sector correlation (11x11), and historical rolling correlation
 - **[Position Sizing](Position-Sizing)** -- Optimal position sizes with Kelly criterion, volatility method, and max risk. Stop-loss suggestions and what-if scenarios
+- **9 Super Badges** -- Market & Calendar, Portfolio Structure, Performance, Risk Center, Asset Evaluation, Trading Assistant, Price Alerts, Backtesting, AI Analysis
 
 ### Risk Management (Premium)
-- **[Risk Analysis](Risiko-Analyse)** -- Monte Carlo simulation (1,000 scenarios), risk budget with 3 methods, backtesting, sector rotation with market phase detection
+- **[Risk Analysis](Risiko-Analyse)** -- Monte Carlo simulation (1,000 scenarios), risk budget with 4 methods (Risk Parity, Inverse Vol, Max Diversification, Risk Profile), backtesting, sector rotation with market phase detection
 
 ### AI Analysis (Premium)
 - **[AI Assistant](KI-Assistent)** -- Chat interface with AI: portfolio questions, personalized recommendations, comprehensive analysis with score and risk assessment
 - **[AI Investment Report](KI-Investment-Report)** -- Daily AI-powered report: aggregates all 17 analysis modules, risk metrics, news, and market data. Two modes: pure AI analysis (Opus 4.6) or Hybrid (algorithmic score + AI)
-- **[Planspiel / AI Simulation](Planspiel)** -- AI-powered investment simulation: two virtual portfolios (aggressive/conservative) compete against your real portfolio
+- **[Planspiel / AI Simulation](Planspiel)** -- AI-powered investment simulation: two virtual portfolios (aggressive/conservative) compete against your real portfolio. Performance comparison with multi-line chart, auto-play mode
 
 ### Valuation (Premium)
 - **[Asset Score & Ratings](Asset-Score-Ratings)** -- AI-based 5-category scoring (0-100 points), analyst ratings, 6 different price alert types
@@ -133,9 +156,24 @@ Bevor Sie in die App einsteigen, hier die wichtigsten Begriffe:
 ### Community
 - **[Social Features](Soziale-Funktionen)** -- Community timeline with 5 post types, direct messages, public profiles, follow system, and reporting system
 
+### Admin & Moderation
+- **Admin Panel** -- User management (roles, ban/unban), database management, PayPal configuration, subscription management
+- **Moderation** -- Manage reported content (posts/comments/messages), warn/ban users, moderation log
+
+### Background Service & Automation
+- **Menu Bar App** -- Runs in background, shows daily performance + last run timestamp
+- **Wake Events** -- Up to 5 configurable times for automatic Mac wake-ups (IOKit)
+- **Background Tasks** -- Market data updates, rebalancing alerts, risk snapshots, simulation performance
+- **Auto-Play** -- Automatic AI trade execution at configured times (60s countdown overlay)
+
 ### Account
 - **[User Profile](Benutzerprofil)** -- Profile and avatar management, subscription tiers, GDPR-compliant data export and account deletion
-- **[Settings](Einstellungen)** -- Notifications, appearance, AI configuration (API key), and session timeout
+- **[Settings](Einstellungen)** -- Notifications, appearance, AI configuration (API key), session timeout, background services
+
+### Authentication & Security
+- **5-Tier Role System** -- user / plus / premium / moderator / admin
+- **Session Timeout** -- Automatic logout after inactivity (configurable: 15-180 min)
+- **Subscription System** -- 4 subscription plans (Plus/Premium monthly/yearly), PayPal integration
 
 ### Reference
 - **[Calculation Formulas](Berechnungsformeln)** -- All 20 mathematical formulas explained in detail with examples

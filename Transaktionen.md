@@ -8,16 +8,19 @@ Transaktionen sind das Fundament Ihres [[Portfolio|Portfolios]] in AktienTracker
 
 Stellen Sie sich Transaktionen wie ein Haushaltsbuch vor: Sie notieren jeden Ein- und Ausgang, und die App macht den Rest.
 
-### Die 4 Transaktionstypen
+### Die 5 Transaktionstypen
 
-AktienTracker kennt vier verschiedene Transaktionstypen:
+AktienTracker kennt fuenf verschiedene Transaktionstypen:
 
-| Typ | Farbe | Icon | Was bedeutet das? | Beispiel |
-|-----|-------|------|-------------------|----------|
-| **Kauf** | Gruen | Pfeil nach unten | Sie kaufen Anteile eines Wertpapiers. Das Geld fliesst von Ihrem Konto zum Broker, dafuer erhalten Sie Aktien. | Sie kaufen 10 Apple-Aktien fuer je 180 EUR. |
-| **Verkauf** | Rot | Pfeil nach oben | Sie verkaufen Anteile, die Sie bereits besitzen. Aktien gehen an den Kaeufer, Geld kommt auf Ihr Konto zurueck. | Sie verkaufen 5 Ihrer 10 Apple-Aktien fuer je 200 EUR. |
-| **Dividende** | Blau | Banknote | Das Unternehmen schuettet einen Teil seines Gewinns an Sie als Aktionaer aus. Das Geld landet auf Ihrem Konto, ohne dass Sie Aktien verkaufen muessen. | Apple zahlt 0,96 USD pro Aktie. Bei 10 Aktien erhalten Sie 9,60 USD. |
-| **Bonus** | Lila | Geschenk | Sie erhalten zusaetzliche Aktien oder eine Sonderzahlung, z.B. durch eine Aktiensplit-Korrektur, eine Werbeaktion Ihres Brokers oder eine Sachausschuettung. | Ihr Broker schenkt Ihnen 2 Gratisaktien als Neukundenbonus. |
+| Typ | Farbe | Icon | Was bedeutet das? | Beeinflusst Portfolio? | Beispiel |
+|-----|-------|------|-------------------|----------------------|----------|
+| **Kauf** | Gruen | Pfeil nach unten | Sie kaufen Anteile eines Wertpapiers. Das Geld fliesst von Ihrem Konto zum Broker, dafuer erhalten Sie Aktien. | Ja | Sie kaufen 10 Apple-Aktien fuer je 180 EUR. |
+| **Verkauf** | Rot | Pfeil nach oben | Sie verkaufen Anteile, die Sie bereits besitzen. Aktien gehen an den Kaeufer, Geld kommt auf Ihr Konto zurueck. | Ja | Sie verkaufen 5 Ihrer 10 Apple-Aktien fuer je 200 EUR. |
+| **Dividende** | Blau | Banknote | Das Unternehmen schuettet einen Teil seines Gewinns an Sie als Aktionaer aus. Das Geld landet auf Ihrem Konto, ohne dass Sie Aktien verkaufen muessen. | Nein | Apple zahlt 0,96 USD pro Aktie. Bei 10 Aktien erhalten Sie 9,60 USD. |
+| **Bonus** | Lila | Geschenk | Sie erhalten zusaetzliche Aktien oder eine Sonderzahlung, z.B. durch eine Aktiensplit-Korrektur, eine Werbeaktion Ihres Brokers oder eine Sachausschuettung. | Nein | Ihr Broker schenkt Ihnen 2 Gratisaktien als Neukundenbonus. |
+| **Watchlist** | Cyan | Auge | Sie beobachten ein Wertpapier, ohne es zu besitzen. Die Transaktion dient nur zur Dokumentation des Zeitpunkts und des Preises. | Nein | Sie fuegen Apple zur Watchlist hinzu, um die Performance zu tracken. |
+
+**Wichtig:** Nur **Kauf** und **Verkauf** aendern Ihr Portfolio. Dividenden, Boni und Watchlist-Eintraege werden separat getrackt.
 
 ### Das Bearbeitungsformular -- 3 verknuepfte Felder
 
@@ -74,11 +77,46 @@ Das Bearbeitungsformular verhaelt sich unterschiedlich, je nachdem, von wo es ge
 - Zeigt nur die eine ausgewaehlte Transaktion (keine Liste)
 - Standard-Bearbeitungsansicht
 
+### Symbol-Neuzuordnung
+
+Wenn Sie das Symbol einer bestehenden Transaktion aendern (z.B. von `AAPL` zu `MSFT`), loest dies einen komplexen Ablauf aus:
+
+**Was passiert beim Symbol-Wechsel?**
+
+1. **Altes Asset-Holding neu berechnen**
+   - Alle Transaktionen des alten Symbols werden neu durchgerechnet
+   - Durchschnittspreis und Gesamtbestand werden aktualisiert
+   - Falls der Bestand 0 wird, wird das Asset aus dem Portfolio entfernt
+
+2. **Neues AssetMetadata anlegen**
+   - Falls fuer das neue Symbol noch kein Metadaten-Dokument existiert, wird es angelegt
+   - Firestore-Pfad: `users/{uid}/assetMetadata/{newSymbol}`
+
+3. **Neues Asset-Holding berechnen**
+   - Alle Transaktionen des neuen Symbols werden aggregiert
+   - Durchschnittspreis und Gesamtbestand werden berechnet
+   - Das neue Asset erscheint im Portfolio
+
+4. **Leere Metadata aufraeumen**
+   - Falls das alte Symbol keine Transaktionen mehr hat, wird das Metadaten-Dokument geloescht
+   - Verhindert Datenmuell in Firestore
+
+**Gelber Warnbanner**
+
+Beim Oeffnen einer Transaktion im Bearbeitungsformular wird ein gelber Banner angezeigt, wenn Sie das Symbol aendern:
+
+> **Achtung**: Das Aendern des Symbols loest eine Neuberechnung der Asset-Holdings aus. Ihr Portfolio wird automatisch aktualisiert.
+
+**Best Practices:**
+- Nur bei echten Fehlern verwenden (z.B. falsches Symbol beim Import)
+- Besser eine neue Transaktion anlegen + alte loeschen
+- Pruefen Sie nach der Aenderung beide Assets im Portfolio
+
 ### Filter und Suche
 
 | Funktion | Beschreibung | Optionen |
 |----------|-------------|----------|
-| **Typ-Filter** | Zeigt nur Transaktionen eines bestimmten Typs | Alle Typen, Kauf, Verkauf, Dividende, Bonus |
+| **Typ-Filter** | Zeigt nur Transaktionen eines bestimmten Typs | Alle Typen, Kauf, Verkauf, Dividende, Bonus, Watchlist |
 | **Volltextsuche** | Durchsucht Symbol, Name und Notizen | Freitexteingabe |
 | **Anzahl-Badge** | Zeigt die Gesamtanzahl der Transaktionen (ohne Watchlist-Eintraege) | Zahl im Header |
 | **Sortierung** | Chronologische Reihenfolge | Neueste zuerst oder Aelteste zuerst |
@@ -115,16 +153,19 @@ Transactions are the foundation of your [[Portfolio]] in AktienTracker. Every ti
 
 Think of transactions like a financial diary: you note every in and out, and the app does the rest.
 
-### The 4 Transaction Types
+### The 5 Transaction Types
 
-AktienTracker supports four different transaction types:
+AktienTracker supports five different transaction types:
 
-| Type | Color | Icon | What does it mean? | Example |
-|------|-------|------|-------------------|---------|
-| **Buy** | Green | Arrow down | You purchase shares of a security. Money flows from your account to the broker, and you receive shares in return. | You buy 10 Apple shares at 180 EUR each. |
-| **Sell** | Red | Arrow up | You sell shares you already own. Shares go to the buyer, money returns to your account. | You sell 5 of your 10 Apple shares at 200 EUR each. |
-| **Dividend** | Blue | Banknote | The company distributes part of its profits to you as a shareholder. Money arrives in your account without you selling any shares. | Apple pays 0.96 USD per share. With 10 shares you receive 9.60 USD. |
-| **Bonus** | Purple | Gift | You receive additional shares or a special payment, e.g. from a stock split correction, a broker promotion, or a special distribution. | Your broker gives you 2 free shares as a new customer bonus. |
+| Type | Color | Icon | What does it mean? | Affects Portfolio? | Example |
+|------|-------|------|-------------------|-------------------|---------|
+| **Buy** | Green | Arrow down | You purchase shares of a security. Money flows from your account to the broker, and you receive shares in return. | Yes | You buy 10 Apple shares at 180 EUR each. |
+| **Sell** | Red | Arrow up | You sell shares you already own. Shares go to the buyer, money returns to your account. | Yes | You sell 5 of your 10 Apple shares at 200 EUR each. |
+| **Dividend** | Blue | Banknote | The company distributes part of its profits to you as a shareholder. Money arrives in your account without you selling any shares. | No | Apple pays 0.96 USD per share. With 10 shares you receive 9.60 USD. |
+| **Bonus** | Purple | Gift | You receive additional shares or a special payment, e.g. from a stock split correction, a broker promotion, or a special distribution. | No | Your broker gives you 2 free shares as a new customer bonus. |
+| **Watchlist** | Cyan | Eye | You observe a security without owning it. The transaction only documents the time and price. | No | You add Apple to the watchlist to track performance. |
+
+**Important:** Only **Buy** and **Sell** change your portfolio. Dividends, bonuses, and watchlist entries are tracked separately.
 
 ### The Edit Form -- 3 Interconnected Fields
 
@@ -181,11 +222,46 @@ The edit form behaves differently depending on where it is opened from:
 - Shows only the one selected transaction (no list)
 - Standard editing view
 
+### Symbol Reassignment
+
+When you change the symbol of an existing transaction (e.g. from `AAPL` to `MSFT`), it triggers a complex flow:
+
+**What happens when changing the symbol?**
+
+1. **Recalculate old asset holding**
+   - All transactions of the old symbol are recalculated
+   - Average price and total holdings are updated
+   - If the balance becomes 0, the asset is removed from the portfolio
+
+2. **Create new AssetMetadata**
+   - If no metadata document exists for the new symbol, it is created
+   - Firestore path: `users/{uid}/assetMetadata/{newSymbol}`
+
+3. **Calculate new asset holding**
+   - All transactions of the new symbol are aggregated
+   - Average price and total holdings are calculated
+   - The new asset appears in the portfolio
+
+4. **Clean up empty metadata**
+   - If the old symbol has no more transactions, the metadata document is deleted
+   - Prevents data clutter in Firestore
+
+**Yellow Warning Banner**
+
+When opening a transaction in the edit form, a yellow banner is displayed if you change the symbol:
+
+> **Warning**: Changing the symbol triggers a recalculation of asset holdings. Your portfolio will be automatically updated.
+
+**Best Practices:**
+- Only use for real errors (e.g. wrong symbol on import)
+- Better to create a new transaction + delete the old one
+- Check both assets in the portfolio after the change
+
 ### Filter and Search
 
 | Function | Description | Options |
 |----------|------------|---------|
-| **Type Filter** | Shows only transactions of a specific type | All Types, Buy, Sell, Dividend, Bonus |
+| **Type Filter** | Shows only transactions of a specific type | All Types, Buy, Sell, Dividend, Bonus, Watchlist |
 | **Full-Text Search** | Searches symbol, name, and notes | Free text input |
 | **Count Badge** | Shows total number of transactions (excluding watchlist entries) | Number in header |
 | **Sorting** | Chronological order | Newest first or Oldest first |
