@@ -214,19 +214,35 @@ match /usernames/{username} {
 
 **Wie lange bleibt man eingeloggt?**
 - Firebase Auth nutzt **Token-basierte Sessions** mit automatischer Erneuerung
-- Standard-Timeout: **1 Stunde** (Firebase-Default)
 - Token wird automatisch erneuert, solange die App läuft
 - Bei App-Neustart: Automatischer Re-Login via gespeichertes Token
+
+**Session-Timeout → UI-Sperre (nicht Logout)**
+
+Wenn Sie die App längere Zeit nicht benutzen, wird die **UI gesperrt** — aber Sie werden **nicht** ausgeloggt. Das ist ein wichtiger Unterschied:
+
+| Konzept | Auslöser | Was passiert? |
+|---------|----------|---------------|
+| **UI-Sperre** | Session-Timeout (z.B. 60 Min. Inaktivität) | Login-Screen mit Passwort-Feld wird angezeigt. Firebase-Token bleibt aktiv. [[Hintergrund-Dienst\|Background-Tasks]] (Auto-Play, Alerts, Snapshots) laufen weiter. |
+| **Vollständiger Logout** | Manuelles Abmelden oder "Vollständig abmelden" auf dem Sperr-Screen | `Auth.auth().signOut()` wird aufgerufen. Firebase-Token wird gelöscht. Alle Background-Tasks stoppen. |
+
+**Entsperren:**
+1. Passwort eingeben → Firebase re-authentifiziert (`reauthenticate()`)
+2. Bei Erfolg: UI wird entsperrt, Session-Timer wird zurückgesetzt
+3. Alternativ: "Vollständig abmelden" → Voller Logout, zurück zur Login-Seite
+
+**Warum UI-Sperre statt Logout?** Der [[Hintergrund-Dienst]] führt automatische Aufgaben aus (Kurs-Updates, Planspiel Auto-Play). Wenn der Session-Timeout einen vollständigen Logout durchführen würde, könnten diese Tasks nicht mehr laufen — der Mac würde aufwachen, feststellen dass kein User eingeloggt ist, und nichts tun.
 
 **Was passiert bei Netzwerk-Unterbrechung?**
 - Firebase hat **Offline-Persistenz** → Nutzer bleibt lokal eingeloggt
 - Firestore-Daten werden aus dem Cache geladen
 - Sobald Netzwerk zurück: Automatische Sync
 
-**Wie loggt man sich aus?**
+**Wie loggt man sich vollständig aus?**
 - Sidebar → "[[Einstellungen]]" → "Abmelden" Button
+- Oder: Auf dem Sperr-Screen → "Vollständig abmelden"
 - `FirebaseAuthService.shared.signOut()` wird aufgerufen
-- Lokaler Cache wird gelöscht
+- Lokaler Cache wird gelöscht, Firebase-Token gelöscht
 - App navigiert zurück zur Login-View
 
 ---
@@ -445,17 +461,33 @@ match /usernames/{username} {
 
 **How long does one stay logged in?**
 - Firebase Auth uses **token-based sessions** with automatic renewal
-- Standard timeout: **1 hour** (Firebase default)
 - Token is automatically renewed as long as the app is running
 - On app restart: Automatic re-login via stored token
+
+**Session Timeout → UI Lock (not Logout)**
+
+When you don't use the app for a while, the **UI is locked** — but you are **not** logged out. This is an important distinction:
+
+| Concept | Trigger | What happens? |
+|---------|---------|---------------|
+| **UI Lock** | Session timeout (e.g., 60 min inactivity) | Lock screen with password field is shown. Firebase token remains active. [[Hintergrund-Dienst|Background tasks]] (auto-play, alerts, snapshots) continue running. |
+| **Full Logout** | Manual sign-out or "Sign out completely" on lock screen | `Auth.auth().signOut()` is called. Firebase token is deleted. All background tasks stop. |
+
+**Unlocking:**
+1. Enter password → Firebase re-authenticates (`reauthenticate()`)
+2. On success: UI is unlocked, session timer is reset
+3. Alternatively: "Sign out completely" → Full logout, back to login page
+
+**Why UI lock instead of logout?** The [[Hintergrund-Dienst|background service]] performs automatic tasks (price updates, Planspiel auto-play). If the session timeout performed a full logout, these tasks could no longer run — the Mac would wake up, find no user logged in, and do nothing.
 
 **What happens on network interruption?**
 - Firebase has **offline persistence** → user stays logged in locally
 - Firestore data is loaded from cache
 - Once network returns: Automatic sync
 
-**How to log out?**
+**How to fully log out?**
 - Sidebar → "[[Einstellungen|Settings]]" → "Sign Out" button
+- Or: On the lock screen → "Sign out completely"
 - `FirebaseAuthService.shared.signOut()` is called
-- Local cache is cleared
+- Local cache is cleared, Firebase token deleted
 - App navigates back to login view

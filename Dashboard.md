@@ -56,9 +56,9 @@ Der Chart zeigt, wie sich Ihr Portfoliowert ueber die Zeit entwickelt hat. Sie k
 
 **Was ist im Chart zu sehen?**
 
-- **Hauptlinie (durchgezogen):** Ihr Portfoliowert ueber die Zeit. Berechnet als gewichteter Durchschnitt der Top 5 Assets nach Wert, skaliert auf den Gesamt-Portfoliowert.
-- **Invest-Linie (gestrichelt):** Ihre kumulierte Investition ueber die Zeit. Jeder Kauf erhoeht die Linie, jeder Verkauf senkt sie.
-- **Perioden-Gewinn/Verlust:** Oben im Chart sehen Sie, wie viel Sie im gewaehlten Zeitraum gewonnen oder verloren haben (in EUR und %).
+- **Hauptlinie (durchgezogen):** Ihr Portfoliowert ueber die Zeit. Berechnet als gewichteter Index **aller** Portfolio-Assets (nicht nur Top 5), skaliert auf den aktuellen Gesamt-Portfoliowert.
+- **Invest-Linie (gestrichelt):** Ihre kumulierte Investition ueber die Zeit (Cash-Flow-Methode: Kaeufe erhoehen, Verkaeufe senken die Linie). Am Endpunkt wird die Linie auf den "Investiert"-Wert der Hero Card normalisiert, damit beide Anzeigen konsistent sind.
+- **Perioden-Gewinn/Verlust:** Oben im Chart sehen Sie, wie viel Sie im gewaehlten Zeitraum gewonnen oder verloren haben (in EUR und %). Bei "Max" werden die exakten Werte der Hero Card uebernommen. Bei anderen Zeitraeumen wird eine Deposit-bereinigte Formel verwendet: `(Endwert - Startwert) - (End-Invest - Start-Invest)`.
 - **Hover-Tooltip:** Bewegen Sie die Maus ueber den Chart, um den genauen Portfoliowert und Investitionswert an jedem Datum zu sehen.
 
 **Beispiel:** Im 1-Monats-Chart sehen Sie, dass Ihr Portfolio vor einem Monat 9.800 EUR wert war und heute 10.300 EUR. Das bedeutet: +500 EUR (+5,1%) in einem Monat.
@@ -196,9 +196,9 @@ The chart shows how your portfolio value has developed over time. You can choose
 
 **What can you see in the chart?**
 
-- **Main line (solid):** Your portfolio value over time. Calculated as weighted average of the top 5 assets by value, scaled to total portfolio value.
-- **Investment line (dashed):** Your cumulative investment over time. Each purchase raises the line, each sale lowers it.
-- **Period P&L:** At the top of the chart you see how much you gained or lost in the selected period (in EUR and %).
+- **Main line (solid):** Your portfolio value over time. Calculated as a weighted index of **all** portfolio assets (not just top 5), scaled to the current total portfolio value.
+- **Investment line (dashed):** Your cumulative investment over time (cash-flow method: purchases raise it, sales lower it). At the endpoint, the line is normalized to the Hero Card's "Invested" value so both displays are consistent.
+- **Period P&L:** At the top of the chart you see how much you gained or lost in the selected period (in EUR and %). For "Max", the exact Hero Card values are used. For other periods, a deposit-adjusted formula is used: `(End Value - Start Value) - (End Invest - Start Invest)`.
 - **Hover tooltip:** Move the mouse over the chart to see the exact portfolio value and investment value at each date.
 
 **Example:** In the 1-month chart you see that your portfolio was worth 9,800 EUR one month ago and is 10,300 EUR today. That means: +500 EUR (+5.1%) in one month.

@@ -118,7 +118,7 @@ Diese Option loescht **alle Assets und Transaktionen** aus Ihrem Portfolio. Ihr 
 
 ### Session-Timeout
 
-AktienTracker meldet Sie automatisch ab, wenn Sie die App laengere Zeit nicht benutzen.
+AktienTracker **sperrt die UI** automatisch, wenn Sie die App laengere Zeit nicht benutzen. Wichtig: Sie werden dabei **nicht** ausgeloggt — der Firebase-Token bleibt aktiv, damit [[Hintergrund-Dienst|Hintergrund-Aufgaben]] (Auto-Play, Kurs-Updates, Alerts) weiterlaufen koennen.
 
 **Konfigurierbare Zeitraeume:**
 
@@ -131,9 +131,14 @@ AktienTracker meldet Sie automatisch ab, wenn Sie die App laengere Zeit nicht be
 | **180 Minuten** | Maximale Bequemlichkeit |
 
 - **Timer-Reset**: Jede Mausbewegung, Tastatureingabe oder Klick setzt den Timer zurueck
-- **Automatischer Logout**: Nach Ablauf der eingestellten Zeit werden Sie zur Login-Seite weitergeleitet
+- **UI-Sperre**: Nach Ablauf der eingestellten Zeit wird ein Sperr-Screen mit Passwort-Feld angezeigt
+- **Entsperren**: Passwort eingeben → Firebase re-authentifiziert → UI wird entsperrt
+- **Vollstaendig abmelden**: Auf dem Sperr-Screen koennen Sie sich auch komplett ausloggen (Firebase-Token wird dann geloescht)
+- **Background-kompatibel**: Waehrend der UI-Sperre laufen alle Hintergrund-Aufgaben normal weiter
 - **Admin-konfigurierbar**: Admins koennen den Standard-Timeout im Admin-Panel festlegen
 - **Deaktivierbar**: Der Session-Timeout kann komplett ausgeschaltet werden
+
+Weitere Details zum Session-Management: [[Login-Authentifizierung]]
 
 ---
 
@@ -339,7 +344,7 @@ This option deletes **all assets and transactions** from your portfolio. Your us
 
 ### Session Timeout
 
-AktienTracker automatically logs you out when the app has been inactive for a set period.
+AktienTracker automatically **locks the UI** when the app has been inactive for a set period. Important: You are **not** logged out — the Firebase token remains active so that [[Hintergrund-Dienst|background tasks]] (auto-play, price updates, alerts) can continue running.
 
 **Configurable time periods:**
 
@@ -352,9 +357,14 @@ AktienTracker automatically logs you out when the app has been inactive for a se
 | **180 minutes** | Maximum convenience |
 
 - **Timer reset**: Every mouse movement, keystroke, or click resets the timer
-- **Automatic logout**: After the configured time expires, you are redirected to the login page
+- **UI lock**: After the configured time expires, a lock screen with password field is shown
+- **Unlock**: Enter password → Firebase re-authenticates → UI is unlocked
+- **Sign out completely**: On the lock screen, you can also fully log out (Firebase token is then deleted)
+- **Background-compatible**: During UI lock, all background tasks continue running normally
 - **Admin-configurable**: Admins can set the default timeout in the Admin Panel
 - **Can be disabled**: The session timeout can be turned off completely
+
+More details on session management: [[Login-Authentifizierung]]
 
 ---
 

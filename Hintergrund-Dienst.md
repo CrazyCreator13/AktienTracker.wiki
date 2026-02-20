@@ -33,8 +33,11 @@ Der **BackgroundSchedulerService** ist das Herzstück des Hintergrund-Dienstes. 
 | **5 Wake-Zeiten** | Sie können bis zu 5 Zeiten festlegen, zu denen Ihr Mac automatisch aufwacht und Aufgaben ausführt |
 | **Handelstage-Check** | Aufgaben werden nur an Handelstagen ausgeführt (Wochenenden + deutsche Börsenfeiertage werden übersprungen) |
 | **Doppel-Ausführung verhindern** | Jeder Slot wird max. 1x pro Tag ausgeführt (`executedSlotsToday`) |
+| **Session-Kompatibilität** | Vor jeder Task-Ausführung wird `recordUserActivity()` aufgerufen, sodass der Session-Timeout zurückgesetzt wird. Während der Ausführung (`isRunning`) wird der Session-Timeout pausiert — keine Race Condition möglich. |
 
 **Beispiel:** Sie setzen eine Wake-Zeit auf 09:00 Uhr. Jeden Werktag wacht Ihr Mac um 09:00 auf (falls er schläft) und führt die konfigurierten Aufgaben aus. Am Wochenende und an Feiertagen passiert nichts.
+
+**Wichtig:** Auch wenn der [[Login-Authentifizierung|Session-Timeout]] abgelaufen ist, laufen Background-Tasks weiter. Die Session-Sperre sperrt nur die UI — der Firebase-Token bleibt aktiv für alle Hintergrund-Aufgaben.
 
 ---
 
@@ -179,8 +182,11 @@ The **BackgroundSchedulerService** is the heart of the background service. It co
 | **5 wake times** | You can set up to 5 times when your Mac automatically wakes up and executes tasks |
 | **Trading days check** | Tasks are only executed on trading days (weekends + German stock exchange holidays are skipped) |
 | **Prevent double execution** | Each slot is executed max. 1x per day (`executedSlotsToday`) |
+| **Session compatibility** | Before each task execution, `recordUserActivity()` is called, resetting the session timeout. During execution (`isRunning`), the session timeout is paused — no race condition possible. |
 
 **Example:** You set a wake time to 09:00. Every weekday, your Mac wakes up at 09:00 (if sleeping) and executes the configured tasks. On weekends and holidays, nothing happens.
+
+**Important:** Even when the [[Login-Authentifizierung|session timeout]] has expired, background tasks continue running. The session lock only locks the UI — the Firebase token remains active for all background tasks.
 
 ---
 
